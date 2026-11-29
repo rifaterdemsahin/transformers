@@ -6,6 +6,7 @@
 | 📝 **Review (leave feedback)** | https://transformers.fly.dev/review.html |
 | 🎬 **Draft MP4** | https://transformers.fly.dev/renders/draft-v1.mp4 |
 | 📐 Spec (this video) | [SPEC.md](SPEC.md) · 🎙️ [FINAL_SCRIPT.md](FINAL_SCRIPT.md) · 📝 [FEEDBACK.md](FEEDBACK.md) |
+| 🔁 How draft-v1 was made | [docs/PIPELINE.md](docs/PIPELINE.md) (sequence diagram) |
 | 🧭 Style + process | [MASTER_SPEC.md](MASTER_SPEC.md) (from november-2026-last-video) |
 
 **Status:** Phase 1 draft-v1 (Kokoro voice, free). Waiting for review; spend gate not passed.
