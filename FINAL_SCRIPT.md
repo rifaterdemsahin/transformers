@@ -1,6 +1,6 @@
 # 🎙️ FINAL SCRIPT: The Remix Engine: What Ben Affleck Got Right About AI
 
-**Version:** draft-v3 · **Runtime:** 05:36.7 · **Scenes:** 16 · **Narration:** 848 words · **Voice:** elevenlabs · George
+**Version:** final · **Runtime:** 05:36.7 · **Scenes:** 16 · **Narration:** 848 words · **Voice:** elevenlabs · George
 
 **Based on:** Ben Affleck at CNBC Delivering Alpha (Nov 2024), via the clip https://youtu.be/TnDs2NgqKvk (Hyperbolic AI), expanded with verified context. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md §5](SPEC.md).
 

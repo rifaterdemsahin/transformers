@@ -6,5 +6,6 @@ COPY assets/vo-*.wav assets/me.jpg assets/vo.durations.json assets/music.mp3 /us
 COPY assets/media/s02.mp4 assets/media/s13.mp4 assets/media/s15.mp4 assets/media/*.last.jpg /usr/share/nginx/html/assets/media/
 COPY transcripts/TnDs2NgqKvk.txt transcripts/TnDs2NgqKvk.srt /usr/share/nginx/html/transcripts/
 COPY renders/ /usr/share/nginx/html/renders/
+COPY captions/ /usr/share/nginx/html/captions/
 EXPOSE 8080
 CMD ["nginx", "-g", "daemon off;"]

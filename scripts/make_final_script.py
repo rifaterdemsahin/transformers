@@ -14,7 +14,7 @@ eng = f"{_e['engine']} · {_e['voice']}"
 out = [
  "# 🎙️ FINAL SCRIPT: The Remix Engine: What Ben Affleck Got Right About AI",
  "",
- f"**Version:** draft-v3 · **Runtime:** {tc(sc['total'])} · **Scenes:** {len(vo)} · **Narration:** {words} words · **Voice:** {eng}",
+ f"**Version:** final · **Runtime:** {tc(sc['total'])} · **Scenes:** {len(vo)} · **Narration:** {words} words · **Voice:** {eng}",
  "",
  "**Based on:** Ben Affleck at CNBC Delivering Alpha (Nov 2024), via the clip https://youtu.be/TnDs2NgqKvk (Hyperbolic AI), expanded with verified context. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md §5](SPEC.md).",
  "",

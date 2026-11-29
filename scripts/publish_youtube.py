@@ -2,7 +2,9 @@
 
   python3 -I scripts/publish_youtube.py check                 # read-only: which channel the token belongs to
   python3 -I scripts/publish_youtube.py upload                # dry run: prints exactly what would be sent
-  python3 -I scripts/publish_youtube.py upload --go [--file renders/draft-v6.mp4]
+  python3 -I scripts/publish_youtube.py upload --go [--file renders/draft-v6.mp4] [--publish-at 2026-12-01T17:00:00Z]
+  python3 -I scripts/publish_youtube.py recent                # read-only: the channel's last 10 uploads with privacy + publish times
+--publish-at keeps the video PRIVATE and lets YouTube make it public at that time (a scheduled release; needs the creator's approval).
 
 Credentials: Azure Key Vault (KEYVAULT, default dp-kv-deliverypilot), secret `youtube-token-rifaterdemsahin` (JSON with client_id,
 client_secret, refresh_token). Never printed or written to disk. Refuses any channel whose title doesn't contain
@@ -100,7 +102,8 @@ if cmd in ("verify", "update"):
             http("PUT", "https://www.googleapis.com/youtube/v3/videos?part=snippet", H, data=body); print("  metadata updated")
             http("PUT", "https://www.googleapis.com/youtube/v3/videos?part=status", H, soft=True,
                  data={"id": vid, "status": {"privacyStatus": st["privacyStatus"], "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True,
-                                              "embeddable": True, "publicStatsViewable": True, "license": "youtube"}}) and print("  status set: embeddable, AI disclosure requested (confirm in Studio)")
+                                              "embeddable": True, "publicStatsViewable": True, "license": "youtube",
+                                              **({"publishAt": st["publishAt"]} if st.get("publishAt") else {})}})   # keep a scheduled release and print("  status set: embeddable, AI disclosure requested (confirm in Studio)")
             if "--thumb" in sys.argv:
                 th = sys.argv[sys.argv.index("--thumb") + 1]
                 http("POST", f"https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId={vid}", {**H, "Content-Type": "image/jpeg" if th.endswith("jpg") else "image/png"},
@@ -117,6 +120,19 @@ if cmd in ("verify", "update"):
                       "captions": [c["snippet"]["language"] + ":" + c["snippet"].get("status", "") for c in (caps or {}).get("items", [])] if isinstance(caps, dict) else caps}, indent=1))
     sys.exit(0)
 
+if cmd == "recent":
+    tok, _ = token(); H = {"Authorization": f"Bearer {tok}"}
+    _, _, ch = http("GET", "https://www.googleapis.com/youtube/v3/channels?part=snippet,contentDetails&mine=true", H)
+    it = ch["items"][0]; up = it["contentDetails"]["relatedPlaylists"]["uploads"]
+    print(f"channel: {it['snippet']['title']}")
+    _, _, pl = http("GET", f"https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=10&playlistId={up}", H)
+    ids = ",".join(x["contentDetails"]["videoId"] for x in pl.get("items", []))
+    _, _, vs = http("GET", f"https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id={ids}", H)
+    for v in vs.get("items", []):
+        st = v["status"]
+        print(f"  {v['id']}  {st['privacyStatus']:8}  uploaded {v['snippet']['publishedAt']}  publishAt {st.get('publishAt', '-')}  {v['snippet']['title'][:70]}")
+    sys.exit(0)
+
 if cmd == "check":
     tok, scope = token(); cid, title = channel({"Authorization": f"Bearer {tok}"})
     ok = EXPECT in title.lower().replace(" ", "")
@@ -125,7 +141,8 @@ if cmd == "check":
     sys.exit(0 if ok else 1)
 
 size = os.path.getsize(f)
-print(f"PRIVATE upload of {os.path.relpath(f, root)} ({size / 1e6:.1f} MB)\n  title: {meta['title']}\n  description: {len(meta['description'])} chars, tags: {len(meta['tags'])}\n"
+publish_at = sys.argv[sys.argv.index("--publish-at") + 1] if "--publish-at" in sys.argv else None
+print(f"PRIVATE upload of {os.path.relpath(f, root)} ({size / 1e6:.1f} MB)" + (f", scheduled to go public at {publish_at}" if publish_at else "") + f"\n  title: {meta['title']}\n  description: {len(meta['description'])} chars, tags: {len(meta['tags'])}\n"
       f"  thumbnail: {meta['thumbnail']}  captions: {meta['captions']}  containsSyntheticMedia: true")
 if not go:
     print("dry run: nothing sent (add --go)"); sys.exit(0)
@@ -137,7 +154,8 @@ if EXPECT not in title.lower().replace(" ", ""):
 print(f"channel verified: {title} ({cid})")
 body = {"snippet": {"title": meta["title"][:100], "description": meta["description"][:5000], "tags": meta["tags"], "categoryId": meta["categoryId"],
                     "defaultLanguage": "en", "defaultAudioLanguage": "en"},
-        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True, "publicStatsViewable": True}}
+        "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": True, "embeddable": True, "publicStatsViewable": True,
+                   **({"publishAt": publish_at} if publish_at else {})}}
 _, hd, _ = http("POST", "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status",
                 {**H, "X-Upload-Content-Type": "video/mp4", "X-Upload-Content-Length": str(size)}, data=body)
 loc = hd.get("Location") or hd.get("location")
@@ -163,6 +181,6 @@ cap = (f"--{b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n" + json.
        f"\r\n--{b}\r\nContent-Type: application/octet-stream\r\n\r\n").encode() + open(root / meta["captions"], "rb").read() + f"\r\n--{b}--\r\n".encode()
 http("POST", "https://www.googleapis.com/upload/youtube/v3/captions?uploadType=multipart&part=snippet", {**H, "Content-Type": f"multipart/related; boundary={b}"}, data=cap, soft=True)
 import datetime as _dt
-(root / "perf/youtube_uploads.jsonl").open("a").write(json.dumps({"video_id": vid, "file": os.path.relpath(f, root), "privacy": "private", "channel": title,
+(root / "perf/youtube_uploads.jsonl").open("a").write(json.dumps({"video_id": vid, "file": os.path.relpath(f, root), "privacy": "private", "publish_at": publish_at, "channel": title,
     "uploaded_at": _dt.datetime.now(_dt.timezone.utc).isoformat(timespec="seconds")}) + "\n")
 print(f"done. Watch (private): https://youtu.be/{vid}")

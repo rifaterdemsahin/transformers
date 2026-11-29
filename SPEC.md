@@ -1,4 +1,4 @@
-# 📐 SPEC: The Remix Engine: What Ben Affleck Got Right About AI (Draft v3)
+# 📐 SPEC: The Remix Engine: What Ben Affleck Got Right About AI (Final)
 
 > Style, pipeline and rules: see [MASTER_SPEC.md](MASTER_SPEC.md). This file holds only what is specific to this video.
 
@@ -10,7 +10,8 @@ The review tool is the site's home page (https://transformers.fly.dev/). Its ver
 
 | Version | Date | Runtime | What changed |
 |---|---|---|---|
-| **draft-v3** | 2026-11-29 | 5:37 (336.7 s) | First paid build: ElevenLabs George voice with exact word cues, one CassetteAI music track, hero media on s02 (soundstage), s13 (TV room) and s15 (cockpit, reused); recap rules 3–4 "Prepare for it" / "Start one" |
+| **final** | 2026-11-29 | 5:37 (336.7 s) | Delivery render of draft-v3 (polish round had no notes: $0); captions; free thumbnail; **YouTube private, scheduled public 2026-12-01 19:00 UTC**: https://youtu.be/ClPn5a1IfP8 |
+| draft-v3 | 2026-11-29 | 5:37 (336.7 s) | First paid build: ElevenLabs George voice with exact word cues, one CassetteAI music track, hero media on s02 (soundstage), s13 (TV room) and s15 (cockpit, reused); recap rules 3–4 "Prepare for it" / "Start one" |
 | draft-v2 | 2026-11-29 | 5:28 (328.4 s) | Core message throughout (AI raises the bar: build with it, fix it); emojis where they help; s06 told as a story without the interviewer; s08 = the *Midnight Express* cut; recap rules 1–2 reworded; tracker BUILD · FIX · VOLUME · RIGHTS |
 | draft-v1 | 2026-11-29 | 5:19 (319.5 s) | First draft, 16 scenes |
 
@@ -133,6 +134,28 @@ Checked against the published quotes in Fortune and MovieMaker (§5).
 | **Total** | | **21** | | | **$1.39 of $4.00** |
 
 The previous video came to ≈ $3.48 on 11/28 (read off the fal.ai usage chart), mostly Kling.
+
+## 5c. Claims check before upload (2026-11-29)
+
+| # | Claim | Result | Source checked |
+|---|---|---|---|
+| 1 | Disney $1B in OpenAI, 3-year licence, 200+ characters incl. Iron Man, no likenesses or voices, 11 Dec 2025 | ✅ supported | openai.com (Axios blocked, 403) |
+| 2 | Lionsgate × Runway custom model, Sep 2024 | ✅ supported ("catalog") | runway.com |
+| 3 | Attention Is All You Need, 2017, 8 researchers at Google | ✅ (one author's affiliation is Toronto, with "work performed while at Google Brain") | arxiv.org |
+| 4 | GPT-3: 175B parameters, 12,288 per word, 96 layers | ✅ supported (Table 2.1) | arxiv.org |
+| 5 | Technicolor (MPC, The Mill) into UK administration, Feb 2025; blamed post-pandemic finances | ✅ supported; trade-press links blocked (403), so the administrator's own notice was added | interpath.com, screendaily.com |
+| 6 | House of the Dragon 2022 / 2024 / 2026 | ✅ supported (the video names only the years) | thewrap.com, tvguide.com |
+| 7 | Affleck quotes (Iron Man pack, craftsman/art, VFX, DVD 15–20%, $30 janky episode, "not yet") | ✅ supported. "Interpret the context" is a light clean-up of "interpret it the context", so the YouTube description paraphrases it instead of quoting. "Conceded… not yet": he answered Faber's "not yet" with "Not yet" and kept his point | fortune.com, moviemaker.com |
+| 8 | Parker dropped the last ten pages of Stone's Midnight Express script | ✅ supported | alanparker.com |
+| 9 | Stone won the Oscar for that screenplay (1979) | ✅ supported (official category: Writing, Screenplay Based on Material from Another Medium) | oscars.org |
+| 10 | king − man + woman ≈ queen (Mikolov et al. 2013) | ✅ paper confirmed; the example is from the paper's text (not on the abstract page) | aclanthology.org |
+
+## 5d. YouTube release
+
+- **Video:** https://youtu.be/ClPn5a1IfP8 · Studio: https://studio.youtube.com/video/ClPn5a1IfP8/edit
+- **Status:** private, **scheduled public 2026-12-01 19:00 UTC** (the channel's last release, "The 4 New Rules of the AI Economy", went public 2026-11-28 22:30 UTC).
+- **Uploaded with:** `renders/final.mp4` (delivery render), `captions/en.srt` (serving), `renders/thumb.png` (free, from the s02 keyframe), 14 chapters, 15 tags, sources + credits + AI disclosure in the description (`youtube.json`).
+- **Left for you in Studio:** tick "Altered or synthetic content" (the API doesn't confirm it), and change the release time if you want.
 
 ## 6. Hero media (v3) and B-roll
 

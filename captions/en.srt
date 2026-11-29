@@ -1,0 +1,647 @@
+1
+00:00:00,458 --> 00:00:02,130
+In late twenty twenty four,
+
+2
+00:00:02,130 --> 00:00:04,231
+Ben Affleck said you'd soon buy an Iron
+
+3
+00:00:04,231 --> 00:00:07,086
+Man pack and star in your own Marvel video.
+
+4
+00:00:07,447 --> 00:00:09,909
+Thirteen months later, Disney licensed over
+
+5
+00:00:09,909 --> 00:00:12,671
+two hundred characters to OpenAI's Sora,
+
+6
+00:00:13,032 --> 00:00:14,459
+Iron Man included.
+
+7
+00:00:14,912 --> 00:00:16,641
+How did an actor see it coming?
+
+8
+00:00:16,700 --> 00:00:19,265
+Because he understood what AI actually is.
+
+9
+00:00:20,786 --> 00:00:22,946
+Most people argue about whether AI will
+
+10
+00:00:22,946 --> 00:00:24,129
+replace Hollywood.
+
+11
+00:00:24,420 --> 00:00:25,859
+That's the wrong question.
+
+12
+00:00:26,092 --> 00:00:29,307
+Affleck's answer, at a CNBC investor conference,
+
+13
+00:00:29,308 --> 00:00:30,341
+was sharper:
+
+14
+00:00:30,574 --> 00:00:32,558
+AI changes what is cheap,
+
+15
+00:00:32,582 --> 00:00:33,765
+not what is good.
+
+16
+00:00:34,219 --> 00:00:36,170
+And as AI moves this fast,
+
+17
+00:00:36,170 --> 00:00:38,096
+the bar rises for everyone:
+
+18
+00:00:38,388 --> 00:00:40,059
+you're expected to build with it,
+
+19
+00:00:40,059 --> 00:00:41,846
+and to fix it when it fails.
+
+20
+00:00:42,207 --> 00:00:43,623
+Here are four rules.
+
+21
+00:00:45,200 --> 00:00:46,975
+Quick intro before we start.
+
+22
+00:00:47,429 --> 00:00:49,089
+I'm Rifat Erdem Şahin,
+
+23
+00:00:49,089 --> 00:00:50,737
+based in the United Kingdom.
+
+24
+00:00:50,761 --> 00:00:52,026
+I've worked for IBM,
+
+25
+00:00:52,026 --> 00:00:55,207
+Microsoft, Goldman Sachs, Accenture and
+
+26
+00:00:55,207 --> 00:00:56,762
+Capgemini, and more.
+
+27
+00:00:57,216 --> 00:00:58,435
+My mission is simple:
+
+28
+00:00:58,435 --> 00:01:01,012
+to help people build and fix AI systems,
+
+29
+00:01:01,036 --> 00:01:03,159
+so they can adapt to this new economy.
+
+30
+00:01:03,451 --> 00:01:05,110
+The views here are my own.
+
+31
+00:01:06,666 --> 00:01:07,559
+Rule one:
+
+32
+00:01:07,560 --> 00:01:09,279
+know the machine, so you can build with
+
+33
+00:01:09,279 --> 00:01:09,731
+it.
+
+34
+00:01:10,393 --> 00:01:12,553
+Affleck called it a library of vectors of
+
+35
+00:01:12,553 --> 00:01:13,248
+meaning.
+
+36
+00:01:13,540 --> 00:01:16,023
+Every word becomes a long list of numbers,
+
+37
+00:01:16,047 --> 00:01:17,301
+a point in space,
+
+38
+00:01:17,301 --> 00:01:19,738
+and similar meanings sit close together.
+
+39
+00:01:19,971 --> 00:01:21,876
+Take king, subtract man,
+
+40
+00:01:21,876 --> 00:01:24,684
+add woman, and you land right next to queen.
+
+41
+00:01:26,276 --> 00:01:27,902
+Then come the transformers,
+
+42
+00:01:27,902 --> 00:01:29,909
+the part that interprets context.
+
+43
+00:01:30,201 --> 00:01:32,813
+In twenty seventeen, eight Google researchers
+
+44
+00:01:32,813 --> 00:01:34,937
+published a paper called Attention Is All
+
+45
+00:01:34,937 --> 00:01:35,726
+You Need.
+
+46
+00:01:36,017 --> 00:01:36,830
+Its trick:
+
+47
+00:01:36,830 --> 00:01:39,256
+every word looks at every other word before
+
+48
+00:01:39,256 --> 00:01:40,730
+deciding what it means.
+
+49
+00:01:41,021 --> 00:01:43,157
+So bank next to river is not the same as
+
+50
+00:01:43,157 --> 00:01:44,457
+bank next to loan.
+
+51
+00:01:46,090 --> 00:01:47,981
+Pause on the size of that library.
+
+52
+00:01:48,110 --> 00:01:50,384
+GPT three, from twenty twenty,
+
+53
+00:01:50,385 --> 00:01:52,371
+had one hundred and seventy five billion
+
+54
+00:01:52,371 --> 00:01:53,322
+parameters.
+
+55
+00:01:53,775 --> 00:01:56,039
+Each word inside it was a list of twelve
+
+56
+00:01:56,039 --> 00:01:58,639
+thousand, two hundred and eighty eight numbers,
+
+57
+00:01:58,698 --> 00:02:00,775
+passed through ninety six layers.
+
+58
+00:02:01,438 --> 00:02:02,586
+Too many numbers?
+
+59
+00:02:02,761 --> 00:02:03,968
+Remember one thing:
+
+60
+00:02:03,992 --> 00:02:06,673
+all of it is learned from what already exists.
+
+61
+00:02:08,195 --> 00:02:10,795
+That's why Affleck said these models cross-pollinate
+
+62
+00:02:10,795 --> 00:02:12,478
+things that already exist.
+
+63
+00:02:12,769 --> 00:02:14,394
+Nothing new is created.
+
+64
+00:02:14,685 --> 00:02:16,565
+Then he conceded two words:
+
+65
+00:02:16,624 --> 00:02:17,493
+not yet.
+
+66
+00:02:17,727 --> 00:02:19,247
+And that's the honest part,
+
+67
+00:02:19,306 --> 00:02:21,558
+because remixing millions of examples can
+
+68
+00:02:21,558 --> 00:02:24,437
+still surprise us, and the models keep improving
+
+69
+00:02:24,437 --> 00:02:25,179
+fast.
+
+70
+00:02:25,726 --> 00:02:27,513
+So what can't it do today?
+
+71
+00:02:29,016 --> 00:02:29,829
+Rule two:
+
+72
+00:02:29,829 --> 00:02:31,094
+taste is the moat,
+
+73
+00:02:31,188 --> 00:02:32,998
+and it's how you know what to fix.
+
+74
+00:02:33,800 --> 00:02:35,308
+Affleck put it like this.
+
+75
+00:02:35,309 --> 00:02:37,247
+Craftsman is knowing how to work.
+
+76
+00:02:37,608 --> 00:02:39,441
+Art is knowing when to stop.
+
+77
+00:02:39,616 --> 00:02:41,230
+A model can generate forever,
+
+78
+00:02:41,230 --> 00:02:42,809
+but it can't tell when to stop,
+
+79
+00:02:42,809 --> 00:02:43,969
+or what's broken.
+
+80
+00:02:44,260 --> 00:02:45,745
+He named three gaps:
+
+81
+00:02:45,804 --> 00:02:48,451
+consistency, control and quality.
+
+82
+00:02:49,980 --> 00:02:50,896
+Quick story.
+
+83
+00:02:50,897 --> 00:02:53,207
+When Alan Parker directed Midnight Express
+
+84
+00:02:53,207 --> 00:02:54,785
+from Oliver Stone's script,
+
+85
+00:02:54,914 --> 00:02:56,632
+he cut the last ten pages,
+
+86
+00:02:56,632 --> 00:02:58,606
+a whole chase across poppy fields to the
+
+87
+00:02:58,606 --> 00:02:59,360
+border.
+
+88
+00:02:59,813 --> 00:03:02,471
+Stone still won the Oscar for that screenplay.
+
+89
+00:03:02,565 --> 00:03:04,595
+A model would have shot every page.
+
+90
+00:03:04,828 --> 00:03:06,721
+Knowing what to cut is the human job,
+
+91
+00:03:06,721 --> 00:03:08,415
+and that's what you get paid for.
+
+92
+00:03:09,986 --> 00:03:10,949
+Rule three:
+
+93
+00:03:10,973 --> 00:03:13,319
+when cost falls, volume rises,
+
+94
+00:03:13,319 --> 00:03:15,117
+and so do expectations.
+
+95
+00:03:15,664 --> 00:03:17,730
+Affleck said he wouldn't want to be in visual
+
+96
+00:03:17,730 --> 00:03:20,319
+effects, because what costs a lot will soon
+
+97
+00:03:20,319 --> 00:03:21,584
+cost a lot less.
+
+98
+00:03:21,875 --> 00:03:23,859
+Three months later, Technicolor,
+
+99
+00:03:23,860 --> 00:03:26,263
+owner of the effects houses MPC and The
+
+100
+00:03:26,263 --> 00:03:27,470
+Mill, collapsed.
+
+101
+00:03:27,761 --> 00:03:30,454
+To be fair, it blamed post pandemic finances,
+
+102
+00:03:30,454 --> 00:03:31,464
+not AI.
+
+103
+00:03:33,040 --> 00:03:34,037
+Quick quiz:
+
+104
+00:03:34,491 --> 00:03:36,314
+how often does a new season of House of
+
+105
+00:03:36,314 --> 00:03:37,509
+the Dragon arrive?
+
+106
+00:03:37,962 --> 00:03:40,493
+Twenty twenty two, twenty twenty four,
+
+107
+00:03:40,493 --> 00:03:41,897
+twenty twenty six.
+
+108
+00:03:42,560 --> 00:03:44,614
+One season every two years.
+
+109
+00:03:44,789 --> 00:03:45,914
+Affleck's bet:
+
+110
+00:03:45,973 --> 00:03:48,654
+AI could help deliver two seasons in a year.
+
+111
+00:03:49,015 --> 00:03:51,150
+Same demand, same spend,
+
+112
+00:03:51,325 --> 00:03:52,822
+just more shows to watch.
+
+113
+00:03:54,388 --> 00:03:55,281
+Rule four:
+
+114
+00:03:55,305 --> 00:03:56,616
+rights are the business.
+
+115
+00:03:57,070 --> 00:03:59,694
+Affleck hopes AI becomes a new revenue stream
+
+116
+00:03:59,694 --> 00:04:01,910
+for film, replacing DVD,
+
+117
+00:04:02,004 --> 00:04:04,175
+which he said once made up fifteen to twenty
+
+118
+00:04:04,175 --> 00:04:06,276
+percent of the economy of filmmaking.
+
+119
+00:04:06,567 --> 00:04:08,668
+That's his estimate, and published figures
+
+120
+00:04:08,668 --> 00:04:09,747
+vary widely.
+
+121
+00:04:09,980 --> 00:04:11,373
+But the idea is clear:
+
+122
+00:04:11,466 --> 00:04:13,776
+pay the people whose work gets remixed.
+
+123
+00:04:15,305 --> 00:04:17,312
+And that's the deal Disney signed.
+
+124
+00:04:17,371 --> 00:04:20,122
+A one billion dollar investment in OpenAI,
+
+125
+00:04:20,181 --> 00:04:22,700
+plus a three year licence for over two hundred
+
+126
+00:04:22,700 --> 00:04:25,649
+Disney, Marvel, Pixar and Star Wars characters
+
+127
+00:04:25,649 --> 00:04:26,600
+in Sora.
+
+128
+00:04:26,892 --> 00:04:29,596
+No actors' likenesses, and no voices.
+
+129
+00:04:29,887 --> 00:04:32,360
+A year earlier, Lionsgate had already let
+
+130
+00:04:32,360 --> 00:04:34,566
+Runway train a custom model on its film
+
+131
+00:04:34,566 --> 00:04:35,296
+library.
+
+132
+00:04:36,918 --> 00:04:39,506
+Now picture the end point Affleck described.
+
+133
+00:04:39,960 --> 00:04:41,829
+You pay thirty dollars and ask for your
+
+134
+00:04:41,829 --> 00:04:44,580
+own forty five minute episode of Succession,
+
+135
+00:04:44,674 --> 00:04:46,635
+with whatever plot twist you like.
+
+136
+00:04:46,926 --> 00:04:48,841
+He admitted it would be a little janky and
+
+137
+00:04:48,841 --> 00:04:49,816
+a little weird.
+
+138
+00:04:49,991 --> 00:04:51,489
+But it would know the characters,
+
+139
+00:04:51,489 --> 00:04:53,461
+and the rights holders would get paid.
+
+140
+00:04:55,070 --> 00:04:56,323
+The four rules.
+
+141
+00:04:56,776 --> 00:04:57,276
+One:
+
+142
+00:04:57,276 --> 00:04:59,098
+know the machine, so you can build with
+
+143
+00:04:59,098 --> 00:04:59,562
+it.
+
+144
+00:04:59,737 --> 00:05:00,374
+Two:
+
+145
+00:05:00,399 --> 00:05:01,548
+taste is the moat,
+
+146
+00:05:01,548 --> 00:05:02,998
+so you know what to fix.
+
+147
+00:05:03,545 --> 00:05:04,242
+Three:
+
+148
+00:05:04,242 --> 00:05:06,366
+when cost falls, volume rises,
+
+149
+00:05:06,366 --> 00:05:07,596
+so prepare for it.
+
+150
+00:05:08,142 --> 00:05:08,758
+Four:
+
+151
+00:05:08,758 --> 00:05:09,930
+rights are the business,
+
+152
+00:05:09,930 --> 00:05:11,137
+so start one.
+
+153
+00:05:11,428 --> 00:05:14,271
+AI moves fast, and the bar moves with it.
+
+154
+00:05:14,632 --> 00:05:16,013
+Which rule is yours?
+
+155
+00:05:16,304 --> 00:05:17,580
+Tell me in the comments.
+
+156
+00:05:19,326 --> 00:05:21,358
+And if you want to learn to build with AI,
+
+157
+00:05:21,358 --> 00:05:22,762
+and fix it when it breaks,
+
+158
+00:05:22,786 --> 00:05:25,398
+join our Delivery Pilot community on Skool.
+
+159
+00:05:25,758 --> 00:05:28,266
+Students are free, at our Eventbrite meetups
+
+160
+00:05:28,266 --> 00:05:29,542
+and in the community.
+
+161
+00:05:29,717 --> 00:05:31,319
+The link is in the description.
+
+162
+00:05:31,412 --> 00:05:32,677
+See you in the cockpit.

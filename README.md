@@ -4,13 +4,14 @@
 |---|---|
 | 📝 **Review + versions (home page)** | https://transformers.fly.dev/ |
 | ▶️ Player | https://transformers.fly.dev/player.html |
-| 🎬 **Draft MP4** | https://transformers.fly.dev/renders/draft-v3.mp4 (older versions in the review tool's picker) |
+| 🎬 **Final MP4** | https://transformers.fly.dev/renders/final.mp4 (drafts in the review tool's picker) |
+| 📺 YouTube (scheduled 1 Dec 2026, 19:00 UK) | https://youtu.be/ClPn5a1IfP8 |
 | 💸 Cost | https://transformers.fly.dev/cost.html |
 | 📐 Spec (this video) | [SPEC.md](SPEC.md) · 🎙️ [FINAL_SCRIPT.md](FINAL_SCRIPT.md) · 📝 [FEEDBACK.md](FEEDBACK.md) |
 | 🔁 How draft-v1 was made | [docs/PIPELINE.md](docs/PIPELINE.md) (sequence diagram) |
 | 🧭 Style + process | [MASTER_SPEC.md](MASTER_SPEC.md) (from november-2026-last-video) |
 
-**Status:** draft-v3, first paid build (stage 3): ElevenLabs voice, one music track, 3 hero clips, $1.39 of the $4 cap ([cost page](https://transformers.fly.dev/cost.html)). Waiting for review. Versions and the expected stages live in [versions.json](versions.json) and on the review page.
+**Status:** final, on YouTube (private), **scheduled public 1 Dec 2026, 19:00 UK**: https://youtu.be/ClPn5a1IfP8. Paid build cost $1.39 of the $4 cap ([cost page](https://transformers.fly.dev/cost.html)).
 
 Rebuild: `python3 scripts/make_vo.py && python3 scripts/build_composition.py && python3 scripts/make_final_script.py`, then check, render, ship (MASTER_SPEC §1.1).
 

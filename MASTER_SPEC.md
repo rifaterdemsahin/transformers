@@ -48,7 +48,7 @@ The biggest lever is Kling seconds: every 5 s clip is $0.35, a 10 s clip $0.70, 
 4. **Fact-check everything**, creator notes included: a claim without a primary source is reworded to what can be verified and raised as an open question.
 5. **Money:** nothing paid before the spend gate. After it: live prices → estimate → stay inside the cap → log every call → `/cost.html`. Keys only from Azure Key Vault into a session-only env file; never in git, docs, logs, prompts or chat. A key pasted in chat is used session-only and should be rotated.
 6. **Long jobs** run in the background with `set -o pipefail`; the creator is told what is running and what it costs.
-7. **Never publish to YouTube without a separate approval**, and then only as private.
+7. **After the fal.ai content generation, auto upload in private mode and check content claims** (creator's rule, 2026-11-29). Once the paid build passes QA: re-check every claim against its source (§9b step 0), render the delivery file, then upload it **private** without waiting for another go-ahead. **Going public, or scheduling a release, needs the creator's explicit say-so**; space releases at least **2 days** after the channel's last public video (`publish_youtube.py recent`).
 8. **Every round ends with a report:** live URL, version, runtime, scene count, spend so far (paid stages), what changed, claims dropped or fixed, open questions. Then wait for review.
 9. **Update this MASTER_SPEC at the end of every task** with what was learned (§13), in this repo, and copy it into the video's repo.
 
@@ -434,12 +434,16 @@ Ported from `live-overlay-video/scripts/publish.py`; tokens come from the Key Va
 
 | Step | Command | Notes |
 |---|---|---|
+| 0. Claims check (**before every upload**) | re-fetch every source in `SPEC.md §5`; each claim SUPPORTED / PARTLY / NOT FOUND; replace sources that block bots (403) with another primary source (e.g. the administrator's own notice); paraphrase anything the source doesn't say word for word; log the table in `SPEC.md` | transformers: 10 claims re-checked; two 403 sources replaced (Interpath), a misquote-prone line paraphrased in the description |
+| Captions (free) | `python3 scripts/make_captions.py` | `captions/en.srt` from the ElevenLabs word timings |
+| Thumbnail (free) | `thumbnail.html` (1280×720, headline over a keyframe already paid for) → `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1280,720 --virtual-time-budget=4000 --screenshot=renders/thumb.png file://$PWD/thumbnail.html` | no new fal spend; no faces of real people |
+| Release slot (read-only) | `python3 -I scripts/publish_youtube.py recent` | last 10 uploads with privacy, upload and `publishAt` times; schedule ≥ 2 days after the last public video, in the UK evening (the channel's usual 19:00–23:00) |
 | Metadata | `python3 scripts/make_youtube_meta.py` | `youtube.json`: title, description with **chapters from `scenes.json`**, intro and "views are my own", CTA link, AI disclosure, tags |
 | One-time auth (**creator** clicks consent) | `uv run --with google-auth-oauthlib python3 scripts/youtube_auth.py` | uses the Key Vault client `youtube-client-secret`; consent page → info@pexabo.com → the **rifaterdemsahin** brand channel; stored in the Key Vault as `youtube-token-rifaterdemsahin` **only if the channel title matches**. Done once per channel; future projects reuse it |
 | Check (read-only) | `python3 -I scripts/publish_youtube.py check` | prints which channel the token belongs to; mismatch = exit 1 |
 | Dry run | `python3 -I scripts/publish_youtube.py upload` | prints exactly what would be sent |
-| Upload | `python3 -I scripts/publish_youtube.py upload --go` | **always PRIVATE**, plus `containsSyntheticMedia: true`; thumbnail A and `captions/en.srt` best-effort; logged in `perf/youtube_uploads.jsonl` |
-| Post-upload metadata | `python3 -I scripts/publish_youtube.py update <id> --go [--thumb renders/ab/thumb-B.jpg]` · `verify <id>` | re-push title, description, tags, status (embeddable, AI disclosure); `verify` shows processing, thumbnail, captions |
+| Upload | `python3 -I scripts/publish_youtube.py upload --go --file renders/final.mp4 [--publish-at 2026-12-01T19:00:00Z]` | **always PRIVATE**; `--publish-at` (creator-approved only) makes YouTube flip it public at that time; plus `containsSyntheticMedia: true`; thumbnail A and `captions/en.srt` best-effort; logged in `perf/youtube_uploads.jsonl` |
+| Post-upload metadata | `python3 -I scripts/publish_youtube.py update <id> --go [--thumb renders/ab/thumb-B.jpg]` · `verify <id>` | re-push title, description, tags, status (embeddable, AI disclosure; **keeps `publishAt`**, so a scheduled release survives an update). The API accepts `containsSyntheticMedia` but doesn't echo it back: confirm "Altered or synthetic content" in Studio; `verify` shows processing, thumbnail, captions |
 | Replace a version | `upload --go` (new) → `verify <new id>` → `delete <old id>` (dry run) → `delete <old id> --go` | **upload the new version first**, delete the old one only after the new one has processed |
 | A/B kit | `renders/ab/thumb-{A,B,C}.jpg` (1280×720 JPG, under 2 MB) + [`docs/AB_TEST.md`](docs/AB_TEST.md) | three thumbnail angles (number · identity · emotion) + three titles; Test & Compare is started **in Studio** (no API) |
 | Go public (**creator**) | YouTube Studio | after the sources and links in the description are final, "Altered or synthetic content: Yes" is set and the A/B test is started; the creator flips visibility |
@@ -544,4 +548,10 @@ Lessons from later videos built on this kit. Each entry says whether this repo's
 - **Log from the first call:** the previous video's `perf/fal_calls.jsonl` started late, so its cost could only be read off the fal dashboard.
 - **CassetteAI max is 180 s**: a single track must be looped (crossfade) for longer edits.
 - **A key pasted in chat** goes into a session-only env file (`umask 077`, scratchpad) and nowhere else; ask the creator to rotate it after (or use short-lived keys).
+
+**transformers (2026-11-29, delivery + scheduled release)**:
+- Polish round with no notes → no spend, no duplicate draft: went straight to the delivery render (`renders/final.mp4`, 68 MB).
+- Auto private upload after the paid build is now the rule (§0b item 7); this one was scheduled for 2026-12-01 19:00 UTC on the creator's request, two days after the previous release.
+- `publish_youtube.py update` used to rewrite the status without `publishAt`, which would have cancelled a scheduled release; it now keeps it.
+- The YouTube API doesn't echo `containsSyntheticMedia`: tick "Altered or synthetic content" in Studio.
 

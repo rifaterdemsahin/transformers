@@ -1,6 +1,6 @@
 {
- "current": "draft-v3",
- "stage": 3,
+ "current": "final",
+ "stage": 6,
  "stages": [
   {
    "n": 1,
@@ -47,11 +47,25 @@
    "name": "YouTube (private)",
    "icon": "📺",
    "phase": "Separate approval",
-   "what": "Uploaded as private. You add the sources and links, then make it public in YouTube Studio.",
-   "prompt": "Prepare the YouTube upload of renders/final.mp4 as PRIVATE (separate approval: nothing public). Generate the metadata (scripts/make_youtube_meta.py) with every source from SPEC.md §5 and the source credit in the description, chapters from scenes.json, captions/en.srt, and the best thumbnail. Load the channel token from Key Vault (youtube-token-rifaterdemsahin). Run publish_youtube.py check and a dry run, show me the title, description and tags, and upload only after I say go."
+   "what": "After the paid build passes QA and the claims check, the delivery file is uploaded PRIVATE automatically. Going public or scheduling a release needs your say-so; releases are spaced ≥ 2 days apart.",
+   "prompt": "Release {current}: re-check every claim in SPEC.md §5 against its source, make captions and a free thumbnail, generate the YouTube metadata (sources, credits, chapters, AI disclosure), look up the channel's last release (publish_youtube.py recent), and upload PRIVATE scheduled to go public [DATE/TIME, ≥ 2 days after the last release]. Load the channel token from Key Vault (youtube-token-rifaterdemsahin). Then update versions.json, SPEC.md and MASTER_SPEC.md, commit, push, deploy, and send me the Studio link."
   }
  ],
  "versions": [
+  {
+   "id": "final",
+   "date": "2026-11-29",
+   "runtime": "5:37",
+   "mp4": "/renders/final.mp4",
+   "scenes": "/renders/final.scenes.json",
+   "vo": "/renders/final.vo.json",
+   "changes": [
+    "Delivery render of draft-v3 (no polish notes, $0 extra)",
+    "Claims re-checked against sources",
+    "Captions + free thumbnail",
+    "On YouTube (private), scheduled public release 1 Dec 2026, 19:00 UK: https://youtu.be/ClPn5a1IfP8"
+   ]
+  },
   {
    "id": "draft-v3",
    "date": "2026-11-29",
