@@ -425,7 +425,7 @@ Rules on every rung:
 - **Rung 4 images need clearance:** image search finds pictures, it doesn't license them. Prefer the company's press kit, your own screenshots, Creative Commons (Bing: *License* filter; Google: *Tools → Usage rights*), Unsplash or Pexels; otherwise use only under UK fair dealing for criticism/review with on-screen or description credit. Log each image's URL and licence in `assets/media/<scene>.sources.json`.
 - The generator drops a scene's `.broll` placeholder automatically once `assets/media/<scene>.mp4` exists.
 
-## 11. Banned in this style## 11. Banned in this style
+## 11. Banned in this style
 
 neon, glow, lens flares, particles · purple/blue gradients, glass cards · everything appearing at once · text that moves while it's read · KPI grids of decorative numbers · logos docked in corners · profanity · `VERIFY`/source lower-thirds on screen (keep sources in SPEC + description) · a finished diagram dropped on screen in one go (build it as the voice names each part).
 
@@ -458,9 +458,13 @@ neon, glow, lens flares, particles · purple/blue gradients, glass cards · ever
 
 ## 13. Lessons log
 
-**transformers (2026-11-29, draft-v1):**
-- **`pop` vs the scene push:** the push tweens `scale` on every direct child of a scene, which overrides `pop`'s scale-from-0, so a popped element shows before its cue. `pop` now also fades from `opacity: 0`. Check an early frame of any scene with pops, not only the 90% snapshot.
-- **Phase 1 loudness:** Kokoro lines normalised to −18 LUFS with no music measure ≈ −19 dB mean at `data-volume 0.9`; use **0.63** (`VO_VOL` in `build_composition.py`) to land at ≈ −22 dB.
-- **Copying the kit:** delete scene-specific CSS from the previous video (e.g. `#s15.scene{background:transparent}` for background footage), or a dark scene renders on paper.
-- **Kicker at 28 px**, not 26, to clear the reading floor in `hyperframes check`.
-- **Short sources:** a 2-minute clip can't fill 4 minutes. Keep its thesis and quotes, and add only verified facts that explain or test each claim (SPEC §5 lists them).
+Lessons from later videos built on this kit. Each entry says whether this repo's generator already has the fix; if not, apply it in the new video's copy (and here, when convenient).
+
+**transformers, "The Remix Engine" (2026-11-29, draft-v1)** · [repo](https://github.com/rifaterdemsahin/transformers) · fixes live in its `scripts/`:
+- **`pop` vs the scene push:** the push tweens `scale` on every direct child of a scene, which overrides `pop`'s scale-from-0, so a popped element is visible before its cue. Fix: `pop` also fades from `opacity: 0` (`build_composition.py`, the `const pop=` line). Check an early frame of any scene with pops, not only the 90% snapshot. *Not yet patched here.*
+- **Phase 1 loudness:** Kokoro lines normalised to −18 LUFS with no music measure ≈ −19 dB mean at `data-volume="0.9"`. Use **0.63** (a `VO_VOL` constant in `build_composition.py`) to land at ≈ −22 dB. Phase 2 (music + SFX) keeps 0.9 until measured. *Not yet patched here.*
+- **Copying the kit:** delete scene-specific CSS from the previous video, e.g. `#s09.scene,#s15.scene{background-color:transparent}` (this video's background footage). Left in, it made the next video's dark CTA render on paper. Add "remove scene-specific CSS" to the §12 copy step.
+- **Kicker at 28 px**, not 26 (`.kick` in `composition.css`), to clear the 28 px reading floor in `hyperframes check`. *Not yet patched here.*
+- **Short sources:** a 2-minute clip can't fill a 4–18 min explainer on its own. Keep its thesis and quotes, and add only verified facts that explain or test each claim, each listed in SPEC §5 with a primary source.
+- **Fly org limit:** `fly deploy` warned the org is at 153 of 160 machines. Destroy or scale down old review apps before starting new ones.
+
