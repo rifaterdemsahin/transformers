@@ -57,5 +57,8 @@ Chat:
 - **"Unknown research time for reverse response marketing at the top"** → stage 0 row on the cost page and MASTER_SPEC: time unknown, before the repo exists.
 - **"Claims page and menu, link to the Studio claims page, check it passes"** → /claims.html (in every menu): 10/10 content claims supported; YouTube Studio claims: "No claims were found in this video" → PASS.
 
+## Chat (2026-11-29): pipeline page + A/B kit
+- **"Pipeline page: generation pipeline and what remains, A/B test with images and alternative titles, links, show what is done"** → /pipeline.html in every menu: 21 steps from research to applying the A/B winner, each done / scheduled / remaining with who does it, links and images; 17/21 done. A/B kit: 3 free thumbnails (A idea · B 13 months · C build/fix) + 3 titles with copy buttons; guide in docs/AB_TEST.md. Remaining (yours, in Studio): tick AI content, upload A/B/C to Test & Compare, then apply the winner; going public is scheduled.
+
 ## Final: your notes
 _(release scheduled; tick "Altered or synthetic content" in Studio)_

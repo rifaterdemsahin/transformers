@@ -1,0 +1,15 @@
+{
+ "video_id": "ClPn5a1IfP8",
+ "thumbnails": [
+  {"id": "A", "file": "renders/ab/thumb-A.jpg", "angle": "Idea / contrast: “AI makes it CHEAP. Not GOOD.” over the soundstage", "hypothesis": "The thesis in four words; strongest for curious, skeptical viewers", "default": true},
+  {"id": "B", "file": "renders/ab/thumb-B.jpg", "angle": "Prediction / number: “He called it 13 MONTHS early.” over the TV room", "hypothesis": "Celebrity + a proven prediction; the curiosity-gap click"},
+  {"id": "C", "file": "renders/ab/thumb-C.jpg", "angle": "Identity / benefit: “Build it. Fix it. Ship it.” over the cockpit", "hypothesis": "The core message and the Delivery Pilot identity; best for builders"}
+ ],
+ "titles": [
+  {"id": 1, "title": "The Remix Engine: What Ben Affleck Got Right About AI", "current": true},
+  {"id": 2, "title": "Ben Affleck Called AI's Next Move 13 Months Early"},
+  {"id": 3, "title": "AI Makes Things Cheap, Not Good: 4 Rules to Build and Fix It"}
+ ],
+ "pairings": "Title 1 + thumbnail B (the title names the idea, the thumbnail the proof) · Title 2 + thumbnail A (the title has the number, the thumbnail the thesis) · Title 3 + thumbnail C (both about building).",
+ "how": "YouTube Studio → Content → the video → Details → Thumbnail → Test & Compare (and Title, if your Studio offers it) → upload A, B, C → Done. The YouTube Data API can't start or read these tests. YouTube picks the winner by watch-time share, usually within days to two weeks."
+}

@@ -1,0 +1,6 @@
+{
+ "note": "Steps only the creator can do in YouTube Studio (no API). Set to true when done, then rebuild.",
+ "ab_test_started": false,
+ "synthetic_content_ticked": false,
+ "ab_winner_applied": false
+}

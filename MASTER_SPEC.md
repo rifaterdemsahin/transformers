@@ -45,6 +45,16 @@ Follow it top to bottom for a new video. A per-video `SPEC.md` only records what
 
 The previous video (november-2026-last-video) cost ≈ $3.45 in fal.ai, mostly Kling ($2.10). Fly.io hosting auto-stops when idle: ≈ $0. Biggest levers: Kling seconds (money and time), the number of draft rounds (time) and the creator's review turnaround (elapsed).
 
+### The pipeline page (always)
+
+**Every video has a pipeline page** (`scripts/make_pipeline.py` → **`/pipeline.html`**, run by the build, in every menu). It shows the whole flow as a vertical pipeline, 21 steps across Research · Phase 1 · Gate · Phase 2 · Delivery · Release · A/B test · Launch · After launch. Each step has:
+- a status: ✓ done · ◷ scheduled · ○ remaining · ? not logged;
+- who does it (agent or creator);
+- links (repo, transcript, claims, script, drafts, cost, media, final MP4, captions, YouTube, Studio);
+- images where they help (keyframes, A/B thumbnails).
+
+Status is **derived from the files each step produces** (transcript, vo.json, words.json, media, music, renders, youtube.json, the upload log, claims.json), so it can't drift. The steps only the creator can do in Studio (tick "Altered or synthetic content", start Test & Compare, apply the A/B winner) are ticked in `perf/pipeline_status.json`. The A/B kit sits at the bottom: three thumbnails with downloads, three titles with copy buttons, pairings and the Studio steps.
+
 ### The cost page (always)
 
 **Every video has a cost page from its first draft:** `scripts/make_cost.py` → **`/cost.html`** + `cost.json`, and `build_composition.py` runs it on every build, so it can't go stale. It shows: the research stage at the top (time unknown), **repo creation → YouTube elapsed time**, spend vs the cap (no cap before stage 2), **agent time, machine time, elapsed time and money per stage**, where the money went by model, the comparison with the previous video, what kept it down, and every fal call.
@@ -76,6 +86,7 @@ The previous video (november-2026-last-video) cost ≈ $3.45 in fal.ai, mostly K
 | Spec, script, feedback log | `/SPEC.md`, `/FINAL_SCRIPT.md`, `/FEEDBACK.md` | every round |
 | Cost page (time and money per stage, spend vs cap, every call) | `/cost.html`, `/cost.json` | always, from the first draft |
 | Claims page (content claims + sources, YouTube copyright check, link to Studio claims) | `/claims.html`, `/claims.json` | always; YouTube check after upload |
+| **Pipeline page**: every step from research to the A/B test, done / scheduled / remaining, with links, stills and the A/B kit | `/pipeline.html` | always |
 | Delivery MP4 + captions | `/renders/final.mp4`, `captions/en.srt` | stage 5 |
 | Private YouTube upload + metadata (sources and credits in the description) | YouTube Studio | stage 6, after approval |
 | Source code, history | `github.com/rifaterdemsahin/<repo>` | always |
@@ -461,7 +472,7 @@ Ported from `live-overlay-video/scripts/publish.py`; tokens come from the Key Va
 | Upload | `python3 -I scripts/publish_youtube.py upload --go --file renders/final.mp4 [--publish-at 2026-12-01T19:00:00Z]` | **always PRIVATE**; `--publish-at` (creator-approved only) makes YouTube flip it public at that time; plus `containsSyntheticMedia: true`; thumbnail A and `captions/en.srt` best-effort; logged in `perf/youtube_uploads.jsonl` |
 | Post-upload metadata | `python3 -I scripts/publish_youtube.py update <id> --go [--thumb renders/ab/thumb-B.jpg]` · `verify <id>` | re-push title, description, tags, status (embeddable, AI disclosure; **keeps `publishAt`**, so a scheduled release survives an update). The API accepts `containsSyntheticMedia` but doesn't echo it back: confirm "Altered or synthetic content" in Studio; `verify` shows processing, thumbnail, captions |
 | Replace a version | `upload --go` (new) → `verify <new id>` → `delete <old id>` (dry run) → `delete <old id> --go` | **upload the new version first**, delete the old one only after the new one has processed |
-| A/B kit | `renders/ab/thumb-{A,B,C}.jpg` (1280×720 JPG, under 2 MB) + [`docs/AB_TEST.md`](docs/AB_TEST.md) | three thumbnail angles (number · identity · emotion) + three titles; Test & Compare is started **in Studio** (no API) |
+| A/B kit (**every video**, free) | `thumbnail.html?v=A|B|C` (three angles over keyframes already paid for: idea · number/proof · identity) → headless Chrome → `renders/ab/thumb-{A,B,C}.jpg` (1280×720 JPG, under 2 MB) + three titles in `perf/ab.json` + [`docs/AB_TEST.md`](docs/AB_TEST.md); shown with download and copy buttons on `/pipeline.html#ab` | three thumbnail angles (number · identity · emotion) + three titles; Test & Compare is started **in Studio** (no API) |
 | Go public (**creator**) | YouTube Studio | after the sources and links in the description are final, "Altered or synthetic content: Yes" is set and the A/B test is started; the creator flips visibility |
 
 **Deletion rule:** we only ever delete a video **we created in this session**:
@@ -573,3 +584,4 @@ Lessons from later videos built on this kit. Each entry says whether this repo's
 
 **transformers (2026-11-29, stage costs)**: measured time and money per stage (§0b). The cost page is now built on every build from the first draft, with time next to money per stage; the review tool remembers previous changes.
 - **Claims page** (`/claims.html`, in every menu): 10/10 content claims supported; YouTube Studio claims check PASS ("No claims were found in this video"), linked to https://studio.youtube.com/video/ClPn5a1IfP8/claims.
+- **Pipeline page** (`/pipeline.html`): 17/21 steps done; remaining = tick AI content, upload the A/B variants (3 free thumbnails + 3 titles), go public (scheduled), apply the winner.
