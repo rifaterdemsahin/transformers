@@ -11,6 +11,7 @@ Follow it top to bottom for a new video. A per-video `SPEC.md` only records what
 | | |
 |---|---|
 | **Format** | 16:9, 1920×1080, 30 fps, 4–18 min long-form (+ optional 45 s shorts) |
+| **Core message** | **AI is moving fast and raising what's expected of everyone's skills: we need to build with AI and learn to fix it.** Every video carries it, whatever the topic (§4 rule 10). |
 | **Spine** | One thesis, argued with real numbers, scene by scene. Every scene = one voice line + one picture of one idea. |
 | **Voice** | English narrator drives the clock. No on-camera presenter. |
 | **Look** | Light *chart paper* for numbers and story; *dark cockpit* for turning points and the close. Orange = the decline / the loser. Teal = the upswing / the winner. |
@@ -217,7 +218,7 @@ Headline emphasis: `<em>` = orange word, `<strong>` = teal word. One emphasised 
 
 ### 3.5b Emoji
 
-Allowed **as characters** (riders on a chart, a 🎓 in a CTA) when they carry meaning; never as bullet decoration. Max 2 per scene.
+**Use emojis wherever they make sense** (creator's rule, 2026-11-29): about one per headline, rule banner, card label, chip or recap row, chosen for meaning (🧠 know · 🎨 taste · 🛠️ build · 🔧 fix · 📈 growth · ⚖️ rights · ✂️ cut · 🏆 award · 🤝 deal · 🧾 receipt · ⚠️ caveat). Also as characters (riders on a chart, a 🎓 in a CTA). Never inside a number or a count-up, never several in a row, never as bullet decoration. Renders use Apple Color Emoji on macOS: check them in the snapshots.
 
 ### 3.6 Light vs dark
 
@@ -240,14 +241,16 @@ Allowed **as characters** (riders on a chart, a 🎓 in a CTA) when they carry m
 9. **Keep the honesty beats** (the source's own caveats) and add one where a number is contested.
 10. **Retention structure:**
     - **Hook (scene 1):** the bold line plus the headline number within ~12 s.
-    - **Scene 2:** the old deal is dead; promise the N rules.
+    - **Scene 2:** the old deal is dead; **state the core message** (§0: AI raises the bar, so build with it and learn to fix it); promise the N rules.
+    - **Core message throughout:** tie at least one rule to *building with AI* and one to *fixing it*, and say it again in the recap and the CTA. If the source's rules don't fit, add the link in a clause ("Rule one: know the machine, so you can build with it").
     - **Creator intro (right after the hook):** "Quick intro before we start. I'm Rifat Erdem Şahin, based in the UK, working at IBM. My mission: help people build and fix AI systems so they can adapt to the new economy." Friendly light card, with no AI-generated face: a monogram or a real photo. In the voice text, write the name as **Şahin** so TTS pronounces it the Turkish way.
     - **Signpost every rule** as its section starts ("Rule two: …").
     - **A pattern interrupt** every ~60 s or after 3+ data scenes ("Too many numbers? Remember one.").
     - **An open loop** at the end of a section that bridges into the next rule.
-    - **Second-last scene:** centred recap of the rules → "Which rule is yours this year? Tell me in the comments."
+    - **Second-last scene:** centred recap of the rules (with their build/fix clauses) + one line of the core message → "Which rule is yours this year? Tell me in the comments."
     - **Last scene:** a dedicated, **centred CTA end card**: Delivery Pilot on Skool, free for students (Eventbrite meetups + Skool community), "link in the description", "see you in the cockpit". The CTA gets its own scene and voice line; never share it with the recap.
-11. **Credit the source** in the description (the creator prefers no on-screen credit). If the source is a third party, confirm the rights or frame the piece as commentary before publishing.
+11. **Tell it as a story.** Narrate what the speaker said, conceded or did. Leave interviewers, hosts and moderators out of the voice and the frame unless their question is the point (creator note, transformers v2).
+12. **Credit the source** in the description (the creator prefers no on-screen credit). If the source is a third party, confirm the rights or frame the piece as commentary before publishing.
 
 ### `scripts/vo.json` format
 
@@ -357,10 +360,10 @@ S.append(dict(
 
 ## 9. Web delivery (Fly.io)
 
-- **nginx:alpine** on port 8080; `/` → `player.html`; `.md/.txt/.srt/.vtt` served as UTF-8 text; `/assets/` sets `types { audio/wav wav; audio/mpeg mp3; }` and `Accept-Ranges`; `/renders/` is cacheable with ranges.
-- `Dockerfile` copies: `player.html review.html index.html *.md scenes.json`, `scripts/vo.json`, `assets/vo-*.wav`, `transcripts/<id>.{txt,srt}`, `renders/`.
+- **nginx:alpine** on port 8080; **`/` → `review.html`** (the review tool is the home page, so reviewers land on it by default; `index review.html`); the player is `/player.html`; `.md/.txt/.srt/.vtt` served as UTF-8 text; `/assets/` sets `types { audio/wav wav; audio/mpeg mp3; }` and `Accept-Ranges`; `/renders/` is cacheable with ranges.
+- `Dockerfile` copies: `player.html review.html index.html *.md scenes.json versions.json`, `scripts/vo.json`, `assets/vo-*.wav`, `transcripts/<id>.{txt,srt}`, `renders/`.
 - `fly.toml`: `primary_region = "lhr"`, `auto_stop_machines = "stop"`, `min_machines_running = 0`, 256 MB shared CPU. First deploy: `fly apps create <repo-name>`, then `fly deploy --ha=false`.
-- Pages: **`/`** player (iframe of `index.html` + synced `<audio>`, scene menu, scrubber) · **`/review.html`** feedback · **`/renders/draft-vN.mp4`** · `/SPEC.md` · `/SCRIPT.en.md` · `/FEEDBACK.md` · `/transcripts/<id>.txt`.
+- Pages: **`/`** = **`/review.html`** review tool (version picker + 🗺️ Stages) · **`/player.html`** player (iframe of `index.html` + synced `<audio>`, scene menu, scrubber) · **`/renders/draft-vN.mp4`** · `/SPEC.md` · `/SCRIPT.en.md` · `/FEEDBACK.md` · `/transcripts/<id>.txt`.
 
 ---
 
@@ -394,13 +397,14 @@ Channel guard: the uploader **refuses** any channel whose title doesn't contain 
 
 ## 10. Review loop
 
-1. Reviewer opens `/review.html`, plays the MP4, presses **N** at a moment, picks a type (visual / voice / script / timing / fact / other) and a priority (must / should / nice), writes the note, then **⌘+Enter**.
+0. **Versions and stages.** `versions.json` lists every draft (`id`, date, runtime, MP4, a per-version scene map and script in `renders/<id>.scenes.json` / `renders/<id>.vo.json`, and what changed), plus `current` and the `stage` the video is at. The review tool reads it: a **version picker** (`?v=draft-v1` opens an older one; notes are stored per version, and old notes stay aligned because each version keeps its own scene map) and a **🗺️ Stages** button that opens a modal of the expected stages of updates: 1 Draft rounds (free) → 2 Spend gate 💳 → 3 Paid build → 4 Polish review → 5 Delivery render → 6 YouTube (private), with "you are here". It also opens once on a reviewer's first visit. Reference implementation: [transformers `review.html`](https://github.com/rifaterdemsahin/transformers/blob/main/review.html) + [`versions.json`](https://github.com/rifaterdemsahin/transformers/blob/main/versions.json); copy both for a new video.
+1. Reviewer opens the site (`/` = the review tool), plays the MP4, presses **N** at a moment, picks a type (visual / voice / script / timing / fact / other) and a priority (must / should / nice), writes the note, then **⌘+Enter**.
 2. **📋 Copy for Claude** produces `N. **[mm:ss.s] SNN · type · PRIORITY**: note`, followed by that scene's voice line → paste in chat.
 3. Log the notes in `FEEDBACK.md` under "Draft vN: your notes" and act on them by type:
    - voice / script → `vo.json` → `make_vo.py`
    - visual / timing → `build_composition.py` / `composition.css`
    - fact → `SPEC.md §Sources` + the scene's `.src`
-4. **Phase 1:** rebuild with Kokoro (free). **Phase 2:** re-voice only the changed scenes (`make_vo.py --engine elevenlabs --paid --only sNN`), then `make_audio.py --remix`. Then `make_final_script.py` → check → render `draft-v(N+1).mp4` → bump `VERSION` + MP4 path in `review.html` and the title in `player.template.html` → commit, push, deploy.
+4. **Phase 1:** rebuild with Kokoro (free). **Phase 2:** re-voice only the changed scenes (`make_vo.py --engine elevenlabs --paid --only sNN`), then `make_audio.py --remix`. Then `make_final_script.py` → check → render `draft-v(N+1).mp4` → copy `scenes.json` + `scripts/vo.json` to `renders/draft-v(N+1).{scenes,vo}.json` → add the version at the top of `versions.json` (set `current`; bump `stage` when a stage is passed) and to `SPEC.md §0 Versions` → bump the title + MP4 link in `player.template.html` → commit, push, deploy. Keep older MP4s so the picker can compare.
 5. A larger rewrite (a retention brief) → keep the previous `vo.json` as `scripts/vo.vN.json` and log the brief and each note → change in `FEEDBACK.md`.
 
 ---
@@ -434,7 +438,7 @@ neon, glow, lens flares, particles · purple/blue gradients, glass cards · ever
 ## 12. New video checklist
 
 **Phase 1 · free**
-- [ ] New repo; copy `MASTER_SPEC.md`, `scripts/`, `player.template.html`, `review.html`, `performance.html`, `thumbnails.html`, `nginx.conf`, `Dockerfile`, `.dockerignore`, `.gitignore`, `package.json`, `hyperframes.json`, `CLAUDE.md`; set the `fly.toml` app name
+- [ ] New repo; copy `MASTER_SPEC.md`, `scripts/`, `player.template.html`, `review.html` + `versions.json` (from transformers, §10 step 0), `performance.html`, `thumbnails.html`, `nginx.conf`, `Dockerfile`, `.dockerignore`, `.gitignore`, `package.json`, `hyperframes.json`, `CLAUDE.md`; set the `fly.toml` app name
 - [ ] Download and transcribe the source (§1.1 steps 1–2)
 - [ ] Write `SPEC.md` (source, thesis, scene table, ASR fixes, sources to verify)
 - [ ] Write `scripts/vo.json` (§4) → `make_vo.py` (Kokoro)
@@ -467,4 +471,12 @@ Lessons from later videos built on this kit. Each entry says whether this repo's
 - **Kicker at 28 px**, not 26 (`.kick` in `composition.css`), to clear the 28 px reading floor in `hyperframes check`. *Not yet patched here.*
 - **Short sources:** a 2-minute clip can't fill a 4–18 min explainer on its own. Keep its thesis and quotes, and add only verified facts that explain or test each claim, each listed in SPEC §5 with a primary source.
 - **Fly org limit:** `fly deploy` warned the org is at 153 of 160 machines. Destroy or scale down old review apps before starting new ones.
+
+**transformers (2026-11-29, draft-v2)**, creator notes and QA:
+- **Core message, emojis, story-telling** are now style rules (§0, §3.5b, §4 rules 10–11).
+- **Review tool is the home page** with versions and a stages modal (§9, §10 step 0).
+- **Centred flex rows wrap:** `.rules.center` uses `left:50%; translateX(-50%)`, so its width shrinks to half the frame and long rows wrap into two columns. Wrap each row's text in one `<span>` and add `white-space:nowrap`.
+- **Big numbers in cards:** a 120 px quote ("Not yet.") wrapped and pushed its caption out of the card, and `check` didn't flag it. Use `white-space:nowrap` and size to the card, and look at every changed card in the 90% snapshot *and* one frame pulled from the MP4.
+- **Class names in `review.html`:** `.now` is the now-playing bar; a new `.stage.now` picked up its `flex-wrap`. Prefix new UI classes.
+- **Fact-check creator notes too:** a note's claim ("Stone said the script was cut in half") had no source; the director's own making-of gave a verifiable version ("the last ten pages"). Use that and ask.
 

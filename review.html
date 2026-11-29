@@ -63,22 +63,43 @@
   .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--teal);color:#070b14;font:600 13px 'JetBrains Mono',monospace;padding:10px 16px;border-radius:8px;opacity:0;transition:opacity .2s;pointer-events:none}
   .toast.show{opacity:1}
   .c-visual{border-left-color:#0bb5a4}.c-voice{border-left-color:#7aa2ff}.c-script{border-left-color:#f2c14e}.c-timing{border-left-color:#e5470e}.c-fact{border-left-color:#ff7ab6}.c-other{border-left-color:#8fa3b0}
+  .vsel{font:600 12px 'JetBrains Mono',monospace}
+  .chg{font-size:13px;line-height:1.5;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:10px;padding:8px 14px}
+  .chg b{color:var(--ink)}
+  .modal{position:fixed;inset:0;background:rgba(3,6,12,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+  .modal[hidden]{display:none}
+  .mbox{background:var(--panel);border:1px solid var(--border);border-radius:16px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:22px 24px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+  .mbox h2{font:800 22px Outfit,sans-serif;margin-bottom:4px}
+  .mbox .lead{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .stage{display:flex;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;opacity:.75}
+  .stage.done{opacity:.55}
+  .stage.cur{opacity:1;border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);background:rgba(11,181,164,.06)}
+  .stage .ic{font-size:22px;line-height:1}
+  .stage .nm{font:700 15px Outfit,sans-serif}
+  .stage .ph{font:600 11px 'JetBrains Mono',monospace;color:var(--muted);margin-left:6px}
+  .stage .tag{font:600 11px 'JetBrains Mono',monospace;color:#070b14;background:var(--teal);border-radius:999px;padding:1px 8px;margin-left:6px}
+  .stage p{font-size:13px;line-height:1.45;color:var(--muted);margin-top:3px}
+  .mbox .close{float:right}
   @media (max-width:980px){main{grid-template-columns:1fr;overflow:auto}aside{border-left:none;border-top:1px solid var(--border);min-height:60vh}body{overflow:auto;height:auto}}
 </style>
 </head>
 <body>
 <header>
-  <div class="brand">📝 Review · The Remix Engine: What Ben Affleck Got Right About AI · <span id="verLabel">draft-v1</span></div>
+  <div class="brand">📝 Review · The Remix Engine: What Ben Affleck Got Right About AI</div>
   <div class="links">
-    <a href="/">▶️ Player</a>
-    <a href="/SCRIPT.en.md" target="_blank">🇬🇧 Script</a>
+    <select id="vsel" class="vsel" title="Versions: notes are kept per version"></select>
+    <button class="btn primary" id="stagesBtn" title="What happens next">🗺️ Stages</button>
+    <a href="/player.html">▶️ Player</a>
+    <a href="/FINAL_SCRIPT.md" target="_blank">🎙️ Script</a>
+    <a href="/SPEC.md" target="_blank">📐 Spec</a>
     <a href="/FEEDBACK.md" target="_blank">📋 FEEDBACK.md</a>
   </div>
 </header>
 
 <main>
   <section class="left">
-    <video id="vid" src="/renders/draft-v1.mp4" controls preload="metadata" playsinline></video>
+    <div class="chg" id="chg"></div>
+    <video id="vid" controls preload="metadata" playsinline></video>
     <div class="tl" id="tl" title="Click to seek · dots are your notes"></div>
     <div class="now"><span class="tc" id="nowTc">00:00.0</span><span class="scene-name" id="nowScene"></span></div>
     <div class="vo-line" id="nowLine"></div>
@@ -121,15 +142,23 @@
   </aside>
 </main>
 <div class="toast" id="toast"></div>
+<div class="modal" id="stagesModal" hidden role="dialog" aria-modal="true" aria-labelledby="stagesTitle">
+  <div class="mbox">
+    <button class="btn close" id="stagesClose" title="Close (Esc)">✕</button>
+    <h2 id="stagesTitle">🗺️ Expected stages of updates</h2>
+    <div class="lead" id="stagesLead"></div>
+    <div id="stagesList"></div>
+  </div>
+</div>
 
 <script>
-const VERSION = "draft-v1";
+let VERSION = new URLSearchParams(location.search).get("v") || "";
 const FPS = 30;
-const KEY = "remixEngineReview:" + VERSION;
+let KEY = "";
 const $ = id => document.getElementById(id);
 const vid = $("vid"), tl = $("tl");
 let scenes = [], lines = {}, total = 341.6;
-let notes = JSON.parse(localStorage.getItem(KEY) || "[]");
+let notes = [], V = null;
 let editingId = null, stampT = 0;
 
 const fmt = t => { t = Math.max(0, t); const m = Math.floor(t / 60), s = t - m * 60; return String(m).padStart(2, "0") + ":" + s.toFixed(1).padStart(4, "0"); };
@@ -140,11 +169,39 @@ const esc = s => s.replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&g
 const catIcon = {visual: "🎨", voice: "🎙️", script: "✍️", timing: "⏱️", fact: "🔎", other: "💬"};
 const prioLabel = {must: "MUST", should: "SHOULD", nice: "NICE"};
 
-Promise.all([fetch("/scenes.json").then(r => r.json()), fetch("/scripts/vo.json").then(r => r.json()).catch(() => [])]).then(([sc, vo]) => {
-  scenes = sc.scenes; total = sc.total;
-  vo.forEach(v => lines[v.id] = v.text);
-  drawTimeline(); renderList(); updateNow();
+fetch("/versions.json").then(r => r.json()).then(d => {
+  V = d;
+  if (!d.versions.some(v => v.id === VERSION)) VERSION = d.current;
+  $("vsel").innerHTML = d.versions.map(v => `<option value="${v.id}">${v.id === d.current ? "★ " : ""}${v.id} · ${v.runtime}</option>`).join("");
+  $("vsel").onchange = e => { location.search = "?v=" + e.target.value; };
+  renderStages();
+  loadVersion();
+  if (!localStorage.getItem("remixEngineStagesSeen")) { openStages(); localStorage.setItem("remixEngineStagesSeen", "1"); }
 });
+function loadVersion() {
+  const v = V.versions.find(x => x.id === VERSION);
+  $("vsel").value = VERSION;
+  KEY = "remixEngineReview:" + VERSION;
+  notes = JSON.parse(localStorage.getItem(KEY) || "[]");
+  vid.src = v.mp4;
+  document.title = "📝 Review · " + VERSION + " · The Remix Engine";
+  $("chg").innerHTML = `<b>${VERSION}${VERSION === V.current ? " (latest)" : " (older version)"}</b> · ${v.date} · ${v.runtime} · ` + v.changes.map(esc).join(" · ");
+  Promise.all([fetch(v.scenes).then(r => r.json()), fetch(v.vo).then(r => r.json()).catch(() => [])]).then(([sc, vo]) => {
+    scenes = sc.scenes; total = sc.total; lines = {};
+    vo.forEach(x => lines[x.id] = x.text);
+    drawTimeline(); renderList(); updateNow();
+  });
+}
+function renderStages() {
+  const cur = V.stage;
+  $("stagesLead").textContent = `You're at stage ${cur} of ${V.stages.length}, reviewing ${V.current}. Leave notes on the video, hit 📋 Copy for Claude, and paste them in the chat; each round adds a new version to the picker.`;
+  $("stagesList").innerHTML = V.stages.map(s => `<div class="stage ${s.n < cur ? "done" : s.n === cur ? "cur" : ""}"><div class="ic">${s.n < cur ? "✅" : s.icon}</div><div><div><span class="nm">${s.n}. ${esc(s.name)}</span><span class="ph">${esc(s.phase)}</span>${s.n === cur ? '<span class="tag">YOU ARE HERE</span>' : ""}</div><p>${esc(s.what)}</p></div></div>`).join("");
+}
+function openStages() { $("stagesModal").hidden = false; $("stagesClose").focus(); }
+function closeStages() { $("stagesModal").hidden = true; }
+$("stagesBtn").onclick = openStages;
+$("stagesClose").onclick = closeStages;
+$("stagesModal").addEventListener("click", e => { if (e.target.id === "stagesModal") closeStages(); });
 
 function drawTimeline() {
   tl.innerHTML = "";
@@ -265,6 +322,7 @@ $("clearBtn").onclick = () => {
 };
 
 document.addEventListener("keydown", e => {
+  if (!$("stagesModal").hidden) { if (e.key === "Escape") closeStages(); return; }
   const typing = ["TEXTAREA", "INPUT", "SELECT"].includes(document.activeElement.tagName);
   if (typing) return;
   if (e.key === "n" || e.key === "N") { e.preventDefault(); startNote(); }

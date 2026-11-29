@@ -1,6 +1,6 @@
 # 🎙️ FINAL SCRIPT: The Remix Engine: What Ben Affleck Got Right About AI
 
-**Version:** draft-v1 · **Runtime:** 05:19.5 · **Scenes:** 16 · **Narration:** 812 words · **Voice:** kokoro · bm_george
+**Version:** draft-v2 · **Runtime:** 05:28.4 · **Scenes:** 16 · **Narration:** 846 words · **Voice:** kokoro · bm_george
 
 **Based on:** Ben Affleck at CNBC Delivering Alpha (Nov 2024), via the clip https://youtu.be/TnDs2NgqKvk (Hyperbolic AI), expanded with verified context. Style and process: [MASTER_SPEC.md](MASTER_SPEC.md) · sources: [SPEC.md §5](SPEC.md).
 
@@ -12,23 +12,23 @@
 
 In late twenty twenty four, Ben Affleck said you'd soon buy an Iron Man pack and star in your own Marvel video. Thirteen months later, Disney licensed over two hundred characters to OpenAI's Sora, Iron Man included. How did an actor see it coming? Because he understood what AI actually is.
 
-Most people argue about whether AI will replace Hollywood. That's the wrong question. Affleck's answer, at a CNBC investor conference, was sharper: AI changes what is cheap, not what is good. Inside that answer are four rules for anyone whose work AI is about to touch. Let's take them one at a time.
+Most people argue about whether AI will replace Hollywood. That's the wrong question. Affleck's answer, at a CNBC investor conference, was sharper: AI changes what is cheap, not what is good. And as AI moves this fast, the bar rises for everyone: you're expected to build with it, and to fix it when it fails. Here are four rules.
 
 Quick intro before we start. I'm Rifat Erdem Şahin, based in the United Kingdom. I've worked for IBM, Microsoft, Goldman Sachs, Accenture and Capgemini, and more. My mission is simple: to help people build and fix AI systems, so they can adapt to this new economy. The views here are my own.
 
-Rule one: know what the machine is. Affleck called it a library of vectors of meaning. Every word becomes a long list of numbers, a point in space, and similar meanings sit close together. The classic example: take king, subtract man, add woman, and you land right next to queen.
+Rule one: know the machine, so you can build with it. Affleck called it a library of vectors of meaning. Every word becomes a long list of numbers, a point in space, and similar meanings sit close together. Take king, subtract man, add woman, and you land right next to queen.
 
 Then come the transformers, the part that interprets context. In twenty seventeen, eight Google researchers published a paper called Attention Is All You Need. Its trick: every word looks at every other word before deciding what it means. So bank next to river is not the same as bank next to loan.
 
 Pause on the size of that library. GPT three, from twenty twenty, had one hundred and seventy five billion parameters. Each word inside it was a list of twelve thousand, two hundred and eighty eight numbers, passed through ninety six layers. Too many numbers? Remember one thing: all of it is learned from what already exists.
 
-That's why Affleck said these models cross-pollinate things that already exist. Nothing new is created. The interviewer, CNBC's David Faber, pushed back: not yet. Affleck agreed, not yet. Fair caveat, because remixing millions of examples can still surprise us. But it starts from the past. So what can't it do?
+That's why Affleck said these models cross-pollinate things that already exist. Nothing new is created. Then he conceded two words: not yet. And that's the honest part, because remixing millions of examples can still surprise us, and the models keep improving fast. So what can't it do today?
 
-Rule two: taste is the moat. Affleck put it like this. Craftsman is knowing how to work. Art is knowing when to stop. A model can generate forever, but it has no sense of when to stop. He named three more gaps on top of taste: consistency, control and quality.
+Rule two: taste is the moat, and it's how you know what to fix. Affleck put it like this. Craftsman is knowing how to work. Art is knowing when to stop. A model can generate forever, but it can't tell when to stop, or what's broken. He named three gaps: consistency, control and quality.
 
-Quick test. Ask a model for a thousand versions of a scene, and it will happily give you a thousand. Picking the one that works, and throwing away the other nine hundred and ninety nine, is still a human job. That choice is what a director, an editor, or you, gets paid for.
+Quick story. When Alan Parker directed Midnight Express from Oliver Stone's script, he cut the last ten pages, a whole chase across poppy fields to the border. Stone still won the Oscar for that screenplay. A model would have shot every page. Knowing what to cut is the human job, and that's what you get paid for.
 
-Rule three: when cost falls, volume rises. Affleck said he wouldn't want to be in visual effects, because what costs a lot will soon cost a lot less. Three months later, Technicolor, owner of the effects houses MPC and The Mill, collapsed. To be fair, it blamed post pandemic finances, not AI.
+Rule three: when cost falls, volume rises, and so do expectations. Affleck said he wouldn't want to be in visual effects, because what costs a lot will soon cost a lot less. Three months later, Technicolor, owner of the effects houses MPC and The Mill, collapsed. To be fair, it blamed post pandemic finances, not AI.
 
 Quick quiz: how often does a new season of House of the Dragon arrive? Twenty twenty two, twenty twenty four, twenty twenty six. One season every two years. Affleck's bet: AI could help deliver two seasons in a year. Same demand, same spend, just more shows to watch.
 
@@ -38,9 +38,9 @@ And that's the deal Disney signed. A one billion dollar investment in OpenAI, pl
 
 Now picture the end point Affleck described. You pay thirty dollars and ask for your own forty five minute episode of Succession, with whatever plot twist you like. He admitted it would be a little janky and a little weird. But it would know the characters, and the rights holders would get paid.
 
-So here are the four rules. One: know the machine, a remix engine of meaning. Two: taste is the moat. Three: when cost falls, volume rises. Four: rights are the business. Which rule matters most for your work this year? Tell me in the comments.
+Here are the four rules. One: know the machine, so you can build with it. Two: taste is the moat, so you know what to fix. Three: when cost falls, volume rises. Four: rights are the business. AI moves fast, and the bar moves with it. Which rule matters most for your work? Tell me in the comments.
 
-And if you want to learn to build and steer these systems, join our Delivery Pilot community on Skool. Students are free, at our Eventbrite meetups and in the community. The link is in the description. See you in the cockpit.
+And if you want to learn to build with AI, and fix it when it breaks, join our Delivery Pilot community on Skool. Students are free, at our Eventbrite meetups and in the community. The link is in the description. See you in the cockpit.
 
 ---
 
@@ -56,16 +56,16 @@ And if you want to learn to build and steer these systems, join our Delivery Pil
 **Narrator:** In late twenty twenty four, Ben Affleck said you'd soon buy an Iron Man pack and star in your own Marvel video. Thirteen months later, Disney licensed over two hundred characters to OpenAI's Sora, Iron Man included. How did an actor see it coming? Because he understood what AI actually is.
 
 ### 02 · Reframe: wrong question + four rules
-`00:20.4 → 00:40.6` · 19.8 s voice · 53 words · dark scene
+`00:20.4 → 00:42.4` · 21.6 s voice · 59 words · dark scene
 
 **On screen:** THE WRONG QUESTION · *Stop asking the wrong question.*
 
-**Visual:** Dark cockpit. 'WILL AI REPLACE HOLLYWOOD?' struck through in orange; 'WHAT GETS CHEAP?' rises in teal. A '4 RULES' promise pops in bottom-right.
+**Visual:** Dark cockpit. 'WILL AI REPLACE HOLLYWOOD?' struck through in orange; 'WHAT GETS CHEAP?' rises in teal; '📈 The bar rises: 🛠️ build with AI · 🔧 fix it when it fails' on 'bar'. A '4 RULES' promise pops in bottom-right.
 
-**Narrator:** Most people argue about whether AI will replace Hollywood. That's the wrong question. Affleck's answer, at a CNBC investor conference, was sharper: AI changes what is cheap, not what is good. Inside that answer are four rules for anyone whose work AI is about to touch. Let's take them one at a time.
+**Narrator:** Most people argue about whether AI will replace Hollywood. That's the wrong question. Affleck's answer, at a CNBC investor conference, was sharper: AI changes what is cheap, not what is good. And as AI moves this fast, the bar rises for everyone: you're expected to build with it, and to fix it when it fails. Here are four rules.
 
 ### 03 · Hi, I'm Rifat
-`00:41.6 → 01:02.0` · 19.9 s voice · 52 words · light scene
+`00:43.4 → 01:03.8` · 19.9 s voice · 52 words · light scene
 
 **On screen:** QUICK INTRO · *Hi, I'm Rifat 👋*
 
@@ -73,17 +73,17 @@ And if you want to learn to build and steer these systems, join our Delivery Pil
 
 **Narrator:** Quick intro before we start. I'm Rifat Erdem Şahin, based in the United Kingdom. I've worked for IBM, Microsoft, Goldman Sachs, Accenture and Capgemini, and more. My mission is simple: to help people build and fix AI systems, so they can adapt to this new economy. The views here are my own.
 
-### 04 · Rule 1: know the machine · vectors of meaning
-`01:03.0 → 01:21.1` · 17.7 s voice · 50 words · light scene
+### 04 · Rule 1: know the machine, build with it · vectors of meaning
+`01:04.8 → 01:22.5` · 17.4 s voice · 51 words · light scene
 
-**On screen:** MEANING AS NUMBERS · *RULE 1Know what the machine is.*
+**On screen:** MEANING AS NUMBERS · *RULE 1Know the machine. Build with it. 🧠*
 
-**Visual:** Rule banner. A 2D meaning space: points KING, MAN, WOMAN appear as named; arrows draw king − man + woman; QUEEN lands in teal at the arrow's tip.
+**Visual:** Rule banner 'Know the machine. Build with it. 🧠'. A 2D meaning space: KING, MAN, WOMAN appear as named; arrows draw king − man + woman; 👑 QUEEN lands in teal at the arrow's tip.
 
-**Narrator:** Rule one: know what the machine is. Affleck called it a library of vectors of meaning. Every word becomes a long list of numbers, a point in space, and similar meanings sit close together. The classic example: take king, subtract man, add woman, and you land right next to queen.
+**Narrator:** Rule one: know the machine, so you can build with it. Affleck called it a library of vectors of meaning. Every word becomes a long list of numbers, a point in space, and similar meanings sit close together. Take king, subtract man, add woman, and you land right next to queen.
 
 ### 05 · Transformers interpret context
-`01:22.1 → 01:41.4` · 18.9 s voice · 52 words · light scene
+`01:23.5 → 01:42.9` · 18.9 s voice · 52 words · light scene
 
 **On screen:** TRANSFORMERS · 2017 · *Every word looks at every other word.*
 
@@ -92,7 +92,7 @@ And if you want to learn to build and steer these systems, join our Delivery Pil
 **Narrator:** Then come the transformers, the part that interprets context. In twenty seventeen, eight Google researchers published a paper called Attention Is All You Need. Its trick: every word looks at every other word before deciding what it means. So bank next to river is not the same as bank next to loan.
 
 ### 06 · Pattern interrupt: the size of the library
-`01:42.4 → 02:02.7` · 19.9 s voice · 56 words · dark scene
+`01:43.9 → 02:04.2` · 19.9 s voice · 56 words · dark scene
 
 **On screen:** GPT-3 · 2020 · *The library is enormous.*
 
@@ -100,71 +100,71 @@ And if you want to learn to build and steer these systems, join our Delivery Pil
 
 **Narrator:** Pause on the size of that library. GPT three, from twenty twenty, had one hundred and seventy five billion parameters. Each word inside it was a list of twelve thousand, two hundred and eighty eight numbers, passed through ninety six layers. Too many numbers? Remember one thing: all of it is learned from what already exists.
 
-### 07 · Nothing new is created… not yet
-`02:03.7 → 02:24.0` · 19.9 s voice · 50 words · light scene
+### 07 · Nothing new is created… not yet (told as a story)
+`02:05.2 → 02:24.2` · 18.5 s voice · 48 words · light scene
 
 **On screen:** CROSS-POLLINATION · *“Nothing new is created.” Not yet.*
 
-**Visual:** A cloud of ink dots (existing work). A new orange-outlined dot lands between them: 'a remix lands between what exists'. Chip: 'Interviewer: "Not yet." Affleck: "Not yet."'
+**Visual:** A cloud of ink dots (existing work). A new orange-outlined dot lands between them: 'a remix lands between what exists'. Card: '🕰️ HIS OWN CAVEAT · “Not yet.”' (no interviewer on screen).
 
-**Narrator:** That's why Affleck said these models cross-pollinate things that already exist. Nothing new is created. The interviewer, CNBC's David Faber, pushed back: not yet. Affleck agreed, not yet. Fair caveat, because remixing millions of examples can still surprise us. But it starts from the past. So what can't it do?
+**Narrator:** That's why Affleck said these models cross-pollinate things that already exist. Nothing new is created. Then he conceded two words: not yet. And that's the honest part, because remixing millions of examples can still surprise us, and the models keep improving fast. So what can't it do today?
 
-### 08 · Rule 2: taste is the moat
-`02:25.0 → 02:42.5` · 17.1 s voice · 50 words · dark scene
+### 08 · Rule 2: taste is the moat, fix what breaks
+`02:25.2 → 02:43.8` · 18.2 s voice · 54 words · dark scene
 
-**On screen:** CNBC · NOVEMBER 2024 · *RULE 2Taste is the moat.*
+**On screen:** CNBC · NOVEMBER 2024 · *RULE 2Taste is the moat. Fix what breaks. 🎨*
 
-**Visual:** Dark rule banner. Quote builds line by line: 'Craftsman is knowing how to work.' / 'Art is knowing when to stop.' (teal). Three orange gap chips pop on their words: CONSISTENCY · CONTROL · QUALITY.
+**Visual:** Dark rule banner 'Taste is the moat. Fix what breaks. 🎨'. Quote builds: '🛠️ “Craftsman is knowing how to work.' / '🎨 Art is knowing when to stop.”'. '🔧 Taste tells you what to fix.' on 'broken'. Gap chips pop on their words: 🔁 CONSISTENCY · 🎛️ CONTROL · 💎 QUALITY.
 
-**Narrator:** Rule two: taste is the moat. Affleck put it like this. Craftsman is knowing how to work. Art is knowing when to stop. A model can generate forever, but it has no sense of when to stop. He named three more gaps on top of taste: consistency, control and quality.
+**Narrator:** Rule two: taste is the moat, and it's how you know what to fix. Affleck put it like this. Craftsman is knowing how to work. Art is knowing when to stop. A model can generate forever, but it can't tell when to stop, or what's broken. He named three gaps: consistency, control and quality.
 
-### 09 · Pattern interrupt: a thousand takes, one keeper
-`02:43.5 → 03:00.8` · 16.9 s voice · 53 words · light scene
+### 09 · Pattern interrupt: the cut that won an Oscar (Midnight Express)
+`02:44.8 → 03:04.8` · 19.7 s voice · 57 words · light scene
 
-**On screen:** QUICK TEST · *A thousand takes. One keeper.*
+**On screen:** QUICK STORY · MIDNIGHT EXPRESS (1978) · *The best edit is a cut. ✂️*
 
-**Visual:** A grid of 1,000 small dots fades in on 'thousand'; one dot turns teal and grows on 'one'; counter reads 1,000 → 1 KEEPER.
+**Visual:** Card '📄 MIDNIGHT EXPRESS · SCRIPT BY OLIVER STONE' with text-line bars; the last block 'LAST 10 PAGES: a chase across poppy fields to the border' is struck in orange ✂️ on 'cut'. Teal card '🏆 OSCAR · 1979 · Best Adapted Screenplay'. Line: 'A model shoots every page. You choose what to cut.'
 
-**Narrator:** Quick test. Ask a model for a thousand versions of a scene, and it will happily give you a thousand. Picking the one that works, and throwing away the other nine hundred and ninety nine, is still a human job. That choice is what a director, an editor, or you, gets paid for.
+**Narrator:** Quick story. When Alan Parker directed Midnight Express from Oliver Stone's script, he cut the last ten pages, a whole chase across poppy fields to the border. Stone still won the Oscar for that screenplay. A model would have shot every page. Knowing what to cut is the human job, and that's what you get paid for.
 
 ### 10 · Rule 3: cost falls · the effects squeeze
-`03:01.8 → 03:21.7` · 19.5 s voice · 52 words · light scene
+`03:05.8 → 03:27.5` · 21.2 s voice · 56 words · light scene
 
-**On screen:** VISUAL EFFECTS · *RULE 3When cost falls, volume rises.*
+**On screen:** VISUAL EFFECTS · *RULE 3When cost falls, volume rises. 📈*
 
-**Visual:** Rule banner. Orange step line 'COST OF A SHOT' steps down. Card: 'TECHNICOLOR · MPC · THE MILL · FEB 2025 · ADMINISTRATION'. Chip caveat: 'It blamed post-pandemic finances, not AI.'
+**Visual:** Rule banner 'When cost falls, volume rises. 📈'. Orange step line 'COST OF A SHOT' steps down. Card: '🎞️ TECHNICOLOR · MPC · THE MILL · FEB 2025 · ADMINISTRATION'. Chip caveat: '⚠️ It blamed post-pandemic finances, not AI.'
 
-**Narrator:** Rule three: when cost falls, volume rises. Affleck said he wouldn't want to be in visual effects, because what costs a lot will soon cost a lot less. Three months later, Technicolor, owner of the effects houses MPC and The Mill, collapsed. To be fair, it blamed post pandemic finances, not AI.
+**Narrator:** Rule three: when cost falls, volume rises, and so do expectations. Affleck said he wouldn't want to be in visual effects, because what costs a lot will soon cost a lot less. Three months later, Technicolor, owner of the effects houses MPC and The Mill, collapsed. To be fair, it blamed post pandemic finances, not AI.
 
 ### 11 · Pattern interrupt: two seasons a year?
-`03:22.7 → 03:40.8` · 17.7 s voice · 48 words · light scene
+`03:28.5 → 03:46.6` · 17.7 s voice · 48 words · light scene
 
-**On screen:** QUICK QUIZ · HOUSE OF THE DRAGON · *One season every two years.*
+**On screen:** QUICK QUIZ · HOUSE OF THE DRAGON · *🐉 One season every two years.*
 
 **Visual:** Quiz card. Timeline axis: dots 2022, 2024, 2026 appear as said ('one season every two years'). Then teal ghost dots double up: '2 SEASONS A YEAR?' on 'two seasons'.
 
 **Narrator:** Quick quiz: how often does a new season of House of the Dragon arrive? Twenty twenty two, twenty twenty four, twenty twenty six. One season every two years. Affleck's bet: AI could help deliver two seasons in a year. Same demand, same spend, just more shows to watch.
 
 ### 12 · Rule 4: rights are the business · DVD
-`03:41.8 → 04:02.2` · 20.0 s voice · 53 words · light scene
+`03:47.6 → 04:08.0` · 20.0 s voice · 53 words · light scene
 
-**On screen:** THE DVD YEARS · *RULE 4Rights are the business.*
+**On screen:** THE DVD YEARS · *RULE 4Rights are the business. ⚖️*
 
 **Visual:** Rule banner. A DVD disc (orange ring) with '15–20%' counting up; arrow to a teal card 'AI LICENSING · the next revenue stream?'. Chip: 'His estimate. Published figures vary.'
 
 **Narrator:** Rule four: rights are the business. Affleck hopes AI becomes a new revenue stream for film, replacing DVD, which he said once made up fifteen to twenty percent of the economy of filmmaking. That's his estimate, and published figures vary widely. But the idea is clear: pay the people whose work gets remixed.
 
 ### 13 · The deal Disney signed
-`04:03.2 → 04:24.0` · 20.4 s voice · 53 words · dark scene
+`04:08.9 → 04:29.8` · 20.4 s voice · 53 words · dark scene
 
-**On screen:** DISNEY × OPENAI · DEC 2025 · *Negotiated rights, signed.*
+**On screen:** DISNEY × OPENAI · DEC 2025 · *Negotiated rights, signed. 🤝*
 
 **Visual:** Dark hero case. Stats on their words: $1B investment · 3-year licence · 200+ characters (Disney, Marvel, Pixar, Star Wars). Orange chips: NO ACTOR LIKENESS · NO VOICES. Card: 'A year earlier: Lionsgate × Runway'.
 
 **Narrator:** And that's the deal Disney signed. A one billion dollar investment in OpenAI, plus a three year licence for over two hundred Disney, Marvel, Pixar and Star Wars characters in Sora. No actors' likenesses, and no voices. A year earlier, Lionsgate had already let Runway train a custom model on its film library.
 
 ### 14 · Your own episode, thirty dollars
-`04:25.0 → 04:42.8` · 17.4 s voice · 53 words · light scene
+`04:30.8 → 04:48.5` · 17.4 s voice · 53 words · light scene
 
 **On screen:** THE END POINT · *Your own episode, made to order.*
 
@@ -172,20 +172,20 @@ And if you want to learn to build and steer these systems, join our Delivery Pil
 
 **Narrator:** Now picture the end point Affleck described. You pay thirty dollars and ask for your own forty five minute episode of Succession, with whatever plot twist you like. He admitted it would be a little janky and a little weird. But it would know the characters, and the rights holders would get paid.
 
-### 15 · The four rules: which one is yours?
-`04:43.8 → 04:59.9` · 15.7 s voice · 45 words · dark scene
+### 15 · Recap: which rule is yours?
+`04:49.5 → 05:08.3` · 18.3 s voice · 58 words · dark scene
 
 **On screen:** THE FOUR RULES · *Which rule is yours?*
 
-**Visual:** Dark, centred. The four rules stack up as named; 'Which rule matters most for your work?' + 'Tell me in the comments'.
+**Visual:** Dark, centred. The four rules stack up as named, with emojis: 🧠 Know the machine. Build with it. · 🎨 Taste is the moat. Fix what breaks. · 📈 When cost falls, volume rises. · ⚖️ Rights are the business. '⚡ AI moves fast. The bar moves with it.' then '💬 Tell me in the comments'.
 
-**Narrator:** So here are the four rules. One: know the machine, a remix engine of meaning. Two: taste is the moat. Three: when cost falls, volume rises. Four: rights are the business. Which rule matters most for your work this year? Tell me in the comments.
+**Narrator:** Here are the four rules. One: know the machine, so you can build with it. Two: taste is the moat, so you know what to fix. Three: when cost falls, volume rises. Four: rights are the business. AI moves fast, and the bar moves with it. Which rule matters most for your work? Tell me in the comments.
 
 ### 16 · CTA: join Delivery Pilot on Skool
-`05:00.9 → 05:15.5` · 14.2 s voice · 41 words · dark scene
+`05:09.3 → 05:24.4` · 14.7 s voice · 45 words · dark scene
 
 **On screen:** JOIN THE COCKPIT · **
 
 **Visual:** Centred end card: Delivery Pilot on Skool, students free (Eventbrite meetups + Skool community), link in the description, plane flies across, 'See you in the cockpit'.
 
-**Narrator:** And if you want to learn to build and steer these systems, join our Delivery Pilot community on Skool. Students are free, at our Eventbrite meetups and in the community. The link is in the description. See you in the cockpit.
+**Narrator:** And if you want to learn to build with AI, and fix it when it breaks, join our Delivery Pilot community on Skool. Students are free, at our Eventbrite meetups and in the community. The link is in the description. See you in the cockpit.

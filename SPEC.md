@@ -1,8 +1,19 @@
-# 📐 SPEC: The Remix Engine: What Ben Affleck Got Right About AI (Draft v1)
+# 📐 SPEC: The Remix Engine: What Ben Affleck Got Right About AI (Draft v2)
 
 > Style, pipeline and rules: see [MASTER_SPEC.md](MASTER_SPEC.md). This file holds only what is specific to this video.
 
 **Phase:** Phase 1 (free drafts, Kokoro `bm_george`). **Spend gate not passed**: no fal.ai, no ElevenLabs, nothing run with `--paid`.
+
+## 0. Versions
+
+The review tool is the site's home page (https://transformers.fly.dev/). Its version picker reads [versions.json](versions.json), and each version keeps its own MP4, scene map and script under `renders/`, so notes on an older draft still line up. Notes are stored per version. The 🗺️ **Stages** button explains the expected stages of updates (draft rounds → spend gate → paid build → polish → delivery → private YouTube).
+
+| Version | Date | Runtime | What changed |
+|---|---|---|---|
+| **draft-v2** | 2026-11-29 | 5:28 (328.4 s) | Core message throughout (AI raises the bar: build with it, fix it); emojis where they help; s06 told as a story without the interviewer; s08 = the *Midnight Express* cut; recap rules 1–2 reworded; tracker BUILD · FIX · VOLUME · RIGHTS |
+| draft-v1 | 2026-11-29 | 5:19 (319.5 s) | First draft, 16 scenes |
+
+When you add a version: copy `scenes.json` and `scripts/vo.json` to `renders/<version>.scenes.json` / `.vo.json`, add an entry at the top of `versions.json`, set `current`, and bump `stage` when a stage is passed.
 
 ## 1. Source
 
@@ -18,7 +29,9 @@
 
 **Core thesis (the source):** today's AI is "a library of vectors of meaning and transformers that interpret the context". It cross-pollinates what already exists and lacks taste ("art is knowing when to stop"), so it will hit visual effects (what's expensive gets cheap) but won't replace people making films. It could mean more shows for the same spend, and, with negotiated rights, a new revenue stream (custom episodes, character packs) to replace DVD.
 
-**Our thesis (the explainer):** AI changes *what is cheap*, not *what is good*. Four rules follow: **1 Know the machine** (a remix engine of meaning) · **2 Taste is the moat** · **3 When cost falls, volume rises** · **4 Rights are the business**. The hook is that Affleck's "Iron Man pack" prediction was followed 13 months later by Disney licensing 200+ characters to Sora.
+**Core message (channel, MASTER_SPEC §0):** rapid AI raises skill expectations, so we need to **build with AI and learn to fix it**. It's said in s02 (the reframe), carried by rules 1 and 2, repeated in the recap and the CTA.
+
+**Our thesis (the explainer):** AI changes *what is cheap*, not *what is good*. Four rules follow: **1 Know the machine, build with it** (a remix engine of meaning) · **2 Taste is the moat, fix what breaks** · **3 When cost falls, volume rises** (and so do expectations) · **4 Rights are the business**. The hook is that Affleck's "Iron Man pack" prediction was followed 13 months later by Disney licensing 200+ characters to Sora.
 
 **Why it's longer than the source:** a 2-minute clip can't carry a 4–18 min explainer on its own. Every added scene is a verified fact that explains or tests one of Affleck's claims (how vectors and transformers work, GPT-3's scale, Technicolor, House of the Dragon cadence, the Disney and Lionsgate deals).
 
@@ -27,15 +40,16 @@
 ```text
 GOAL:    A viewer leaves knowing what an LLM is in one sentence (vectors + transformers = a remix engine)
          and the four rules that follow for anyone whose work AI touches.
-OUTPUT:  HyperFrames 1920×1080, 30 fps. Draft v1 = 319.5 s (5:19.5), 16 scenes, Kokoro voice, no music/SFX.
+OUTPUT:  HyperFrames 1920×1080, 30 fps. Draft v2 = 328.4 s (5:28), 16 scenes, Kokoro voice, no music/SFX.
 LOOK:    MASTER_SPEC §3 unchanged. Paper for data; dark cockpit for the reframe (s02), the scale interrupt (s05),
          the taste principle (s07), the Disney hero case (s12), the recap (s14) and the CTA (s15).
          Orange = what declines or is missing (the old question, effects costs, DVD, "not yet", gaps).
          Teal = what grows or wins (200+, queen, the keeper, more shows, paid rights holders).
 OBJECTS: 13-month arrow; struck question; a 2D meaning space (king − man + woman ≈ queen); attention arcs on
-         "bank"; GPT-3 stats strip; a remix dot landing between existing dots; 1,000-dot grid with one keeper;
+         "bank"; GPT-3 stats strip; a remix dot landing between existing dots; a script with its last ten pages struck out next to an Oscar card;
          falling step line; season timeline with ghost seasons; a DVD disc; a receipt for a $30 episode.
-TRACKER: 1 REMIX · 2 TASTE · 3 VOLUME · 4 RIGHTS
+TRACKER: 1 BUILD · 2 FIX · 3 VOLUME · 4 RIGHTS (v1: REMIX · TASTE · VOLUME · RIGHTS)
+EMOJIS:  one per headline, label or chip where it adds meaning (🧠 🎨 📈 ⚖️ ✂️ 🏆 🐉 🤝 🧾 …), never decoration on numbers
 BANNED:  as MASTER_SPEC §11. No faces (no Affleck image), no fake product UI, no on-screen source lines.
 ```
 
@@ -46,21 +60,21 @@ BANNED:  as MASTER_SPEC §11. No faces (no Affleck image), no fake product UI, n
 | # | Scene | Rule | Mode | Idea |
 |---|---|---|---|---|
 | s01 | Hook: an actor called it | | paper | "Iron Man pack" (Nov 2024) → Disney licenses 200+ characters to Sora (Dec 2025); the number lands at 10.8 s |
-| s02 | Reframe: wrong question | | dark | not "will AI replace Hollywood?" but "what gets cheap?"; 4 rules promised |
+| s02 | Reframe: wrong question | | dark | not "will AI replace Hollywood?" but "what gets cheap?"; **the bar rises: build with AI, fix it when it fails**; 4 rules promised |
 | s02i | Hi, I'm Rifat | | paper | creator intro + "views are my own" |
-| s03 | Know the machine: vectors | 1 | paper | words as numbers; king − man + woman ≈ queen |
+| s03 | Know the machine, build with it: vectors | 1 | paper | words as numbers; king − man + woman ≈ queen |
 | s04 | Transformers interpret context | 1 | paper | 2017, 8 Google researchers, attention; "bank" by a river vs by a loan |
 | s05 | ⏸ Interrupt: the size of the library | 1 | dark | GPT-3: 175B parameters, 12,288 numbers per word, 96 layers; "all learned from what exists" |
-| s06 | Nothing new is created… not yet | 1 | paper | remixing; Faber "not yet", Affleck agrees (the honesty beat); open loop → what can't it do? |
-| s07 | Taste is the moat | 2 | dark | "Craftsman is knowing how to work. Art is knowing when to stop." + consistency, control, quality |
-| s08 | ⏸ Interrupt: a thousand takes, one keeper | 2 | paper | choosing is the human job |
-| s09 | When cost falls · the effects squeeze | 3 | paper | VFX "in trouble"; Technicolor (MPC, The Mill) collapses Feb 2025, caveat: it blamed post-pandemic finances |
+| s06 | Nothing new is created… not yet | 1 | paper | remixing; told as a story: Affleck concedes "not yet" (no interviewer on screen or in the voice, v2); open loop → what can't it do today? |
+| s07 | Taste is the moat, fix what breaks | 2 | dark | "Craftsman is knowing how to work. Art is knowing when to stop." Taste tells you what to fix; + consistency, control, quality |
+| s08 | ⏸ Interrupt: the cut that won an Oscar | 2 | paper | Alan Parker cut the last ten pages of Oliver Stone's *Midnight Express* script (a chase to the border); Stone still won the Oscar. Knowing what to cut is the human job (v2; v1 was "a thousand takes, one keeper") |
+| s09 | When cost falls, volume (and expectations) rise · the effects squeeze | 3 | paper | VFX "in trouble"; Technicolor (MPC, The Mill) collapses Feb 2025, caveat: it blamed post-pandemic finances |
 | s10 | ⏸ Interrupt: two seasons a year? | 3 | paper | House of the Dragon 2022 / 2024 / 2026; Affleck's bet: 2 a year, same spend |
 | s11 | Rights are the business · DVD | 4 | paper | DVD "15 to 20 percent" (his estimate, caveat); pay the people whose work is remixed |
 | s12 | The deal Disney signed | 4 | dark | $1B in OpenAI, 3-year licence, 200+ characters, no likeness or voices; Lionsgate × Runway a year earlier |
 | s13 | Your own episode, $30 | 4 | paper | the custom *Succession* episode: janky, but rights holders paid |
-| s14 | Recap: which rule is yours? | all | dark | centred recap + comment question |
-| s15 | CTA | | dark | Delivery Pilot on Skool, students free, link in the description |
+| s14 | Recap: which rule is yours? | all | dark | centred recap (1 Know the machine, build with it · 2 Taste is the moat, fix what breaks · 3 · 4) + "AI moves fast, the bar moves with it" + comment question |
+| s15 | CTA | | dark | learn to build with AI and fix it when it breaks: Delivery Pilot on Skool, students free, link in the description |
 
 Pattern interrupts land at about 1:42 (s05), 2:43 (s08), 3:23 (s10) and 4:25 (s13, "now picture…").
 
@@ -98,6 +112,8 @@ Checked against the published quotes in Fortune and MovieMaker (§5).
 | House of the Dragon: S1 Aug 2022, S2 June 2024, S3 June 2026 | HBO, via TheWrap, https://www.thewrap.com/creative-content/tv-shows/house-of-the-dragon-season-3-premiere-date-hbo/ | ✅ |
 | DVD "took 15 to 20 percent out of the economy of filmmaking" | Affleck's words (Fortune). No basis given. Published figures differ a lot (e.g. VSDA: home video was 47% of studios' worldwide filmed-entertainment revenue in 2004) | ⚠️ kept **as his estimate**, with the caveat "published figures vary widely" in voice and on screen |
 | $30, 45-minute custom *Succession* episode, "a little janky" | MovieMaker (above); Fortune for "janky" | ✅ |
+| *Midnight Express* (1978): Alan Parker directed Oliver Stone's script and dropped its last ten pages, a final act chasing across poppy fields to the (Maritsa river) border | Alan Parker's own account, https://alanparker.com/film/midnight-express/making ("The last ten pages of Stone's script had called for a final act") | ✅ primary (the director's site). Your note said Stone described the script as "cut in half": I found no source for that, so v2 says "the last ten pages" (open question 5) |
+| Oliver Stone won the Oscar for Best Adapted Screenplay for *Midnight Express* (51st Academy Awards, 1979) | Academy Awards database, https://www.oscars.org/oscars/ceremonies/1979 | ✅ |
 
 **Left out of v1:**
 - "maybe it shouldn't take a thousand people to render something": an opinion with no checkable number; the scene paraphrases the VFX point without it.
@@ -115,3 +131,4 @@ v1 has **no `.broll` slots**: every scene is a diagram, a number or a quote, so 
 2. **Rights:** the source is a third-party repost of a CNBC interview. The explainer quotes short lines as commentary and credits CNBC/Affleck in the description (not on screen). OK, or do you want the CNBC original linked as the primary source?
 3. **Hook wording:** "star in your own Marvel video" paraphrases Affleck's "you and your buddies are going to look like Iron Man". The Disney deal is for short Sora videos with characters, no talent likeness. Keep, or soften?
 4. **Repo visibility:** `rifaterdemsahin/transformers` is public and now holds the source transcript. Fine?
+5. **Midnight Express "cut in half":** I couldn't find Oliver Stone saying the script was cut in half. Parker's own making-of says he dropped the script's last ten pages (a whole final act). v2 uses that. If you have the Stone interview, send the link and I'll use his words.

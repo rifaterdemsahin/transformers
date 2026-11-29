@@ -2,14 +2,14 @@
 
 | | |
 |---|---|
-| ▶️ **Live player** | https://transformers.fly.dev/ |
-| 📝 **Review (leave feedback)** | https://transformers.fly.dev/review.html |
-| 🎬 **Draft MP4** | https://transformers.fly.dev/renders/draft-v1.mp4 |
+| 📝 **Review + versions (home page)** | https://transformers.fly.dev/ |
+| ▶️ Player | https://transformers.fly.dev/player.html |
+| 🎬 **Draft MP4** | https://transformers.fly.dev/renders/draft-v2.mp4 (v1: [draft-v1.mp4](https://transformers.fly.dev/renders/draft-v1.mp4)) |
 | 📐 Spec (this video) | [SPEC.md](SPEC.md) · 🎙️ [FINAL_SCRIPT.md](FINAL_SCRIPT.md) · 📝 [FEEDBACK.md](FEEDBACK.md) |
 | 🔁 How draft-v1 was made | [docs/PIPELINE.md](docs/PIPELINE.md) (sequence diagram) |
 | 🧭 Style + process | [MASTER_SPEC.md](MASTER_SPEC.md) (from november-2026-last-video) |
 
-**Status:** Phase 1 draft-v1 (Kokoro voice, free). Waiting for review; spend gate not passed.
+**Status:** Phase 1 draft-v2 (Kokoro voice, free). Waiting for review; spend gate not passed. Versions and the expected stages live in [versions.json](versions.json) and on the review page.
 
 Rebuild: `python3 scripts/make_vo.py && python3 scripts/build_composition.py && python3 scripts/make_final_script.py`, then check, render, ship (MASTER_SPEC §1.1).
 

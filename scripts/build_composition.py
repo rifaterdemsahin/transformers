@@ -22,7 +22,7 @@ import sys
 sys.path.insert(0, str(root / "scripts"))
 from scenes import S  # noqa: E402
 
-RULES = ["REMIX", "TASTE", "VOLUME", "RIGHTS"]
+RULES = ["BUILD", "FIX", "VOLUME", "RIGHTS"]
 
 def tracker(rule):
     if not rule:

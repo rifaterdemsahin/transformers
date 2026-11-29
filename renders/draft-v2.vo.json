@@ -1,0 +1,98 @@
+[
+ {
+  "id": "s01",
+  "label": "Hook: an actor called it",
+  "visual": "Timeline NOV 2024 → DEC 2025. Left card: Affleck's line 'buy your Iron Man pack'. Right card: '200+' counts up as the voice says 'two hundred': characters licensed to Sora. A teal arc joins them, '13 MONTHS' on it.",
+  "text": "In late twenty twenty four, Ben Affleck said you'd soon buy an Iron Man pack and star in your own Marvel video. Thirteen months later, Disney licensed over two hundred characters to OpenAI's Sora, Iron Man included. How did an actor see it coming? Because he understood what AI actually is."
+ },
+ {
+  "id": "s02",
+  "label": "Reframe: wrong question + four rules",
+  "visual": "Dark cockpit. 'WILL AI REPLACE HOLLYWOOD?' struck through in orange; 'WHAT GETS CHEAP?' rises in teal; '📈 The bar rises: 🛠️ build with AI · 🔧 fix it when it fails' on 'bar'. A '4 RULES' promise pops in bottom-right.",
+  "text": "Most people argue about whether AI will replace Hollywood. That's the wrong question. Affleck's answer, at a CNBC investor conference, was sharper: AI changes what is cheap, not what is good. And as AI moves this fast, the bar rises for everyone: you're expected to build with it, and to fix it when it fails. Here are four rules."
+ },
+ {
+  "id": "s02i",
+  "label": "Hi, I'm Rifat",
+  "visual": "Friendly intro card with Rifat's photo, 'Hi, I'm Rifat 👋', UK, past employers popping in as they're named, '+ more…', the build-and-fix-AI mission, 'VIEWS ARE MY OWN'.",
+  "text": "Quick intro before we start. I'm Rifat Erdem Şahin, based in the United Kingdom. I've worked for IBM, Microsoft, Goldman Sachs, Accenture and Capgemini, and more. My mission is simple: to help people build and fix AI systems, so they can adapt to this new economy. The views here are my own."
+ },
+ {
+  "id": "s03",
+  "label": "Rule 1: know the machine, build with it · vectors of meaning",
+  "visual": "Rule banner 'Know the machine. Build with it. 🧠'. A 2D meaning space: KING, MAN, WOMAN appear as named; arrows draw king − man + woman; 👑 QUEEN lands in teal at the arrow's tip.",
+  "text": "Rule one: know the machine, so you can build with it. Affleck called it a library of vectors of meaning. Every word becomes a long list of numbers, a point in space, and similar meanings sit close together. Take king, subtract man, add woman, and you land right next to queen."
+ },
+ {
+  "id": "s04",
+  "label": "Transformers interpret context",
+  "visual": "Card '2017 · 8 GOOGLE RESEARCHERS · Attention Is All You Need'. Two sentences: 'sat on the river BANK' and 'the BANK approved the loan'; attention arcs draw from 'bank' to 'river' and to 'loan', the two meanings split.",
+  "text": "Then come the transformers, the part that interprets context. In twenty seventeen, eight Google researchers published a paper called Attention Is All You Need. Its trick: every word looks at every other word before deciding what it means. So bank next to river is not the same as bank next to loan."
+ },
+ {
+  "id": "s05",
+  "label": "Pattern interrupt: the size of the library",
+  "visual": "Dark. Stats strip counts up on each named figure: 175B parameters · 12,288 numbers per word · 96 layers. Then one line rises: 'All learned from what already exists.'",
+  "text": "Pause on the size of that library. GPT three, from twenty twenty, had one hundred and seventy five billion parameters. Each word inside it was a list of twelve thousand, two hundred and eighty eight numbers, passed through ninety six layers. Too many numbers? Remember one thing: all of it is learned from what already exists."
+ },
+ {
+  "id": "s06",
+  "label": "Nothing new is created… not yet (told as a story)",
+  "visual": "A cloud of ink dots (existing work). A new orange-outlined dot lands between them: 'a remix lands between what exists'. Card: '🕰️ HIS OWN CAVEAT · “Not yet.”' (no interviewer on screen).",
+  "text": "That's why Affleck said these models cross-pollinate things that already exist. Nothing new is created. Then he conceded two words: not yet. And that's the honest part, because remixing millions of examples can still surprise us, and the models keep improving fast. So what can't it do today?"
+ },
+ {
+  "id": "s07",
+  "label": "Rule 2: taste is the moat, fix what breaks",
+  "visual": "Dark rule banner 'Taste is the moat. Fix what breaks. 🎨'. Quote builds: '🛠️ “Craftsman is knowing how to work.' / '🎨 Art is knowing when to stop.”'. '🔧 Taste tells you what to fix.' on 'broken'. Gap chips pop on their words: 🔁 CONSISTENCY · 🎛️ CONTROL · 💎 QUALITY.",
+  "text": "Rule two: taste is the moat, and it's how you know what to fix. Affleck put it like this. Craftsman is knowing how to work. Art is knowing when to stop. A model can generate forever, but it can't tell when to stop, or what's broken. He named three gaps: consistency, control and quality."
+ },
+ {
+  "id": "s08",
+  "label": "Pattern interrupt: the cut that won an Oscar (Midnight Express)",
+  "visual": "Card '📄 MIDNIGHT EXPRESS · SCRIPT BY OLIVER STONE' with text-line bars; the last block 'LAST 10 PAGES: a chase across poppy fields to the border' is struck in orange ✂️ on 'cut'. Teal card '🏆 OSCAR · 1979 · Best Adapted Screenplay'. Line: 'A model shoots every page. You choose what to cut.'",
+  "text": "Quick story. When Alan Parker directed Midnight Express from Oliver Stone's script, he cut the last ten pages, a whole chase across poppy fields to the border. Stone still won the Oscar for that screenplay. A model would have shot every page. Knowing what to cut is the human job, and that's what you get paid for."
+ },
+ {
+  "id": "s09",
+  "label": "Rule 3: cost falls · the effects squeeze",
+  "visual": "Rule banner 'When cost falls, volume rises. 📈'. Orange step line 'COST OF A SHOT' steps down. Card: '🎞️ TECHNICOLOR · MPC · THE MILL · FEB 2025 · ADMINISTRATION'. Chip caveat: '⚠️ It blamed post-pandemic finances, not AI.'",
+  "text": "Rule three: when cost falls, volume rises, and so do expectations. Affleck said he wouldn't want to be in visual effects, because what costs a lot will soon cost a lot less. Three months later, Technicolor, owner of the effects houses MPC and The Mill, collapsed. To be fair, it blamed post pandemic finances, not AI."
+ },
+ {
+  "id": "s10",
+  "label": "Pattern interrupt: two seasons a year?",
+  "visual": "Quiz card. Timeline axis: dots 2022, 2024, 2026 appear as said ('one season every two years'). Then teal ghost dots double up: '2 SEASONS A YEAR?' on 'two seasons'.",
+  "text": "Quick quiz: how often does a new season of House of the Dragon arrive? Twenty twenty two, twenty twenty four, twenty twenty six. One season every two years. Affleck's bet: AI could help deliver two seasons in a year. Same demand, same spend, just more shows to watch."
+ },
+ {
+  "id": "s11",
+  "label": "Rule 4: rights are the business · DVD",
+  "visual": "Rule banner. A DVD disc (orange ring) with '15–20%' counting up; arrow to a teal card 'AI LICENSING · the next revenue stream?'. Chip: 'His estimate. Published figures vary.'",
+  "text": "Rule four: rights are the business. Affleck hopes AI becomes a new revenue stream for film, replacing DVD, which he said once made up fifteen to twenty percent of the economy of filmmaking. That's his estimate, and published figures vary widely. But the idea is clear: pay the people whose work gets remixed."
+ },
+ {
+  "id": "s12",
+  "label": "The deal Disney signed",
+  "visual": "Dark hero case. Stats on their words: $1B investment · 3-year licence · 200+ characters (Disney, Marvel, Pixar, Star Wars). Orange chips: NO ACTOR LIKENESS · NO VOICES. Card: 'A year earlier: Lionsgate × Runway'.",
+  "text": "And that's the deal Disney signed. A one billion dollar investment in OpenAI, plus a three year licence for over two hundred Disney, Marvel, Pixar and Star Wars characters in Sora. No actors' likenesses, and no voices. A year earlier, Lionsgate had already let Runway train a custom model on its film library."
+ },
+ {
+  "id": "s13",
+  "label": "Your own episode, thirty dollars",
+  "visual": "A receipt prints line by line: 'Custom episode · 45 min' $30 · 'Plot: your choice' · 'Quality: a little janky' (orange) · 'Rights holders: paid' (teal).",
+  "text": "Now picture the end point Affleck described. You pay thirty dollars and ask for your own forty five minute episode of Succession, with whatever plot twist you like. He admitted it would be a little janky and a little weird. But it would know the characters, and the rights holders would get paid."
+ },
+ {
+  "id": "s14",
+  "label": "Recap: which rule is yours?",
+  "visual": "Dark, centred. The four rules stack up as named, with emojis: 🧠 Know the machine. Build with it. · 🎨 Taste is the moat. Fix what breaks. · 📈 When cost falls, volume rises. · ⚖️ Rights are the business. '⚡ AI moves fast. The bar moves with it.' then '💬 Tell me in the comments'.",
+  "text": "Here are the four rules. One: know the machine, so you can build with it. Two: taste is the moat, so you know what to fix. Three: when cost falls, volume rises. Four: rights are the business. AI moves fast, and the bar moves with it. Which rule matters most for your work? Tell me in the comments."
+ },
+ {
+  "id": "s15",
+  "label": "CTA: join Delivery Pilot on Skool",
+  "visual": "Centred end card: Delivery Pilot on Skool, students free (Eventbrite meetups + Skool community), link in the description, plane flies across, 'See you in the cockpit'.",
+  "text": "And if you want to learn to build with AI, and fix it when it breaks, join our Delivery Pilot community on Skool. Students are free, at our Eventbrite meetups and in the community. The link is in the description. See you in the cockpit."
+ }
+]

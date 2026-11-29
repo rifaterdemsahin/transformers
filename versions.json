@@ -1,0 +1,18 @@
+{
+ "current": "draft-v2",
+ "stage": 1,
+ "stages": [
+  {"n": 1, "name": "Draft rounds", "icon": "✍️", "phase": "Phase 1 · free", "what": "Kokoro voice, estimated word timing. Each round: you leave notes here → I fix the script, visuals and timing → a new draft (v2, v3, …) appears in this page's version picker."},
+  {"n": 2, "name": "Spend gate", "icon": "💳", "phase": "Your approval", "what": "When the script, structure and layout are approved, you give the go-ahead, a budget and an API key. Nothing paid runs before this."},
+  {"n": 3, "name": "Paid build", "icon": "🎙️", "phase": "Phase 2 · paid", "what": "ElevenLabs voice with exact word timing, music and sound effects, hero media, thumbnails and captions."},
+  {"n": 4, "name": "Polish review", "icon": "🔍", "phase": "One round", "what": "One review of the paid version on this page, then fixes."},
+  {"n": 5, "name": "Delivery render", "icon": "🎬", "phase": "Final file", "what": "High-quality render of the approved cut."},
+  {"n": 6, "name": "YouTube (private)", "icon": "📺", "phase": "Separate approval", "what": "Uploaded as private. You add the sources and links, then make it public in YouTube Studio."}
+ ],
+ "versions": [
+  {"id": "draft-v2", "date": "2026-11-29", "runtime": "5:28", "mp4": "/renders/draft-v2.mp4", "scenes": "/renders/draft-v2.scenes.json", "vo": "/renders/draft-v2.vo.json",
+   "changes": ["Core message throughout: AI raises the bar, build with it and fix it (s02, rules 1–2, recap, CTA)", "Emojis where they help", "s06 told as a story, no interviewer", "s08: the Midnight Express cut (Oliver Stone's script, Alan Parker's cut)", "Recap: 1 Know the machine, build with it · 2 Taste is the moat, fix what breaks", "Tracker: BUILD · FIX · VOLUME · RIGHTS"]},
+  {"id": "draft-v1", "date": "2026-11-29", "runtime": "5:19", "mp4": "/renders/draft-v1.mp4", "scenes": "/renders/draft-v1.scenes.json", "vo": "/renders/draft-v1.vo.json",
+   "changes": ["First draft: 16 scenes, four rules (REMIX · TASTE · VOLUME · RIGHTS), Kokoro voice"]}
+ ]
+}

@@ -1,5 +1,5 @@
 {
- "total": 319.51,
+ "total": 328.39,
  "scenes": [
   {
    "id": "s01",
@@ -13,72 +13,72 @@
   },
   {
    "id": "s02i",
-   "start": 41.63,
+   "start": 43.4,
    "label": "03 \u00b7 Hi, I'm Rifat"
   },
   {
    "id": "s03",
-   "start": 62.98,
-   "label": "04 \u00b7 Rule 1: know the machine \u00b7 vectors of meaning"
+   "start": 64.75,
+   "label": "04 \u00b7 Rule 1: know the machine, build with it \u00b7 vectors of meaning"
   },
   {
    "id": "s04",
-   "start": 82.07,
+   "start": 83.54,
    "label": "05 \u00b7 Transformers interpret context"
   },
   {
    "id": "s05",
-   "start": 102.41,
+   "start": 103.88,
    "label": "06 \u00b7 Pattern interrupt: the size of the library"
   },
   {
    "id": "s06",
-   "start": 123.74,
-   "label": "07 \u00b7 Nothing new is created\u2026 not yet"
+   "start": 125.21,
+   "label": "07 \u00b7 Nothing new is created\u2026 not yet (told as a story)"
   },
   {
    "id": "s07",
-   "start": 145.0,
-   "label": "08 \u00b7 Rule 2: taste is the moat"
+   "start": 145.15,
+   "label": "08 \u00b7 Rule 2: taste is the moat, fix what breaks"
   },
   {
    "id": "s08",
-   "start": 163.47,
-   "label": "09 \u00b7 Pattern interrupt: a thousand takes, one keeper"
+   "start": 164.75,
+   "label": "09 \u00b7 Pattern interrupt: the cut that won an Oscar (Midnight Express)"
   },
   {
    "id": "s09",
-   "start": 181.79,
+   "start": 185.84,
    "label": "10 \u00b7 Rule 3: cost falls \u00b7 the effects squeeze"
   },
   {
    "id": "s10",
-   "start": 202.73,
+   "start": 208.49,
    "label": "11 \u00b7 Pattern interrupt: two seasons a year?"
   },
   {
    "id": "s11",
-   "start": 221.82,
+   "start": 227.58,
    "label": "12 \u00b7 Rule 4: rights are the business \u00b7 DVD"
   },
   {
    "id": "s12",
-   "start": 243.19,
+   "start": 248.95,
    "label": "13 \u00b7 The deal Disney signed"
   },
   {
    "id": "s13",
-   "start": 265.01,
+   "start": 270.77,
    "label": "14 \u00b7 Your own episode, thirty dollars"
   },
   {
    "id": "s14",
-   "start": 283.78,
-   "label": "15 \u00b7 The four rules: which one is yours?"
+   "start": 289.54,
+   "label": "15 \u00b7 Recap: which rule is yours?"
   },
   {
    "id": "s15",
-   "start": 300.88,
+   "start": 309.27,
    "label": "16 \u00b7 CTA: join Delivery Pilot on Skool"
   }
  ]
