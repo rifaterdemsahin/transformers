@@ -47,5 +47,10 @@ Chat:
 - **"Schedule this video release in the next 2 days (a video went out today)"** → uploaded private, scheduled public **2026-12-01 19:00 UTC**: https://youtu.be/ClPn5a1IfP8. Claims re-checked first (SPEC §5c), captions and a free thumbnail added.
 - **"After the fal.ai content generation, auto upload in private mode and check content claims"** → MASTER_SPEC §0b item 7 and §9b step 0.
 
+## Chat (2026-11-29): cost per stage
+- **"Calculate cost for each stage in time and money"** → measured from the transcript, commits and job logs (perf/stages.json): 56 min of agent time over 7 rounds, 23 min of it machine jobs; $1.39, all in stage 3. On /cost.html and MASTER_SPEC §0b (with what to expect next time).
+- **"Always create a cost page"** → build_composition.py now rebuilds /cost.html on every build, from the first draft (also in the shared kit).
+- **"Previous changes reminder in the review page"** → 🕘 Previous changes section under the video: every version, newest first, what it changed, with an open link.
+
 ## Final: your notes
 _(release scheduled; tick "Altered or synthetic content" in Studio)_

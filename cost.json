@@ -1,11 +1,12 @@
 {
+ "title": "The Remix Engine",
  "version": "final",
  "cap": 4.0,
  "total": 1.39,
  "calls": 21,
  "per_minute": 0.248,
  "runtime_s": 336.73,
- "steps": [
+ "by_category": [
   {
    "step": "Video",
    "name": "Kling 2.5 turbo pro video",
@@ -43,6 +44,83 @@
    "cost": 0.06
   }
  ],
+ "stages": [
+  {
+   "n": 1,
+   "stage": "Draft rounds",
+   "rounds": [
+    "draft-v1",
+    "draft-v2"
+   ],
+   "agent_min": 31.0,
+   "machine_min": 8.5,
+   "usd": 0,
+   "done": true,
+   "what": "download + whisper, verify claims, script, Kokoro voice, 16 scenes, QA, render, Fly deploy \u00b7 5 chat notes + 3 review notes: re-voice 8 scenes, emojis, review tool versions + stages, MASTER_SPEC"
+  },
+  {
+   "n": 2,
+   "stage": "Spend gate",
+   "rounds": [
+    "gate"
+   ],
+   "agent_min": 1.8,
+   "machine_min": 0.0,
+   "usd": 0,
+   "done": true,
+   "what": "key into a session-only env file, live fal prices, estimate"
+  },
+  {
+   "n": 3,
+   "stage": "Paid build",
+   "rounds": [
+    "draft-v3"
+   ],
+   "agent_min": 14.3,
+   "machine_min": 10.1,
+   "usd": 1.39,
+   "done": true,
+   "what": "ElevenLabs voice, 2 stills, 1 music track, 2 \u00d7 5 s Kling + free extension, cost page, copy prompts, render, deploy"
+  },
+  {
+   "n": 4,
+   "stage": "Polish review",
+   "rounds": [
+    "polish"
+   ],
+   "agent_min": 0.7,
+   "machine_min": 0.0,
+   "usd": 0,
+   "done": true,
+   "what": "no notes: nothing re-voiced, no new media"
+  },
+  {
+   "n": 5,
+   "stage": "Delivery render",
+   "rounds": [
+    "final"
+   ],
+   "agent_min": 2.2,
+   "machine_min": 2.2,
+   "usd": 0,
+   "done": true,
+   "what": "render -q delivery \u2192 renders/final.mp4 (68 MB)"
+  },
+  {
+   "n": 6,
+   "stage": "YouTube (private, scheduled)",
+   "rounds": [
+    "release"
+   ],
+   "agent_min": 5.8,
+   "machine_min": 2.1,
+   "usd": 0,
+   "done": true,
+   "what": "claims re-check (10 claims), captions, free thumbnail, metadata, private upload scheduled for 1 Dec 19:00, MASTER_SPEC"
+  }
+ ],
+ "agent_minutes": 55.8,
+ "review_wait_minutes": 364,
  "previous": {
   "Video": 2.08,
   "Stills": 0.52,
@@ -64,7 +142,7 @@
   [
    "Keyframes locked before video",
    "Both stills were checked before any Kling call: 0 video retries.",
-   0.0
+   0
   ],
   [
    "One music track, looped",
@@ -74,7 +152,12 @@
   [
    "Script locked before the voice",
    "One ElevenLabs pass over 4,740 characters, numbers as words, no re-voicing.",
-   0.0
+   0
+  ],
+  [
+   "Free thumbnail and captions",
+   "Thumbnail = headline over a keyframe already paid for; captions from the voice's word timings.",
+   0.24
   ]
  ],
  "log": [

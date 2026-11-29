@@ -256,3 +256,10 @@ tpl = (root / "player.template.html").read_text()
 js_scenes = "const SCENES = " + json.dumps(scenes, ensure_ascii=False, indent=1) + ";\nconst TOTAL_DURATION = " + str(total) + ";"
 (root / "player.html").write_text(tpl.replace("/*__SCENES__*/", js_scenes))
 print("player.html written")
+
+# ── always (re)build the cost page: time and money per stage (MASTER_SPEC §0b)
+try:
+    import runpy
+    runpy.run_path(str(root / "scripts/make_cost.py"))
+except Exception as _e:
+    print("  ! cost page not built:", _e)

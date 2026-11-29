@@ -1,0 +1,14 @@
+{
+ "title": "The Remix Engine",
+ "cap": 4.0,
+ "previous_label": "Previous video (≈, from the fal.ai usage chart, 11/28 UTC; its call log started late)",
+ "previous": {"Video": 2.08, "Stills": 0.52, "Voice": 0.51, "Music + other": 0.37},
+ "savings": [
+  ["Reused the cockpit clip", "The CTA's “see you in the cockpit” shot is the Kling clip already paid for in the previous video.", 0.70],
+  ["Kling on 2 scenes, 5 s each", "Only the opening soundstage and the TV room move; the rest are diagrams. A 10 s clip on 3 scenes would cost $2.10.", 1.40],
+  ["Keyframes locked before video", "Both stills were checked before any Kling call: 0 video retries.", 0],
+  ["One music track, looped", "One 180 s track crossfaded to the edit length instead of four act cues plus eight sound effects (≈ $0.14).", 0.08],
+  ["Script locked before the voice", "One ElevenLabs pass over 4,740 characters, numbers as words, no re-voicing.", 0],
+  ["Free thumbnail and captions", "Thumbnail = headline over a keyframe already paid for; captions from the voice's word timings.", 0.24]
+ ]
+}

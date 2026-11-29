@@ -81,6 +81,14 @@
   .stage p{font-size:13px;line-height:1.45;color:var(--muted);margin-top:3px}
   .mbox .close{float:right}
   .stage .pbtn{margin-top:6px;font-size:11px;padding:4px 10px}
+  .hist{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .hist summary{cursor:pointer;font:700 14px Outfit,sans-serif}
+  .hist .v{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+  .hist .v:first-of-type{border-top:none;padding-top:0}
+  .hist .vh{font:600 12px 'JetBrains Mono',monospace;color:var(--muted)}
+  .hist .vh b{color:var(--teal)}
+  .hist .vh a{color:var(--muted)}
+  .hist ul{margin:4px 0 0 18px;font-size:13px;line-height:1.5;color:var(--ink)}
   @media (max-width:980px){main{grid-template-columns:1fr;overflow:auto}aside{border-left:none;border-top:1px solid var(--border);min-height:60vh}body{overflow:auto;height:auto}}
 </style>
 </head>
@@ -105,6 +113,7 @@
     <div class="tl" id="tl" title="Click to seek · dots are your notes"></div>
     <div class="now"><span class="tc" id="nowTc">00:00.0</span><span class="scene-name" id="nowScene"></span></div>
     <div class="vo-line" id="nowLine"></div>
+    <details class="hist" id="histBox" open><summary>🕘 Previous changes (what each version changed)</summary><div id="hist"></div></details>
     <div class="keys"><b>N</b> new note at playhead · <b>Space</b> play/pause (outside text box) · <b>←/→</b> ±2 s · <b>,/.</b> ±1 frame · <b>Ctrl/⌘+Enter</b> save note</div>
   </section>
 
@@ -177,6 +186,7 @@ fetch("/versions.json").then(r => r.json()).then(d => {
   $("vsel").innerHTML = d.versions.map(v => `<option value="${v.id}">${v.id === d.current ? "★ " : ""}${v.id} · ${v.runtime}</option>`).join("");
   $("vsel").onchange = e => { location.search = "?v=" + e.target.value; };
   renderStages();
+  renderHistory();
   loadVersion();
   if (!localStorage.getItem("remixEngineStagesSeen")) { openStages(); localStorage.setItem("remixEngineStagesSeen", "1"); }
 });
@@ -193,6 +203,9 @@ function loadVersion() {
     vo.forEach(x => lines[x.id] = x.text);
     drawTimeline(); renderList(); updateNow();
   });
+}
+function renderHistory() {
+  $("hist").innerHTML = V.versions.map(v => `<div class="v"><div class="vh"><b>${esc(v.id)}</b>${v.id === V.current ? " (latest)" : ""} · ${esc(v.date)} · ${esc(v.runtime)} · <a href="?v=${encodeURIComponent(v.id)}">open</a></div><ul>${v.changes.map(c => `<li>${esc(c)}</li>`).join("")}</ul></div>`).join("");
 }
 function renderStages() {
   const cur = V.stage;

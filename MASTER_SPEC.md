@@ -23,22 +23,30 @@ Follow it top to bottom for a new video. A per-video `SPEC.md` only records what
 
 ## 0b. Expected cost, ways of working and delivery
 
-### Expected cost structure (per 5–6 min explainer, fal.ai prices 2026-11-29)
+### Expected cost per stage: time and money
 
-| Stage | What runs | Typical units | Expected cost |
-|---|---|---|---|
-| 1 · Draft rounds (as many as needed) | Kokoro voice (local), HyperFrames build + draft renders, Fly.io review site | n rounds | **$0** |
-| 2 · Spend gate | creator approves a cap and the key; Claude checks live prices and gives an estimate per step | none | **$0** |
-| 3 · Paid build: voice | ElevenLabs multilingual-v2, one pass, numbers as words | ~4.5–5k characters × $0.10/1k | **≈ $0.50** |
-| 3 · Paid build: music | CassetteAI, ONE track (max 180 s, looped to the edit) | 3 min × $0.02 | **≈ $0.06** |
-| 3 · Paid build: stills | nano-banana-2 keyframes, checked before any video | 2–4 × $0.08 | **$0.16–0.32** |
-| 3 · Paid build: motion | Kling v2.5 turbo pro, 5 s clips on 2–3 scenes, free `--extend` to scene length | 10–15 s × $0.07 | **$0.70–1.05** |
-| 4 · Polish round | re-voice changed scenes only (`--only`), free music remix, no new media unless asked | a few hundred characters | **≈ $0.05–0.20** |
-| 5 · Delivery render | `render -q delivery`, captions from word timings | none | **$0** |
-| 6 · YouTube (private) | metadata, thumbnails (optional: 3 × $0.08) | | **$0–0.24** |
-| **Total** | | | **≈ $1.40–2.40**, cap $4 (transformers v3: ≈ $1.40; the previous video ≈ $3.45, mostly Kling) |
+**Measured on transformers** (5:37 explainer, 16 scenes, 2026-11-29). Agent time runs from the creator's message to the shipped commit and includes the machine jobs (renders, voice, generation, upload). Creator review time between rounds is separate.
 
-The biggest lever is Kling seconds: every 5 s clip is $0.35, a 10 s clip $0.70, and a re-roll doubles it. Reused clips from earlier videos are free. Fly.io review apps auto-stop (min 0 machines), so hosting is effectively free; the org is near its machine limit, so destroy old review apps.
+| Stage | Agent time (measured) | Machine time inside it | Money (measured) | Expect next time |
+|---|---|---|---|---|
+| 1 · Draft rounds: first draft (download, whisper, verify, script, Kokoro, 16 scenes, QA, render, deploy) | 18 min | 4 min (Kokoro 1:47, render 1:41) | $0 | 15–25 min, $0 |
+| 1 · Draft rounds: each later round (notes → re-voice changed scenes → rebuild → render → deploy) | 13 min | 4 min (two renders) | $0 | 10–15 min per round, $0 |
+| 2 · Spend gate (key into a session-only env file, live prices, estimate) | 2 min | 0 | $0 | 2–5 min, $0 |
+| 3 · Paid build (ElevenLabs voice, stills, 1 music track, 2 × 5 s Kling + free extension, cost page, render, deploy) | 14 min | 10 min (voice 1:39, stills + music 0:32, Kling + extension 6:02, render 1:53) | **$1.39** (video $0.70 · voice $0.47 · stills $0.16 · music $0.06) | 15–25 min, **$1.40–2.40** (each extra 5 s clip +$0.35 and +2–3.5 min) |
+| 4 · Polish review (re-voice changed scenes only, free music remix) | 1 min (no notes) | 0 | $0 | 5–15 min, $0–0.20 |
+| 5 · Delivery render (`-q delivery`, 1080p) | 2 min | 2:13 | $0 | 2–4 min, $0 |
+| 6 · YouTube (claims check, captions, free thumbnail, metadata, private upload, scheduled release) | 6 min | 2 min (claims check 1:04, upload ~1:00) | $0 | 5–10 min, $0 (+$0.24 if AI thumbnails) |
+| **Total** | **56 min** across 7 rounds | **23 min** | **$1.39** | **≈ 1–1.5 h agent time, $1.40–2.60** |
+
+Creator review time on transformers: 5 h 24 min after v1 (overnight), 31 min after v2, 9 min after v3. The previous video (november-2026-last-video) cost ≈ $3.45 in fal.ai, mostly Kling ($2.10). Fly.io hosting auto-stops when idle: ≈ $0. Biggest levers: Kling seconds (money and time) and the number of draft rounds (time).
+
+### The cost page (always)
+
+**Every video has a cost page from its first draft:** `scripts/make_cost.py` → **`/cost.html`** + `cost.json`, and `build_composition.py` runs it on every build, so it can't go stale. It shows: spend vs the cap (no cap before stage 2), **agent time and machine time and money per stage**, where the money went by model, the comparison with the previous video, what kept it down, and every fal call.
+- `perf/fal_calls.jsonl`: every paid call, written by `fal_client.py` from the **first** call (money per stage = the calls inside that stage's time window).
+- `perf/stages.json`: append each round when it ships: `{stage n, round id, start, end, what, machine: {job: seconds}}` (start = the creator's message, end = the shipped commit; take job times from the background-task output files) and the creator's review wait after it.
+- `perf/cost_config.json`: title, cap (set at the spend gate), the previous video's figures, the savings worth naming.
+- Linked from the review tool header and the player.
 
 ### Ways of working
 
@@ -460,7 +468,7 @@ Channel guard: the uploader **refuses** any channel whose title doesn't contain 
 
 ## 10. Review loop
 
-0. **Versions and stages.** `versions.json` lists every draft (`id`, date, runtime, MP4, a per-version scene map and script in `renders/<id>.scenes.json` / `renders/<id>.vo.json`, and what changed), plus `current` and the `stage` the video is at. The review tool reads it: a **version picker** (`?v=draft-v1` opens an older one; notes are stored per version, and old notes stay aligned because each version keeps its own scene map) and a **🗺️ Stages** button that opens a modal of the expected stages of updates: 1 Draft rounds (free) → 2 Spend gate 💳 → 3 Paid build → 4 Polish review → 5 Delivery render → 6 YouTube (private), with "you are here". It also opens once on a reviewer's first visit. Each stage has a **📋 Copy prompt** button: `stages[].prompt` in `versions.json`, with `{current}`, `{next}`, `{site}` and `{notes}` filled in (notes = the reviewer's notes on the latest version), so the creator can paste a ready prompt to drive the next iteration. Prompts never contain keys; they point at the Key Vault. Reference implementation: [transformers `review.html`](https://github.com/rifaterdemsahin/transformers/blob/main/review.html) + [`versions.json`](https://github.com/rifaterdemsahin/transformers/blob/main/versions.json); copy both for a new video.
+0. **Versions and stages.** `versions.json` lists every draft (`id`, date, runtime, MP4, a per-version scene map and script in `renders/<id>.scenes.json` / `renders/<id>.vo.json`, and what changed), plus `current` and the `stage` the video is at. The review tool reads it: a **version picker** (`?v=draft-v1` opens an older one; notes are stored per version, and old notes stay aligned because each version keeps its own scene map) and a **🗺️ Stages** button that opens a modal of the expected stages of updates: 1 Draft rounds (free) → 2 Spend gate 💳 → 3 Paid build → 4 Polish review → 5 Delivery render → 6 YouTube (private), with "you are here". It also opens once on a reviewer's first visit. Each stage has a **📋 Copy prompt** button: `stages[].prompt` in `versions.json`, with `{current}`, `{next}`, `{site}` and `{notes}` filled in (notes = the reviewer's notes on the latest version), so the creator can paste a ready prompt to drive the next iteration. Prompts never contain keys; they point at the Key Vault. Under the video, a **🕘 Previous changes** section lists every version (newest first) with what it changed and an *open* link, so the reviewer remembers what was already asked for and done before writing new notes. Reference implementation: [transformers `review.html`](https://github.com/rifaterdemsahin/transformers/blob/main/review.html) + [`versions.json`](https://github.com/rifaterdemsahin/transformers/blob/main/versions.json); copy both for a new video.
 1. Reviewer opens the site (`/` = the review tool), plays the MP4, presses **N** at a moment, picks a type (visual / voice / script / timing / fact / other) and a priority (must / should / nice), writes the note, then **⌘+Enter**.
 2. **📋 Copy for Claude** produces `N. **[mm:ss.s] SNN · type · PRIORITY**: note`, followed by that scene's voice line → paste in chat.
 3. Log the notes in `FEEDBACK.md` under "Draft vN: your notes" and act on them by type:
@@ -554,4 +562,6 @@ Lessons from later videos built on this kit. Each entry says whether this repo's
 - Auto private upload after the paid build is now the rule (§0b item 7); this one was scheduled for 2026-12-01 19:00 UTC on the creator's request, two days after the previous release.
 - `publish_youtube.py update` used to rewrite the status without `publishAt`, which would have cancelled a scheduled release; it now keeps it.
 - The YouTube API doesn't echo `containsSyntheticMedia`: tick "Altered or synthetic content" in Studio.
+
+**transformers (2026-11-29, stage costs)**: measured time and money per stage (§0b). The cost page is now built on every build from the first draft, with time next to money per stage; the review tool remembers previous changes.
 

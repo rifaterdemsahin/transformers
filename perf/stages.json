@@ -1,0 +1,122 @@
+{
+ "note": "Measured per stage for this video. Agent time = from the creator's message to the shipped commit (live check included). Machine = the long jobs inside it (background tasks, fal call times). Review wait = creator time between rounds (not agent work). Money comes from perf/fal_calls.jsonl by time window. Times UTC (= UK in November).",
+ "stages": [
+  {
+   "n": 1,
+   "name": "Draft rounds",
+   "rounds": [
+    {
+     "id": "draft-v1",
+     "start": "2026-11-29T00:54:09",
+     "end": "2026-11-29T01:12:00",
+     "what": "download + whisper, verify claims, script, Kokoro voice, 16 scenes, QA, render, Fly deploy",
+     "machine": {
+      "Kokoro voice (16 scenes)": 107,
+      "Draft render": 101,
+      "Earlier render (stopped after a bug)": 96
+     }
+    },
+    {
+     "id": "draft-v2",
+     "start": "2026-11-29T06:36:22",
+     "end": "2026-11-29T06:49:29",
+     "what": "5 chat notes + 3 review notes: re-voice 8 scenes, emojis, review tool versions + stages, MASTER_SPEC",
+     "machine": {
+      "Draft render": 101,
+      "Re-render after a layout fix": 103
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "name": "Spend gate",
+   "rounds": [
+    {
+     "id": "gate",
+     "start": "2026-11-29T07:20:57",
+     "end": "2026-11-29T07:22:44",
+     "what": "key into a session-only env file, live fal prices, estimate",
+     "machine": {}
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "name": "Paid build",
+   "rounds": [
+    {
+     "id": "draft-v3",
+     "start": "2026-11-29T07:22:44",
+     "end": "2026-11-29T07:37:00",
+     "what": "ElevenLabs voice, 2 stills, 1 music track, 2 \u00d7 5 s Kling + free extension, cost page, copy prompts, render, deploy",
+     "machine": {
+      "ElevenLabs voice (16 calls)": 99,
+      "Stills + music": 32,
+      "Kling clips + extension": 362,
+      "Draft render": 113
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "name": "Polish review",
+   "rounds": [
+    {
+     "id": "polish",
+     "start": "2026-11-29T07:46:13",
+     "end": "2026-11-29T07:46:57",
+     "what": "no notes: nothing re-voiced, no new media",
+     "machine": {}
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "name": "Delivery render",
+   "rounds": [
+    {
+     "id": "final",
+     "start": "2026-11-29T07:46:57",
+     "end": "2026-11-29T07:49:10",
+     "what": "render -q delivery \u2192 renders/final.mp4 (68 MB)",
+     "machine": {
+      "Delivery render": 133
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "name": "YouTube (private, scheduled)",
+   "rounds": [
+    {
+     "id": "release",
+     "start": "2026-11-29T07:49:10",
+     "end": "2026-11-29T07:55:00",
+     "what": "claims re-check (10 claims), captions, free thumbnail, metadata, private upload scheduled for 1 Dec 19:00, MASTER_SPEC",
+     "machine": {
+      "Claims check (web)": 64,
+      "Upload + processing": 60
+     }
+    }
+   ]
+  }
+ ],
+ "review_waits": [
+  {
+   "after": "draft-v1",
+   "minutes": 324,
+   "note": "overnight"
+  },
+  {
+   "after": "draft-v2",
+   "minutes": 31
+  },
+  {
+   "after": "draft-v3",
+   "minutes": 9
+  }
+ ]
+}
