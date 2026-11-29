@@ -1,0 +1,466 @@
+# 🧭 MASTER SPEC: "Chart-Paper Explainer" video style
+
+The reusable recipe for turning **any talk or video (any language)** into an **English, voice-led, data explainer** in the chart-paper / dark-cockpit style used by [junior-dev-pilots](https://github.com/rifaterdemsahin/junior-dev-pilots) and [november-2026-last-video](https://github.com/rifaterdemsahin/november-2026-last-video).
+
+Follow it top to bottom for a new video. A per-video `SPEC.md` only records what is **specific** to that video (source, thesis, scenes, sources to verify); everything else lives here.
+
+---
+
+## 0. What this style is
+
+| | |
+|---|---|
+| **Format** | 16:9, 1920×1080, 30 fps, 4–18 min long-form (+ optional 45 s shorts) |
+| **Spine** | One thesis, argued with real numbers, scene by scene. Every scene = one voice line + one picture of one idea. |
+| **Voice** | English narrator drives the clock. No on-camera presenter. |
+| **Look** | Light *chart paper* for numbers and story; *dark cockpit* for turning points and the close. Orange = the decline / the loser. Teal = the upswing / the winner. |
+| **Engine** | [HyperFrames](https://hyperframes.heygen.com): HTML + CSS + GSAP on a paused, seekable timeline → MP4. |
+| **Delivery** | Web player + MP4 + timecoded review page on Fly.io; repo on GitHub. |
+| **Honesty** | Every figure is sourced in `SPEC.md §Sources` and in the YouTube description (not on screen: the creator prefers clean frames). The source's own caveats stay in the narration. |
+
+---
+
+## 1. Pipeline: free first, then pay
+
+**Principle: no money is spent until the words, the structure and the layout are approved.** Every change in Phase 1 costs nothing, so iterate there as much as needed. Paid assets (voice, music, footage) are expensive to throw away: a script change after Phase 2 means paying again for the voice of every changed scene, plus a music remix.
+
+```
+PHASE 1 · FREE DRAFTS (Kokoro)                                   ┃ GATE ┃  PHASE 2 · PAID POLISH (fal.ai)
+URL → download → transcribe → script → Kokoro VO → compose       ┃  💳  ┃  ElevenLabs VO (+word timings) → music + SFX
+    → check → render draft-vN → ship → review ─┐                 ┃      ┃  → hero media → thumbnails + captions
+                     ▲                          │ (repeat until   ┃      ┃  → render → ship → 1 review → delivery render
+                     └──────── feedback ────────┘  approved)      ┃      ┃
+```
+
+### 1.1 Phase 1 · free drafts (iterate here)
+
+| # | Step | Command / file | Output |
+|---|---|---|---|
+| 1 | Download audio | `yt-dlp -x --audio-format mp3 -o "%(id)s.%(ext)s" "<URL>"` (inside `transcripts/`) | `transcripts/<id>.mp3` (**git-ignored**) |
+| 2 | Transcribe | `whisper <id>.mp3 --language <tr\|..> --model small --output_format all --output_dir .` | `transcripts/<id>.{txt,srt,vtt,json,tsv}` |
+| 3 | Script | Write `scripts/vo.json` (§4); visual notes in `visual` | 1 English line per scene |
+| 4 | Voiceover (**free**) | `python3 scripts/make_vo.py` (default `--engine kokoro`, voice `bm_george`) | `assets/vo-NN.wav`, `vo.durations.json` |
+| 5 | Compose | `python3 scripts/build_composition.py` (word cues `w:…` are **estimated** from word position; §6.3) | `index.html`, `scenes.json`, `player.html` |
+| 6 | Check | `npx hyperframes check` + `snapshot --at …`, then **look at the frames** | 0 errors |
+| 7 | Render | `npx hyperframes render -q draft -o renders/draft-vN.mp4` | MP4 |
+| 8 | Ship | commit → push → `fly deploy --ha=false` | live |
+| 9 | Review | `/review.html` → 📋 Copy for Claude → paste → `FEEDBACK.md` → back to 3 / 5 | next draft |
+
+Phase 1 visuals use only HTML/SVG plus labelled **B-roll placeholders** (`.broll`) where paid or recorded footage will go. No music or SFX yet (or silence): judge the story, not the polish.
+
+### 1.2 The spend gate 💳
+
+Move to Phase 2 only when **all** of these are true, and the creator says so explicitly ("go to fal" / "start spending"):
+
+- [ ] **Script locked:** no more wording changes expected in `vo.json` (each later change re-buys that scene's voice).
+- [ ] **Structure locked:** scene order, rules and CTA approved.
+- [ ] **Layout approved:** every scene's composition and its placeholder slots agreed (which scenes get hero media).
+- [ ] **Facts checked** (or accepted as-is by the creator).
+- [ ] **Budget agreed:** the creator states a limit; one full paid pass is a handful of dollars (see the table, and **check current prices on fal.ai** before the gate).
+- [ ] A `FAL_KEY` is provided for the session (kept in a session-only env file; never committed, never in memory or docs).
+
+### 1.3 Phase 2 · paid polish (fal.ai)
+
+Every paid script **refuses to run without `--paid`**, and every fal call is appended to `perf/fal_calls.jsonl` (endpoint, request id, characters / duration) for cost reconciliation.
+
+| # | Step | Command | fal calls per full pass | Output |
+|---|---|---|---|---|
+| 10 | Voice + word timings | `python3 scripts/make_vo.py --engine elevenlabs --paid` (one scene: `--only sNN`) | 1 per scene (~4–5k characters total) | `assets/vo-NN.wav` + `vo-NN.words.json` |
+| 11 | Re-compose | `python3 scripts/build_composition.py` (word cues now **exact**) | 0 | timings follow the new voice |
+| 12 | Music + SFX | `python3 scripts/make_audio.py --paid` (after VO changes, only `--remix`, which is free) | 4 music cues + 8 SFX, cached | `assets/music.mp3`, `assets/sfx/*.wav` |
+| 13 | Hero media | `python3 scripts/make_media.py --paid` (`--only sNN`) | 1 still + 1 image-to-video clip per hero scene | `assets/media/sNN.mp4` |
+| 13b | Real B-roll (**free**, can run in Phase 1): ladder in §10b | `record_broll.py` → `record_broll_cf.py` → creator ⌘⇧5 → `kenburns.py` | 0 fal (rung 2 uses Cloudflare Browser Rendering) | `assets/media/sNN.mp4` + `.recording.json` |
+| 14 | Thumbnails | `python3 scripts/make_thumbs.py --paid` → `/thumbnails.html` → headless-Chrome export | 3 stills | `renders/thumb-*.png`; each card on `/thumbnails.html` has **⬇️ Download PNG** (`?dl=<name>` → nginx sends `Content-Disposition: attachment`, so it downloads on any browser) and **↗ Open** (new tab) |
+| 15 | Captions | `python3 scripts/make_captions.py` (free; uses the word timings) | 0 | `captions/en.srt` |
+| 16 | Render, ship, review | as steps 6–9, **one** review round on the polish (levels, music, media) | 0 | `draft-vN.mp4` |
+| 17 | Delivery | `npx hyperframes render -q delivery -o renders/final.mp4` | 0 | publishable MP4 |
+
+**Re-spend rules in Phase 2:** a wording change re-voices only the changed scenes (`--only`), then `make_audio.py --remix` (free). A layout change is free. A new hero clip costs one still plus one clip. Never regenerate cached SFX or music (`--force`) unless the creator asks.
+
+### 1.4 Where the keys are
+
+All API keys live in the creator's **Azure Key Vault `dp-kv-deliverypilot`** (resource group `deliverypilot-rg`). Access needs the creator's Azure sign-in (`az login`), so the name alone exposes nothing. Load keys **into a session-only env file** (scratchpad, `umask 077`) and never into git, docs, memory or chat:
+
+```bash
+az keyvault secret show --vault-name dp-kv-deliverypilot --name <SECRET-NAME> --query value -o tsv
+```
+
+| Purpose | Secret name(s) | Env var used by scripts |
+|---|---|---|
+| fal.ai (voice, music, SFX, media, thumbnails) | `FAL-AI-KEY` (also `fal-key`) | `FAL_KEY` |
+| Cloudflare Browser Rendering (B-roll rung 2) | `CLOUDFLARE-BROWSER-TOKEN` + `cloudflare-account-id` | `CF_BROWSER_TOKEN`, `CF_ACCOUNT_ID` |
+| YouTube OAuth desktop client (used to mint channel tokens) | `youtube-client-secret` (JSON, `installed` client) | read directly by `scripts/youtube_auth.py` |
+| YouTube upload token, **rifaterdemsahin** channel | `youtube-token-rifaterdemsahin` (JSON: client_id, client_secret, refresh_token) | read directly by `scripts/publish_youtube.py` |
+| YouTube upload token, *Pexabo LTD Admin* channel (**not** this channel) | `youtube-token` | (other projects) |
+| YouTube Data API key (read-only public data, e.g. stats) | `YOUTUBE-API-KEY` | |
+
+Note: the generic `google-oauth-*` set is **Gmail-only** (no YouTube scope). One Google login (info@pexabo.com) manages several brand channels, and **every channel needs its own token**. Name new ones `youtube-token-<channel>`.
+
+Before every commit, scan for leaked keys: `grep -rIl "<key prefix>" . --exclude-dir=.git` must return nothing.
+
+> **Rule: always commit, push and deploy after every change, in both phases.** No local-only states.
+
+### Tooling setup (macOS, once)
+
+- `brew install ffmpeg yt-dlp openai-whisper flyctl` (Homebrew Python blocks `pip install`: never pip into it).
+- Kokoro TTS venv: `uv venv ~/.venvs/kokoro --python 3.12 && uv pip install --python ~/.venvs/kokoro/bin/python kokoro-onnx soundfile`; run TTS with `HYPERFRAMES_PYTHON=~/.venvs/kokoro/bin/python`.
+- HyperFrames CLI via the skill launcher: `node ~/.claude/skills/hyperframes/scripts/plugin-cli.mjs <cmd>` (≙ `npx hyperframes <cmd>`); pin the version in `package.json`.
+- Never pipe a long job into `| tail` without `set -o pipefail`: it hides failures (exit 0 on a crash).
+
+---
+
+## 2. Repository layout
+
+```
+/
+├── MASTER_SPEC.md          ← this file (style + process, reused across videos)
+├── SPEC.md                 ← this video: source, thesis, scene table, translation fixes, sources to verify
+├── FINAL_SCRIPT.md         ← generated: read-through + shooting script (timecodes, on-screen, visual, narration)
+├── IMPROVEMENTS.md         ← ranked upgrade plan (voice, music/SFX, fal.ai media, packaging)
+├── FEEDBACK.md             ← carried-over rules, known gaps, review rounds
+├── README.md               ← links: live player, review page, MP4, repo
+├── transcripts/<id>.*      ← source-language transcript (mp3 ignored)
+├── scripts/
+│   ├── vo.json             ← SOURCE OF TRUTH for the words: [{id, label, text}]
+│   ├── make_vo.py          ← vo.json → assets/vo-NN.wav + vo.durations.json
+│   ├── scenes.py           ← scene markup + reveal cues + rule numbers (EDIT THIS for visuals)
+│   ├── build_composition.py← scenes.py + durations → index.html, scenes.json, player.html
+│   ├── make_final_script.py← vo.json + index.html → FINAL_SCRIPT.md
+│   └── composition.css     ← the design system (§3)
+├── assets/vo-NN.wav        ← voice lines
+├── index.html              ← GENERATED HyperFrames root composition (never hand-edit)
+├── player.template.html    ← web player; generator injects SCENES + TOTAL_DURATION
+├── player.html             ← GENERATED
+├── review.html             ← timecoded feedback UI on the MP4
+├── renders/draft-vN.mp4    ← renders (ignore renders/.* temp dirs)
+├── Dockerfile · nginx.conf · fly.toml · .dockerignore · .gitignore
+└── package.json · hyperframes.json · meta.json · CLAUDE.md · AGENTS.md
+```
+
+---
+
+## 3. Design system
+
+### 3.1 Tokens
+
+| Token | Value | Use |
+|---|---|---|
+| `--paper` | `#F3F0E8` + 96 px grid lines `rgba(14,22,38,.055)` 2 px | light scenes |
+| dark ground | `#0A1020` + 96 px grid `rgba(11,181,164,.09)` | dark scenes (`.scene.dark`) |
+| `--ink` | `#0E1626` | text, structural lines, "baseline" bars |
+| `--grey` | `#5F6A7D` | labels, source lines |
+| `--orange` | `#E5470E` (labels on white: `#C2410C` for 4.5:1 contrast) | decline, cost, the loser, the warning |
+| `--teal` | `#08897C` on paper, `#0BB5A4` on dark | growth, the winner, the answer |
+| card | `#FFFFFF`, 3 px `rgba(14,22,38,.12)` border, 28 px radius, shadow `0 24px 60px rgba(14,22,38,.09)` | a stat or a claim |
+
+**Colour grammar:** orange and teal are *meaning*, not decoration. One accent idea per scene: the thing going down is orange, the thing going up is teal, everything else is ink.
+
+### 3.2 Type (all bundled in HyperFrames; no @font-face needed)
+
+| Role | Face | Size |
+|---|---|---|
+| Headline `.h` | Outfit 800, −2% tracking, 1.04 line-height | 84 px, top 120 px, max-width 1700 px |
+| Kicker `.kick` | JetBrains Mono 600, +14% tracking, caps, orange (teal on dark) | 26 px, top 64 px |
+| Big numbers `.num` / `.big` | Archivo Black, −3% tracking | 90–300 px |
+| Body `.sub`, card `p` | Inter 500 | 32–36 px |
+| Labels `.mono` | JetBrains Mono 600 caps | **≥ 28 px** |
+| Source line `.src` | JetBrains Mono 500, grey, bottom 40 px | 28 px |
+
+Headline emphasis: `<em>` = orange word, `<strong>` = teal word. One emphasised phrase per headline.
+
+### 3.3 Grid and safety
+
+- 96 px outer margins; content inside x 96–1824, y 64–1040.
+- Reading text ≥ 28 px (phone floor). Too many words → cut words, never shrink type.
+- A hero (number, chart, object) fills ≥ 40% of the frame width or height.
+
+### 3.4 Scene anatomy (every scene)
+
+```
+.kick       CONTEXT IN MONO CAPS            (who / where / when)
+.h          The claim, with one <em>/<strong> word
+[hero]      the one picture: bars | big number | cards | diagram | receipt | list
+.sub/.chip  one supporting sentence or the honesty caveat (optional)
+.tracker    1 OWN · 2 PILOT · 3 … · 4 …      (rule progress, scenes inside a rule section)
+```
+
+### 3.5 Component library (`scripts/composition.css`)
+
+| Component | Markup | Use it for |
+|---|---|---|
+| **Vertical bars** | `.bars > .col > (.v.num, .b[height], .lbl)` | then vs now; forecasts (2–4 bars) |
+| **Horizontal bars** | `.hbars > .row > (span, .hb[width], b)` | comparing 2–3 rates (productivity vs profit vs pay) |
+| **Stat card** | `.card` + `.mono` label + `.num` | one figure with its label; border colour = meaning |
+| **Card pair / trio** | 2–3 `.card` at fixed lefts | before/after, contrast; a trio only when the three are genuinely parallel |
+| **Big number** | `.big` / `.num` + `count` cue | the headline figure counts up |
+| **Strike & replace** | `.big.strike` + `.bar` + new `.big` | myth → truth ("OLD GAME" → "NEW RULES") |
+| **Line chart (SVG)** | `<path class="ln" pathLength="1">` + `draw` cue | trends, divergence, the "split" |
+| **Step line** | SVG path of steps | erosion over time |
+| **Metaphor diagram** | SVG (road vs wild path, a well draining, a pie slice) | the abstract idea as an object |
+| **Receipt** | `.receipt > .line > (span, b)` | prices, per-unit costs |
+| **Stats strip** | `.stats > .st > (.num, p)` | a company story in 4–5 numbers |
+| **Rules list** | `.rules > .r > (.n, text)` | the close: the numbered takeaways |
+| **Stamp** | `.stamp` | a disruptor arriving ("+ AI") |
+| **Chip** | `.chip` | the honesty caveat |
+| **Rule banner** | `rule_banner(n, title)` → `.rule-banner > (.rn, .rt)` | replaces the headline at the start of each rule section |
+| **Rule tracker** | `rule: n` on the scene → `.tracker > .pill(.done/.on)` | persistent 1-2-3-4 progress, bottom-left |
+| **Money bill split** | `.bill > .bill-in > .seg.wk/.seg.ow` + `to` flexGrow + `count` with `from` | "of every $100": a share shrinking |
+| **Emoji / icon rider** | `.emo` or `.plane` + `ride` cue on an SVG path id | a character travelling along a line (rich 🤑 vs poor 😟, a plane on a route) |
+| **Old vs new price** | `.cmp.old` (struck through) + `.receipt` | pricing-model shift |
+| **B-roll slot** | `.broll` (dashed, labelled) | a real screen recording to capture: never fake a real product UI or a real person's post |
+| **Hero / B-roll media** | `media={"kind": "bg"}` · `{"kind": "frame", "rect": [x,y,w,h]}` · `{"kind": "frame", "fit": "contain", "rect": …}` on the scene | `bg`: full-bleed behind a dark scene (scene background transparent). `frame`: a window onto full-frame footage. `frame` + `contain`: a whole screen recording shrunk into a 16:9 rect. The generator puts media at the root (never inside a timed scene) and adds a last-frame hold |
+| **CTA end card** | `.cta` (centred card: kicker, `.cta-title`, `.cta-sub`, `.cta-pill`s, `.cta-link`) + plane on a route | the final scene: one centred call to action, nothing else competing |
+| **Centred recap** | `.h.center` + `.rules.center` | the rules recap and the comment question, before the CTA |
+| **Creator intro card** | `.intro-card` (`.avatar` monogram, or a photo at `assets/me.jpg`) + `.hi` + `.fullname` + `.ichip`s + `.mission` + `.own-views` | right **after the hook**: who's talking (name, base, employer, mission), friendly and warm, about 15 s, with "views are my own" when an employer is named |
+| **Star field** | `stars(seed, n, w, h)` (deterministic) | the unknown / scale / ambition |
+| **CTA card** | `.skool` | community invite in the final scene |
+
+### 3.5b Emoji
+
+Allowed **as characters** (riders on a chart, a 🎓 in a CTA) when they carry meaning; never as bullet decoration. Max 2 per scene.
+
+### 3.6 Light vs dark
+
+- **Light (paper):** data, evidence, case studies (≈ 70% of scenes).
+- **Dark (cockpit):** the reframe (scene 2), the principle (e.g. "AI is a workhorse"), a hero case, and the close.
+- Alternate so no more than ~4 light scenes run in a row.
+
+---
+
+## 4. Script: translation and adaptation rules
+
+1. **Structure first.** Read the whole transcript; list its arguments in order; map each to one scene (12–20 scenes for 5–8 min).
+2. **One scene = one voice line ≈ 35–60 words ≈ 14–25 s.** About 19 spoken words per idea revealed.
+3. **Condense, don't transcribe.** Keep every argument and its strongest number; drop repetition and asides. Target ~150 English words per minute; expect ~3:1 compression from a casual talk.
+4. **Clean language.** No profanity, no insults.
+5. **Localise.** Drop references only the source audience knows (local apps, local statistics); keep vivid images that travel.
+6. **Fix ASR errors before translating** and list each fix in the video's `SPEC.md` (names, companies and products are the usual casualties: "EI" → AI, "Golden Sachs" → Goldman Sachs, "VIX" → Wix…).
+7. **Numbers:** say them as words in `vo.json` ("fifty three", "four point seven five billion") so TTS reads them right; show them as figures on screen.
+8. **Drop what you can't reconstruct.** Garbled claims or unclear sources → leave out and note "left out of vN" in `SPEC.md §Sources`.
+9. **Keep the honesty beats** (the source's own caveats) and add one where a number is contested.
+10. **Retention structure:**
+    - **Hook (scene 1):** the bold line plus the headline number within ~12 s.
+    - **Scene 2:** the old deal is dead; promise the N rules.
+    - **Creator intro (right after the hook):** "Quick intro before we start. I'm Rifat Erdem Şahin, based in the UK, working at IBM. My mission: help people build and fix AI systems so they can adapt to the new economy." Friendly light card, with no AI-generated face: a monogram or a real photo. In the voice text, write the name as **Şahin** so TTS pronounces it the Turkish way.
+    - **Signpost every rule** as its section starts ("Rule two: …").
+    - **A pattern interrupt** every ~60 s or after 3+ data scenes ("Too many numbers? Remember one.").
+    - **An open loop** at the end of a section that bridges into the next rule.
+    - **Second-last scene:** centred recap of the rules → "Which rule is yours this year? Tell me in the comments."
+    - **Last scene:** a dedicated, **centred CTA end card**: Delivery Pilot on Skool, free for students (Eventbrite meetups + Skool community), "link in the description", "see you in the cockpit". The CTA gets its own scene and voice line; never share it with the recap.
+11. **Credit the source** in the description (the creator prefers no on-screen credit). If the source is a third party, confirm the rights or frame the piece as commentary before publishing.
+
+### `scripts/vo.json` format
+
+```json
+[{"id":"s01","label":"Hook: the $100 split","visual":"Animated $100 bill splits ...","text":"If you're not wealthy today, ..."}]
+```
+
+`id` = scene id (`sNN`), `label` = player menu + FINAL_SCRIPT heading, `visual` = the shooting-script visual note, `text` = exactly what the narrator says.
+
+---
+
+## 4b. fal.ai, Phase 2 only (FAL_KEY in a session-only env file, never committed)
+
+| Need | Endpoint | Notes |
+|---|---|---|
+| Voice | `fal-ai/elevenlabs/tts/multilingual-v2`, voice `George`, `timestamps: true` | character timestamps → word timings → `w:` cues + SRT |
+| SFX | `fal-ai/elevenlabs/sound-effects/v2` | ~4 s per effect; `fal-ai/elevenlabs/sound-effects` (v1) failed |
+| Music | `cassetteai/music-generator` (`prompt`, `duration` s) | one cue per act, 15–35 s generation each |
+| Stills | `fal-ai/nano-banana-2` (`aspect_ratio: 16:9`) | never ask for text inside images |
+| Motion | `fal-ai/kling-video/v2.1/standard/image-to-video` (`duration: "10"`) | animate an approved still; slow camera moves hold well on the last frame |
+
+Client: `scripts/fal_client.py` (stdlib queue client: submit → poll → download).
+
+## 5. Voiceover
+
+| | Phase 1 · free drafts | Phase 2 · paid polish |
+|---|---|---|
+| Engine | **Kokoro** (local, free): `make_vo.py` default | **ElevenLabs George via fal**: `make_vo.py --engine elevenlabs --paid`, or the creator's voice clone |
+| Voice | `bm_george` (British male), speed 1.0 | `George` (British storyteller) or the creator's own voice |
+| Word timings | estimated (word position ÷ words × line length) | exact (ElevenLabs character timestamps) |
+| Level | track `data-volume="0.9"`, mean ≈ −22 dB, peak ≈ −5 dB | same |
+| Music | none (judge the story, not the polish) | 4 act cues, crossfaded 3 s, side-chain ducked (ratio 6, release 600 ms), bed at about −30 LUFS under a −18 LUFS voice |
+| SFX | auto-placed by cue kind: wipe → whoosh .18 · pop → thud .32 · count → tick .22 · bars → swell .2 · plane ride → jet .28 · strike → marker .3 · rule banner → chime .3 | |
+
+One WAV per scene. Durations are measured and written to `assets/vo.durations.json`; **timing is derived from them, never typed by hand.**
+
+---
+
+## 6. Timing and motion
+
+### 6.1 Timeline maths (in `build_composition.py`)
+
+```
+VO_LEAD = 0.4 s   voice starts after the cut
+GAP     = 1.0 s   breath after each line
+OVERLAP = 0.7 s   wipe transition overlap
+END_HOLD= 3.0 s   last frame hold
+
+start[i+1] = start[i] + VO_LEAD + vo[i] + GAP
+dur[i]     = VO_LEAD + vo[i] + GAP + OVERLAP        (last: + END_HOLD instead of OVERLAP)
+total      = start[last] + dur[last]
+```
+
+### 6.2 Motion vocabulary (the only moves allowed)
+
+| Cue | Motion | Ease / duration |
+|---|---|---|
+| scene in | left-to-right `clipPath` wipe | power3.inOut, 0.7 s |
+| scene life | whole scene pushes 1.00 → 1.03 | linear, full duration |
+| headline | rise 40 px + fade | power3.out, 0.8 s, at +0.5 s |
+| `rise` / `riseX` | up 50 px / in from right 80 px + fade | power3.out, 0.8 s |
+| `pop` | scale 0 → 1 | back.out(2), 0.6 s |
+| `fade` | opacity | power2.out, 1 s |
+| `grow` / `growX` | bar from its base | power3.out 1.2 s / power2.out 1 s |
+| `draw` | SVG stroke draws on | power2.inOut, 2.5–4 s |
+| `count` | number counts to its value (`extra=[to, pre, suf, dec, from?]`, so it can count *down* from a previous value) | power2.out, 1.6 s |
+| `to` | any GSAP vars (`extra={...}`), e.g. `flexGrow` to resize a bill segment, `x/y` to pop a pie slice | per vars |
+| `ride` | element follows an SVG path (`extra=["#pathId", seconds, rotate?]`, MotionPathPlugin; `rotate=90` for the plane icon) | power2.inOut |
+| `drain` | fill sinks to 12% | power2.inOut, 4 s |
+
+### 6.3 Cues
+
+Each reveal is cued `(selector, kind, cue, extra)`, where `cue` is a **fraction** of the voice line or a **word cue** `"w:word"` / `"w:word#2"` (n-th occurrence), resolved from the ElevenLabs word timings in Phase 2, and **estimated from the word's position in the line** in Phase 1 (Kokoro gives no timings). Write word cues from the start, so they become exact automatically when the paid voice arrives. Put them in `WORD_CUES` in `scenes.py`. **Reveal a thing on the word that names it.**
+
+Selector rules: scope everything under the scene id. To pick the *n*-th match use `"selector@n"` (0-based). **Never use `:nth-of-type` on `.card`**, because it counts every `div` in the scene and silently matches nothing.
+
+---
+
+## 7. The generator contract (`scripts/scenes.py` → `scripts/build_composition.py`)
+
+```python
+S.append(dict(
+  id="s04", dark=False, rule=0, kick="BLOCK (CASH APP)",
+  html="""<div class="h">Fewer people. <strong>More profit.</strong></div> ... """,
+  anims=[(".card@0","rise",0.10,None), (".c1","count",0.25,[-40,"","%",0]), (".chip","rise",0.62,None)]))
+```
+
+- The generator writes `index.html` (root `data-composition-id="main"`, one `<section class="scene clip">` per scene, one `<audio id="voNN" class="clip">` per line), `scenes.json` (ids, starts, labels, total) and `player.html` (from `player.template.html`).
+- `index.html` and `player.html` are **build outputs**. Edit the generator, CSS or `vo.json`, then rebuild.
+- HyperFrames contract it satisfies: every timed element has `class="clip"`, `data-start` and `data-duration`; one paused root timeline registered on `window.__timelines["main"]`; no `Date.now()`, no random values, no network calls; audio as separate `<audio>` elements with ids.
+
+---
+
+## 8. QA gate (before every ship)
+
+1. `npx hyperframes check`: **0 errors**. Warnings you may accept: `nested_structure_needs_subcomposition`, `composition_file_too_large` and `timeline_track_too_dense` (the single-file pattern). Everything else gets fixed:
+   - `GSAP target not found` → a dead selector (see §6.3).
+   - `text_below_floor` → raise to 28 px.
+   - `contrast` → darken the orange label (`#C2410C`).
+   - `text_occluded` exactly at a scene's start time → false positive from the clip-path wipe (the checker ignores `clipPath`); accept it after confirming in the snapshot.
+   - `text_box_overflow` / `canvas_overflow` → shrink that number or widen its card.
+2. `npx hyperframes snapshot --at <each scene at 90% of its length>` → read the contact sheet: no collisions, no off-frame paths, every number readable, labels not crossing lines.
+3. After the render: `ffprobe` (h264 + aac, expected duration), one extracted frame, `ffmpeg -af volumedetect` (mean ≈ −22 dB).
+4. Live: `curl` the player, `/review.html`, the MP4 (`video/mp4`) and one WAV (`audio/wav`) for 200.
+
+---
+
+## 9. Web delivery (Fly.io)
+
+- **nginx:alpine** on port 8080; `/` → `player.html`; `.md/.txt/.srt/.vtt` served as UTF-8 text; `/assets/` sets `types { audio/wav wav; audio/mpeg mp3; }` and `Accept-Ranges`; `/renders/` is cacheable with ranges.
+- `Dockerfile` copies: `player.html review.html index.html *.md scenes.json`, `scripts/vo.json`, `assets/vo-*.wav`, `transcripts/<id>.{txt,srt}`, `renders/`.
+- `fly.toml`: `primary_region = "lhr"`, `auto_stop_machines = "stop"`, `min_machines_running = 0`, 256 MB shared CPU. First deploy: `fly apps create <repo-name>`, then `fly deploy --ha=false`.
+- Pages: **`/`** player (iframe of `index.html` + synced `<audio>`, scene menu, scrubber) · **`/review.html`** feedback · **`/renders/draft-vN.mp4`** · `/SPEC.md` · `/SCRIPT.en.md` · `/FEEDBACK.md` · `/transcripts/<id>.txt`.
+
+---
+
+## 9b. Publishing to YouTube (private first)
+
+**Full guide: [`docs/YOUTUBE_UPLOAD.md`](docs/YOUTUBE_UPLOAD.md)** (parts, one-time setup, what an upload does, the go-public checklist, reuse in future projects, troubleshooting). Proven on 2026-11-28: draft-v7 uploaded privately, then **published** by the creator: https://youtu.be/mJn4_SS80xc. **Metadata A/B testing (thumbnail and title Test & Compare) is always a manual step in Studio**: the API can't start it; the pipeline only prepares the variants ([docs/AB_TEST.md](docs/AB_TEST.md)).
+
+Ported from `live-overlay-video/scripts/publish.py`; tokens come from the Key Vault (§1.4) and are never printed or saved to disk.
+
+| Step | Command | Notes |
+|---|---|---|
+| Metadata | `python3 scripts/make_youtube_meta.py` | `youtube.json`: title, description with **chapters from `scenes.json`**, intro and "views are my own", CTA link, AI disclosure, tags |
+| One-time auth (**creator** clicks consent) | `uv run --with google-auth-oauthlib python3 scripts/youtube_auth.py` | uses the Key Vault client `youtube-client-secret`; consent page → info@pexabo.com → the **rifaterdemsahin** brand channel; stored in the Key Vault as `youtube-token-rifaterdemsahin` **only if the channel title matches**. Done once per channel; future projects reuse it |
+| Check (read-only) | `python3 -I scripts/publish_youtube.py check` | prints which channel the token belongs to; mismatch = exit 1 |
+| Dry run | `python3 -I scripts/publish_youtube.py upload` | prints exactly what would be sent |
+| Upload | `python3 -I scripts/publish_youtube.py upload --go` | **always PRIVATE**, plus `containsSyntheticMedia: true`; thumbnail A and `captions/en.srt` best-effort; logged in `perf/youtube_uploads.jsonl` |
+| Post-upload metadata | `python3 -I scripts/publish_youtube.py update <id> --go [--thumb renders/ab/thumb-B.jpg]` · `verify <id>` | re-push title, description, tags, status (embeddable, AI disclosure); `verify` shows processing, thumbnail, captions |
+| Replace a version | `upload --go` (new) → `verify <new id>` → `delete <old id>` (dry run) → `delete <old id> --go` | **upload the new version first**, delete the old one only after the new one has processed |
+| A/B kit | `renders/ab/thumb-{A,B,C}.jpg` (1280×720 JPG, under 2 MB) + [`docs/AB_TEST.md`](docs/AB_TEST.md) | three thumbnail angles (number · identity · emotion) + three titles; Test & Compare is started **in Studio** (no API) |
+| Go public (**creator**) | YouTube Studio | after the sources and links in the description are final, "Altered or synthetic content: Yes" is set and the A/B test is started; the creator flips visibility |
+
+**Deletion rule:** we only ever delete a video **we created in this session**:
+- it's in `perf/youtube_uploads.jsonl` (uploaded by our tooling),
+- it's still **private** (no audience),
+- it's on the expected channel,
+- it was uploaded **within the last 24 h**; in practice it's the video uploaded that same day.
+
+`publish_youtube.py delete <id>` enforces all four and refuses anything else (public or unlisted videos, videos not in our log, older uploads unless the creator confirms with `--allow-older`). Deletion is permanent, so the creator names the video, the dry run shows exactly which one, and the new version is uploaded and processed first. Every deletion is logged in `perf/youtube_uploads.jsonl`.
+
+Channel guard: the uploader **refuses** any channel whose title doesn't contain `YT_EXPECT_CHANNEL` (default `rifaterdemsahin`). For another channel in a future project, set `YT_EXPECT_CHANNEL` and `YT_TOKEN_SECRET=youtube-token-<channel>`, and run `youtube_auth.py` once for it. All YouTube credentials live in the Key Vault (§1.4); nothing goes in `~/.config` or the repo.
+
+## 10. Review loop
+
+1. Reviewer opens `/review.html`, plays the MP4, presses **N** at a moment, picks a type (visual / voice / script / timing / fact / other) and a priority (must / should / nice), writes the note, then **⌘+Enter**.
+2. **📋 Copy for Claude** produces `N. **[mm:ss.s] SNN · type · PRIORITY**: note`, followed by that scene's voice line → paste in chat.
+3. Log the notes in `FEEDBACK.md` under "Draft vN: your notes" and act on them by type:
+   - voice / script → `vo.json` → `make_vo.py`
+   - visual / timing → `build_composition.py` / `composition.css`
+   - fact → `SPEC.md §Sources` + the scene's `.src`
+4. **Phase 1:** rebuild with Kokoro (free). **Phase 2:** re-voice only the changed scenes (`make_vo.py --engine elevenlabs --paid --only sNN`), then `make_audio.py --remix`. Then `make_final_script.py` → check → render `draft-v(N+1).mp4` → bump `VERSION` + MP4 path in `review.html` and the title in `player.template.html` → commit, push, deploy.
+5. A larger rewrite (a retention brief) → keep the previous `vo.json` as `scripts/vo.vN.json` and log the brief and each note → change in `FEEDBACK.md`.
+
+---
+
+## 10b. Real footage: the B-roll strategy ladder
+
+Every `.broll` slot gets **real** footage of the real product. Work down the ladder and stop at the first rung that works; record the method in `assets/media/<scene>.recording.json`.
+
+| Rung | Method | When | Tool |
+|---|---|---|---|
+| 1 | **Local headless Chrome** recording (DevTools screencast → ffmpeg 30 fps) | public site that lets automated browsers in (e.g. base44.com) | `scripts/record_broll.py <shot>` |
+| 2 | **Cloudflare Browser Rendering**: a self-identified Cloudflare service; progressive screenshots for typing + one full-page shot, composed into eased scrolls | the site challenges local headless browsers but serves Cloudflare's service (e.g. lovable.dev) | `scripts/record_broll_cf.py <shot>` (needs the Cloudflare keys, §1.4) |
+| 3 | **Creator recording**: ⌘⇧5 in the creator's own Chrome, optionally logged in | logged-in views (your own project, social posts) or rungs 1–2 both blocked | `docs/SCREEN_RECORDING.md` Option B → I convert it |
+| 4 | **Stills + Ken Burns**: images found via Google / Bing Images, official press kits, Wikimedia, Unsplash / Pexels, animated with slow zoom/pan and crossfades | nothing above works, or a still tells it better | `scripts/kenburns.py <scene> img1 img2 … --seconds N` |
+| 5 | Keep the **labelled placeholder** | last resort; never fake a UI | `.broll` |
+
+Rules on every rung:
+- **Public pages only** for automated rungs: never sign up, log in or enter credentials. A prompt may be typed but is **never submitted**.
+- **Cookie banners:** the privacy-preserving choice (reject / necessary only).
+- **Bot checks:** never click, solve or evade a challenge. If a site challenges a rung, move down the ladder. Rung 2 is acceptable because Cloudflare's service identifies itself and the site chooses whether to serve it.
+- **Cosmetic hiding** (a time-limited promo bar) only for small non-content elements, recorded in provenance (`hide_text`).
+- **Rung 4 images need clearance:** image search finds pictures, it doesn't license them. Prefer the company's press kit, your own screenshots, Creative Commons (Bing: *License* filter; Google: *Tools → Usage rights*), Unsplash or Pexels; otherwise use only under UK fair dealing for criticism/review with on-screen or description credit. Log each image's URL and licence in `assets/media/<scene>.sources.json`.
+- The generator drops a scene's `.broll` placeholder automatically once `assets/media/<scene>.mp4` exists.
+
+## 11. Banned in this style## 11. Banned in this style
+
+neon, glow, lens flares, particles · purple/blue gradients, glass cards · everything appearing at once · text that moves while it's read · KPI grids of decorative numbers · logos docked in corners · profanity · `VERIFY`/source lower-thirds on screen (keep sources in SPEC + description) · a finished diagram dropped on screen in one go (build it as the voice names each part).
+
+---
+
+## 12. New video checklist
+
+**Phase 1 · free**
+- [ ] New repo; copy `MASTER_SPEC.md`, `scripts/`, `player.template.html`, `review.html`, `performance.html`, `thumbnails.html`, `nginx.conf`, `Dockerfile`, `.dockerignore`, `.gitignore`, `package.json`, `hyperframes.json`, `CLAUDE.md`; set the `fly.toml` app name
+- [ ] Download and transcribe the source (§1.1 steps 1–2)
+- [ ] Write `SPEC.md` (source, thesis, scene table, ASR fixes, sources to verify)
+- [ ] Write `scripts/vo.json` (§4) → `make_vo.py` (Kokoro)
+- [ ] Write the scenes and `WORD_CUES` in `scripts/scenes.py` (§3.5 components, §6 cues), with `.broll` placeholders for future footage → build
+- [ ] QA gate (§8) → render `draft-v1.mp4` → commit, push, `fly apps create`, `fly deploy`
+- [ ] Review loop (§10) until the script, structure and layout are approved
+
+**💳 Gate (§1.2):** explicit go-ahead, a budget, a `FAL_KEY`
+
+**Reusable across projects (once per machine / account):** Azure CLI signed in (`az login`) for the Key Vault (§1.4); Playwright pipx venv and Kokoro venv (§1 tooling); YouTube channel tokens in the Key Vault (§9b).
+
+**Phase 2 · paid**
+- [ ] `make_vo.py --engine elevenlabs --paid` → build (exact word cues)
+- [ ] `make_audio.py --paid` → `make_media.py --paid` → `make_thumbs.py --paid` → `make_captions.py`
+- [ ] Wire hero media (`media={...}` in `scenes.py`) → QA gate → render → ship
+- [ ] One polish review → fix → `render -q delivery`
+- [ ] Reconcile spend from `perf/fal_calls.jsonl`
+- [ ] `make_youtube_meta.py` → `publish_youtube.py check` → dry run → `upload --go` (**private**); creator fills sources and links, then makes it public in Studio
+
+---
+
+## 13. Lessons log
+
+**transformers (2026-11-29, draft-v1):**
+- **`pop` vs the scene push:** the push tweens `scale` on every direct child of a scene, which overrides `pop`'s scale-from-0, so a popped element shows before its cue. `pop` now also fades from `opacity: 0`. Check an early frame of any scene with pops, not only the 90% snapshot.
+- **Phase 1 loudness:** Kokoro lines normalised to −18 LUFS with no music measure ≈ −19 dB mean at `data-volume 0.9`; use **0.63** (`VO_VOL` in `build_composition.py`) to land at ≈ −22 dB.
+- **Copying the kit:** delete scene-specific CSS from the previous video (e.g. `#s15.scene{background:transparent}` for background footage), or a dark scene renders on paper.
+- **Kicker at 28 px**, not 26, to clear the reading floor in `hyperframes check`.
+- **Short sources:** a 2-minute clip can't fill 4 minutes. Keep its thesis and quotes, and add only verified facts that explain or test each claim (SPEC §5 lists them).

@@ -1,4 +1,20 @@
-# transformers
+# transformers · The Remix Engine: What Ben Affleck Got Right About AI
+
+| | |
+|---|---|
+| ▶️ **Live player** | https://transformers.fly.dev/ |
+| 📝 **Review (leave feedback)** | https://transformers.fly.dev/review.html |
+| 🎬 **Draft MP4** | https://transformers.fly.dev/renders/draft-v1.mp4 |
+| 📐 Spec (this video) | [SPEC.md](SPEC.md) · 🎙️ [FINAL_SCRIPT.md](FINAL_SCRIPT.md) · 📝 [FEEDBACK.md](FEEDBACK.md) |
+| 🧭 Style + process | [MASTER_SPEC.md](MASTER_SPEC.md) (from november-2026-last-video) |
+
+**Status:** Phase 1 draft-v1 (Kokoro voice, free). Waiting for review; spend gate not passed.
+
+Rebuild: `python3 scripts/make_vo.py && python3 scripts/build_composition.py && python3 scripts/make_final_script.py`, then check, render, ship (MASTER_SPEC §1.1).
+
+---
+
+## Original brief
 Reverse engineer : https://youtu.be/TnDs2NgqKvk
 
 Use this master spec : https://github.com/rifaterdemsahin/november-2026-last-video/blob/main/MASTER_SPEC.md
