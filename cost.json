@@ -11,7 +11,8 @@
   "first_commit": "2026-11-29T00:49:43",
   "brief_committed": "2026-11-29T00:53:56",
   "agent_started": "2026-11-29T00:54:09",
-  "public_release": "2026-12-01T19:00:00"
+  "public_release": "2026-12-01T19:00:00",
+  "research_url": "https://rifaterdemsahin.github.io/youtube-research/future-of-work.html"
  },
  "elapsed_from_repo_min": 425.3,
  "runtime_s": 336.73,
@@ -64,7 +65,7 @@
    "done": false,
    "unknown": true,
    "elapsed_min": null,
-   "what": "finding a source video whose audience response proves the topic (views, comments, shares), picking the angle and the core message; done by the creator before the repo exists, so not logged"
+   "what": "Reverse response marketing: the youtube-research project (Outlier Scout) ranks videos in my field by response (views \u00f7 subscribers, e.g. 58\u00d7\u2013494\u00d7 for future of work); I watch the top ones and pick one I can use. My core message and own learning points come in later, in the review rounds. Done before the repo exists, so not timed."
   },
   {
    "n": 1,

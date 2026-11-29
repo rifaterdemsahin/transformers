@@ -33,7 +33,7 @@ Follow it top to bottom for a new video. A per-video `SPEC.md` only records what
 
 | Stage | Agent time (measured) | Machine time inside it | Elapsed from repo creation | Money (measured) | Expect next time |
 |---|---|---|---|---|---|
-| **0 · Research · reverse response marketing** (find a source video whose audience response proves the topic: views, comments, shares; pick the angle and the core message) | **unknown**: creator, before the repo exists | – | before +0 | $0 (not logged) | log it next time: note the start time in the brief |
+| **0 · Research · reverse response marketing** (the [youtube-research](https://github.com/rifaterdemsahin/youtube-research) Outlier Scout ranks videos in the creator's field by views ÷ subscribers; the creator watches the top ones and picks one to reverse-engineer; see below) | **unknown**: creator, before the repo exists | – | before +0 | $0 (not logged) | log it next time: note the start time in the brief |
 | 1 · Draft rounds: brief + first draft (repo + README brief by the creator 4 min; download, whisper, verify, script, Kokoro, 16 scenes, QA, render, deploy) | 22 min | 4 min (Kokoro 1:47, render 1:41) | draft-v1 live at **+22 min** | $0 | 20–30 min, $0 |
 | 1 · Draft rounds: each later round (notes → re-voice changed scenes → rebuild → render → deploy) | 13 min | 4 min (two renders) | draft-v2 live at +5 h 59 min (after an overnight review) | $0 | 10–15 min per round, $0 |
 | 2 · Spend gate (key into a session-only env file, live prices, estimate) | 2 min | 0 | +6 h 33 min | $0 | 2–5 min, $0 |
@@ -44,6 +44,17 @@ Follow it top to bottom for a new video. A per-video `SPEC.md` only records what
 | **Total** | **1 h 00 min** across 7 rounds + **unknown research** | **23 min** | **repo → YouTube: 7 h 05 min** (6 h 04 min of it creator review) | **$1.39** | **≈ 1–1.5 h agent time + research, $1.40–2.60** |
 
 The previous video (november-2026-last-video) cost ≈ $3.45 in fal.ai, mostly Kling ($2.10). Fly.io hosting auto-stops when idle: ≈ $0. Biggest levers: Kling seconds (money and time), the number of draft rounds (time) and the creator's review turnaround (elapsed).
+
+### Stage 0 · Research: reverse response marketing (creator)
+
+The creator picks **what to make from what audiences already responded to**, not from guesses:
+
+1. **Scout:** the [youtube-research](https://github.com/rifaterdemsahin/youtube-research) project (YouTube Data API v3 collector + dashboard) finds videos in the creator's field whose **views outpaced the channel's subscribers** (the *outlier factor*) and explains the narrative drivers behind them. Example: [Future of Work & AI: Outlier Scout](https://rifaterdemsahin.github.io/youtube-research/future-of-work.html), top 10 at 58×–494×.
+2. **Watch and choose:** the creator watches the top outliers and picks one that fits the channel and can be reverse-engineered honestly (claims checkable, rights workable as commentary).
+3. **Brief:** create the repo and put the source URL and goal in the README (this is the clock's zero, §0b).
+4. **Make it ours:** the source supplies the structure and the proven hook. **The creator's core message (§0) and own learning points come in during the review rounds**, as notes on `/` (📋 Copy prompt), and the agent works them into the script, scenes and recap.
+
+Log it: note the research start time and the chosen outlier (URL, outlier factor) in the brief, so stage 0 gets a time on the cost page instead of "unknown". The pipeline page's research step links to the research page (`perf/stages.json` → stage 0 `links`).
 
 ### The pipeline page (always)
 
@@ -65,6 +76,7 @@ Status is **derived from the files each step produces** (transcript, vo.json, wo
 
 ### Ways of working
 
+0. **Start from research** (stage 0): pick a high-response outlier in the field with the youtube-research Outlier Scout; your core message and learning points are added in the reviews.
 1. **One repo per video, one Fly app per video**, built from this kit; `SPEC.md` holds only what is specific to the video, this file holds the rest.
 2. **Every change is committed, pushed and deployed**, both phases. No local-only states. Commit messages end with the co-author line.
 3. **Review loop:** the creator watches on the review site (`/`), leaves timecoded notes, then uses **📋 Copy prompt** on the stage in 🗺️ Stages (or 📋 Copy for Claude) and pastes it in the chat. Each round becomes `draft-vN+1` in the version picker; notes are logged in `FEEDBACK.md`.

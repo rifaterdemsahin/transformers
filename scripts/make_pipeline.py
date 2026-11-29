@@ -29,14 +29,16 @@ L = lambda name, url: (name, url)
 
 # (phase, icon, title, detail, status: done | scheduled | todo | unknown, links [(name, url)], images [url], who)
 S = [
- ("Research", "🔭", "Research · reverse response marketing", "Find a source video whose audience response proves the topic; pick the angle and the core message.", "unknown", [], [], "creator"),
+ ("Research", "🔭", "Research · reverse response marketing",
+  next((x.get("what") for x in ST.get("stages", []) if x.get("n") == 0), None) or "Find videos in my field with outsized audience response; watch them and pick one I can use.",
+  "unknown", [tuple(l) for l in next((x.get("links", []) for x in ST.get("stages", []) if x.get("n") == 0), [])], [], "creator"),
  ("Phase 1 · free", "📁", "Repo + brief", "GitHub repo created; the goal written in the README.", "done" if repo else "todo", [L("GitHub", f"https://github.com/{repo}")] if repo else [], [], "creator"),
  ("Phase 1 · free", "🎧", "Ingest: download + transcribe", "yt-dlp + whisper → word-level transcript.", "done" if transcript else "todo",
   [L("Transcript", "/transcripts/" + pathlib.Path(transcript).name)] if transcript else [], [], "agent"),
  ("Phase 1 · free", "🔎", "Reverse-engineer + verify claims", f"Thesis, claims and numbers checked against primary sources; ASR fixes; caveats kept. {okcl}/{ncl} supported.",
   "done" if ncl else "todo", [L("Claims", "/claims.html"), L("Spec", "/SPEC.md")], [], "agent"),
  ("Phase 1 · free", "✍️", "Script", "vo.json: 16 scenes, 35–60 words each, hook ≤ 12 s, rules, interrupts, recap, CTA.", "done" if ex("scripts/vo.json") else "todo", [L("Script", "/FINAL_SCRIPT.md")], [], "agent"),
- ("Phase 1 · free", "🎞️", "Draft rounds (Kokoro voice)", "Compose → QA gate → render → deploy → your notes → next draft.", "done" if "draft-v2" in vers else ("done" if "draft-v1" in vers else "todo"),
+ ("Phase 1 · free", "🎞️", "Draft rounds (Kokoro voice)", "Compose → QA gate → render → deploy → your notes (where your core message and own learning points come in) → next draft.", "done" if "draft-v2" in vers else ("done" if "draft-v1" in vers else "todo"),
   [L(k, v["mp4"]) for k, v in vers.items() if k.startswith("draft-v") and k in ("draft-v1", "draft-v2")] + [L("Review tool", "/")], [], "agent + creator"),
  ("Gate", "💳", "Spend gate", f"Cap approved: ${CFG.get('cap', 0):.0f}; live prices checked; estimate given." if CFG.get("cap") else "Waiting for a budget and a key.",
   "done" if CFG.get("cap") else "todo", [L("Cost", "/cost.html")], [], "creator"),

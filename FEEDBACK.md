@@ -68,5 +68,8 @@ Chat:
 ## Chat (2026-11-29): "Yes, fix title 3"
 - Recreated the A/B test in Studio (Studio deletes the old experiment to edit it): **Title and thumbnail** mode so the thumbnails stay, A + title 1 · B + title 2 · C + title 3 with the planned title 3, Set test → Save. Reloaded and verified; check_ab.py: no issues; still scheduled for 1 Dec 19:00 UTC; pipeline 19/21.
 
+## Chat (2026-11-29): research stage
+- **Research = reverse response marketing**: youtube-research Outlier Scout (e.g. https://rifaterdemsahin.github.io/youtube-research/future-of-work.html) finds high-response videos in the field; you watch, pick one; your core message and learning points come in the reviews → stage 0 on /pipeline.html and /cost.html (with links), MASTER_SPEC §0b "Stage 0".
+
 ## Final: your notes
 _(release scheduled; tick "Altered or synthetic content" in Studio)_
