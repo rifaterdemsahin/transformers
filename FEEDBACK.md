@@ -65,5 +65,8 @@ Chat:
 - **"Add code for it"** → scripts/check_ab.py + perf/ab_check.json → pipeline status (✓ / ! needs fix).
 - **"Vertical (detailed) and horizontal (compact) views"** → toggle on /pipeline.html, remembered; ?view=compact.
 
+## Chat (2026-11-29): "Yes, fix title 3"
+- Recreated the A/B test in Studio (Studio deletes the old experiment to edit it): **Title and thumbnail** mode so the thumbnails stay, A + title 1 · B + title 2 · C + title 3 with the planned title 3, Set test → Save. Reloaded and verified; check_ab.py: no issues; still scheduled for 1 Dec 19:00 UTC; pipeline 19/21.
+
 ## Final: your notes
 _(release scheduled; tick "Altered or synthetic content" in Studio)_

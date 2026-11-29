@@ -4,16 +4,15 @@ Part of the master spec ([MASTER_SPEC.md §9b](../MASTER_SPEC.md)). Status on th
 Video: **The Remix Engine: What Ben Affleck Got Right About AI**: private, **scheduled public 2026-12-01 19:00 UTC**
 - Watch: https://youtu.be/ClPn5a1IfP8 · Studio: https://studio.youtube.com/video/ClPn5a1IfP8/edit
 
-## Status (checked 2026-11-29 08:47 UTC, read-only in Studio · `python3 -I scripts/check_ab.py`)
+## Status (checked 2026-11-29 09:02 UTC · `python3 -I scripts/check_ab.py` → no issues)
 
 | Item | Studio shows | OK? |
 |---|---|---|
-| Thumbnail test | 3 images (A, B, C) · **Ineligible: "Your video is not public"** → starts when it goes public on 1 Dec 19:00 | ✅ |
-| Title test | 3 titles · Ineligible (same reason) | ⚠️ **title 3 is wrong**: Studio has "“Build it. Fix it. Ship it.” over the cockpit" (thumbnail C's description); planned **"AI Makes Things Cheap, Not Good: 4 Rules to Build and Fix It"** |
-| AI use | **Yes** (label added) | ✅ |
-| Saved | no unsaved changes | ✅ |
-
-Fixing title 3: Studio → A/B testing (titles) → it asks "Start a new experiment? This deletes your current experiment" → Continue → enter the 3 titles again → Save. Not done automatically: it deletes the current experiment, so it needs your go-ahead.
+| Test type | **Title and thumbnail**: A + title 1 · B + title 2 · C + title 3 | ✅ |
+| Titles | 1 The Remix Engine: What Ben Affleck Got Right About AI · 2 Ben Affleck Called AI's Next Move 13 Months Early · 3 AI Makes Things Cheap, Not Good: 4 Rules to Build and Fix It | ✅ (title 3 fixed 09:00; it held thumbnail C's description) |
+| Eligibility | Ineligible: "Your video is not public" → starts when it goes public on 1 Dec 19:00 UTC | ✅ normal |
+| AI use | Yes (label added) | ✅ |
+| Saved / schedule | Saved; still scheduled for 2026-12-01 19:00 UTC | ✅ |
 
 > ⚠️ **Test & Compare is a manual Studio step** (the YouTube Data API can't start or read it). The pipeline prepares the variants; you upload them.
 
