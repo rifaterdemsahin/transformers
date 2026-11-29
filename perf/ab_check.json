@@ -1,0 +1,9 @@
+{
+ "checked_at": "2026-11-29T08:47:00Z",
+ "source": "YouTube Studio → Video details, read-only in the creator's signed-in Chrome (the Data API can't read Test & Compare)",
+ "saved": true,
+ "titles_test": {"status": "Ineligible", "reason": "Your video is not public",
+   "titles": ["The Remix Engine: What Ben Affleck Got Right About AI", "Ben Affleck Called AI's Next Move 13 Months Early", "“Build it. Fix it. Ship it.” over the cockpit"]},
+ "thumbnail_test": {"status": "Ineligible", "reason": "Your video is not public", "count": 3},
+ "ai_use": "Yes"
+}

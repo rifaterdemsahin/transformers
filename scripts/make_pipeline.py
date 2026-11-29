@@ -54,29 +54,46 @@ S = [
   "done" if vid else "todo", [L("YouTube", f"https://youtu.be/{vid}"), L("Studio", studio)] if vid else [], [], "agent"),
  ("Release", "©️", "YouTube copyright claims check", "; ".join(yt.get("studio_says", [])[:1]) or "Check Studio → Claims after upload.",
   "done" if yt.get("result") == "pass" else "todo", [L("Claims page", "/claims.html")] + ([L("Studio claims", f"https://studio.youtube.com/video/{vid}/claims")] if vid else []), [], "agent"),
- ("Release", "🤖", "Tick “Altered or synthetic content”", "The API doesn't confirm it: set Yes in Studio → Details.", "done" if MAN.get("synthetic_content_ticked") else "todo",
+ ("Release", "🤖", "Tick “Altered or synthetic content”", ("Studio shows “AI use: Yes” (label added)." if MAN.get("synthetic_content_ticked") else "The API doesn't confirm it: set Yes in Studio → Details → Show more → AI use."), "done" if MAN.get("synthetic_content_ticked") else "todo",
   [L("Studio", studio)] if studio else [], [], "creator"),
  ("A/B test", "🧪", "A/B kit ready: 3 thumbnails + 3 titles", "1280×720 JPGs under 2 MB, free (keyframes already paid for).", "done" if ex("renders/ab/thumb-C.jpg") and AB else "todo",
   [L("A/B guide", "/docs/AB_TEST.md")], [f"/renders/ab/thumb-{t['id']}.jpg" for t in AB.get("thumbnails", [])], "agent"),
- ("A/B test", "📤", "Upload the variants to Test & Compare", "Studio → Details → Thumbnail → Test & Compare (and Title) → upload A, B, C. No API: a Studio step.",
-  "done" if MAN.get("ab_test_started") else "todo", [L("Studio", studio)] if studio else [], [], "creator"),
+ ("A/B test", "📤", "Upload the variants to Test & Compare",
+  ("Needs a fix: " + "; ".join(MAN["ab_issues"]) + ". " if MAN.get("ab_issues") else ("Uploaded in Studio. " if MAN.get("ab_test_started") else "Studio → Details → Thumbnail → Test & Compare (and Title) → upload A, B, C. "))
+  + (f"Studio says: Ineligible ({MAN['ab_eligibility']}), so it starts when the video goes public. " if MAN.get("ab_eligibility") else "")
+  + (f"Checked {MAN['ab_checked_at'].replace('T', ' ').replace('Z', ' UTC')} (scripts/check_ab.py)." if MAN.get("ab_checked_at") else "No API: a Studio step."),
+  "warn" if MAN.get("ab_issues") else ("done" if MAN.get("ab_test_started") else "todo"), [L("Studio", studio), L("A/B guide", "/docs/AB_TEST.md")] if studio else [], [], "creator"),
  ("Launch", "🚀", "Goes public", f"Scheduled for {pub.replace('T', ' ').replace('Z', ' UTC')}." if pub else "Not scheduled.", "done" if is_public else ("scheduled" if pub else "todo"),
   [L("YouTube", f"https://youtu.be/{vid}")] if vid else [], [], "YouTube"),
  ("After launch", "🏆", "Apply the A/B winner + log it", "After YouTube picks a winner (days to ~2 weeks): keep it, log it in FEEDBACK.md, reuse the angle next video.",
   "done" if MAN.get("ab_winner_applied") else "todo", [L("Feedback log", "/FEEDBACK.md")], [], "creator"),
 ]
 done = sum(s[4] in ("done", "unknown") for s in S); total = len(S)
-ICO = {"done": "✓", "scheduled": "◷", "todo": "○", "unknown": "?"}
+ICO = {"done": "✓", "scheduled": "◷", "todo": "○", "unknown": "?", "warn": "!"}
 nodes, phase = [], None
 for i, (ph, ic, t, d, st, links, imgs, who) in enumerate(S):
     if ph != phase:
         nodes.append(f'<div class="phase">{E(ph)}</div>'); phase = ph
     lk = "".join(f'<a href="{E(u)}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in links if u)
     im = "".join(f'<a href="{E(u)}" target="_blank"><img src="{E(u)}" alt="" loading="lazy"></a>' for u in imgs)
-    tag = {"done": "DONE", "scheduled": "SCHEDULED", "todo": "REMAINING", "unknown": "NOT LOGGED"}[st]
+    tag = {"done": "DONE", "scheduled": "SCHEDULED", "todo": "REMAINING", "unknown": "NOT LOGGED", "warn": "NEEDS FIX"}[st]
     nodes.append(f'<div class="node {st}"><div class="dot">{ICO[st]}</div><div class="body"><div class="top"><span class="ic">{ic}</span><b>{E(t)}</b>'
                  f'<span class="tag">{tag}</span><span class="who">{E(who)}</span></div><p>{E(d)}</p>'
                  + (f'<div class="imgs">{im}</div>' if im else "") + (f'<div class="lk">{lk}</div>' if lk else "") + "</div></div>")
+short = {"Research · reverse response marketing": "Research", "Reverse-engineer + verify claims": "Verify claims", "Ingest: download + transcribe": "Ingest",
+         "Draft rounds (Kokoro voice)": "Drafts", "ElevenLabs voice + word timings": "Voice", "Keyframe stills (locked before video)": "Stills",
+         "Paid draft + polish review": "Paid draft", "Captions + thumbnail + metadata": "Captions + meta", "Tick “Altered or synthetic content”": "AI label",
+         "A/B kit ready: 3 thumbnails + 3 titles": "A/B kit", "Upload the variants to Test & Compare": "A/B upload", "YouTube copyright claims check": "Copyright",
+         "Apply the A/B winner + log it": "A/B winner", "Delivery render": "Final render", "Motion clips": "Clips"}
+groups, cur = [], None
+for ph, ic, t, d, st, links, imgs, who in S:
+    if ph != cur:
+        groups.append((ph, [])); cur = ph
+    t2 = short.get(t, t.split(" (")[0].split(":")[0])
+    href = next((u for n, u in links if u), None)
+    inner = f'<span class="cdot">{ICO[st]}</span><span class="cic">{ic}</span><span class="ct">{E(t2)}</span>'
+    groups[-1][1].append(f'<a class="cnode {st}" title="{E(t)}: {E(d)}"' + (f' href="{E(href)}" target="_blank" rel="noopener"' if href else "") + f'>{inner}</a>')
+compact = "".join(f'<div class="cgrp"><div class="cph">{E(ph)}</div><div class="crow">{"".join(items)}</div></div>' for ph, items in groups)
 ab = ""
 if AB:
     th = "".join(f'<figure><img src="/{E(t["file"])}" alt="Thumbnail {E(t["id"])}"><figcaption><b>{E(t["id"])}{" · default" if t.get("default") else ""}</b> {E(t["angle"])}<small>{E(t["hypothesis"])}</small>'
@@ -117,6 +134,23 @@ h1{{font:800 30px Outfit,sans-serif}} h2{{font:700 18px Outfit,sans-serif;margin
 .todo .dot{{border-color:var(--orange);color:var(--orange)}}
 .unknown .dot{{border-style:dashed;color:var(--muted)}}
 .body{{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 14px}}
+.warn .dot{{background:var(--orange);border-color:var(--orange);color:#070b14}} .warn .body{{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange)}} .warn .tag{{color:#070b14;background:var(--orange);border-color:var(--orange)}}
+.viewbar{{display:flex;gap:8px;align-items:center;font:600 11px 'JetBrains Mono',monospace;color:var(--muted)}}
+.viewbar button{{font:600 12px 'JetBrains Mono',monospace;background:rgba(255,255,255,.05);color:var(--ink);border:1px solid rgba(255,255,255,.14);border-radius:8px;padding:6px 12px;cursor:pointer}}
+.viewbar button.on{{background:var(--teal);color:#070b14;border-color:var(--teal)}}
+.compact{{display:flex;flex-wrap:wrap;gap:10px;padding:4px 2px 14px}}
+.compact[hidden]{{display:none}} .pipe[hidden]{{display:none}}
+.cgrp{{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}}
+.cph{{font:600 10px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase;margin-bottom:8px;white-space:nowrap}}
+.crow{{display:flex;align-items:flex-start;gap:0}}
+.cnode{{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;width:84px;text-decoration:none;color:var(--ink)}}
+.cnode+.cnode::before{{content:"";position:absolute;top:14px;right:calc(50% + 15px);width:calc(100% - 30px);height:2px;background:var(--line)}}
+.cnode.done+.cnode::before,.cnode.done+.cnode.done::before{{background:var(--teal)}}
+.cdot{{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:700 13px Inter,sans-serif;border:2px solid var(--line);background:var(--bg);z-index:1}}
+.cnode.done .cdot{{background:var(--teal);border-color:var(--teal);color:#070b14}} .cnode.todo .cdot{{border-color:var(--orange);color:var(--orange)}}
+.cnode.warn .cdot{{background:var(--orange);border-color:var(--orange);color:#070b14}} .cnode.scheduled .cdot{{border-color:var(--amber);color:var(--amber)}} .cnode.unknown .cdot{{border-style:dashed;color:var(--muted)}}
+.cic{{font-size:15px;line-height:1}} .ct{{font:600 11px Inter,sans-serif;text-align:center;line-height:1.2}}
+.cnode.todo .ct,.cnode.warn .ct{{color:var(--orange)}} .cnode:hover .ct{{text-decoration:underline}}
 .todo .body{{border-color:rgba(229,71,14,.55)}} .scheduled .body{{border-color:rgba(242,193,78,.5)}}
 .top{{display:flex;align-items:center;gap:8px;flex-wrap:wrap}} .top b{{font:700 15px Outfit,sans-serif}}
 .tag{{font:600 10px 'JetBrains Mono',monospace;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}}
@@ -139,12 +173,19 @@ ol.titles button{{margin-left:8px;font:600 11px 'JetBrains Mono',monospace;backg
 <div><h1>From research to A/B test: what's done, what's left</h1>
 <p class="lead">Each step's status comes from the files it produces, so it can't drift; the Studio-only steps are ticked in perf/pipeline_status.json.{f' Spend so far ${COST.get("total", 0):.2f}.' if COST else ''}</p></div>
 <div class="card"><div class="prog"><b>{done} / {total}</b><div class="bar"><span style="width:{done / total * 100:.0f}%"></span></div><span class="note" style="margin:0">steps done</span></div>
-<div class="legend"><span>✓ done</span><span>◷ scheduled</span><span>○ remaining</span><span>? not logged (research before the repo)</span></div></div>
-<div class="pipe">{"".join(nodes)}</div>
+<div class="legend"><span>✓ done</span><span>◷ scheduled</span><span>○ remaining</span><span>! needs fix</span><span>? not logged (research before the repo)</span></div></div>
+<div class="viewbar"><span>View</span><button id="vV" class="on">↕ Vertical · detailed</button><button id="vH">↔ Horizontal · compact</button></div>
+<div class="pipe" id="pipeV">{"".join(nodes)}</div>
+<div class="compact" id="pipeH" hidden>{compact}</div>
 {ab}
 <p class="note">Generated {now.strftime('%Y-%m-%d %H:%M UTC')} by scripts/make_pipeline.py (the build runs it).</p>
 </main>
-<script>document.querySelectorAll("ol.titles button").forEach(b => b.onclick = async () => {{ try {{ await navigator.clipboard.writeText(b.dataset.t); b.textContent = "✓ Copied"; }} catch {{ b.textContent = "Copy failed"; }} }});</script>
+<script>
+const setView = h => {{ document.getElementById("pipeV").hidden = h; document.getElementById("pipeH").hidden = !h;
+  document.getElementById("vV").classList.toggle("on", !h); document.getElementById("vH").classList.toggle("on", h); localStorage.setItem("pipelineView", h ? "h" : "v"); }};
+document.getElementById("vV").onclick = () => setView(false); document.getElementById("vH").onclick = () => setView(true);
+setView(new URLSearchParams(location.search).get("view") === "compact" || localStorage.getItem("pipelineView") === "h");
+document.querySelectorAll("ol.titles button").forEach(b => b.onclick = async () => {{ try {{ await navigator.clipboard.writeText(b.dataset.t); b.textContent = "✓ Copied"; }} catch {{ b.textContent = "Copy failed"; }} }});</script>
 </body></html>"""
 (root / "pipeline.html").write_text(page)
-print(f"pipeline.html · {done}/{total} done · remaining: " + ", ".join(s[2] for s in S if s[4] in ("todo", "scheduled")))
+print(f"pipeline.html · {done}/{total} done · needs fix: " + (", ".join(s[2] for s in S if s[4] == "warn") or "none") + " · remaining: " + ", ".join(s[2] for s in S if s[4] in ("todo", "scheduled")))

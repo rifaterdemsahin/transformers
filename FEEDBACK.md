@@ -60,5 +60,10 @@ Chat:
 ## Chat (2026-11-29): pipeline page + A/B kit
 - **"Pipeline page: generation pipeline and what remains, A/B test with images and alternative titles, links, show what is done"** → /pipeline.html in every menu: 21 steps from research to applying the A/B winner, each done / scheduled / remaining with who does it, links and images; 17/21 done. A/B kit: 3 free thumbnails (A idea · B 13 months · C build/fix) + 3 titles with copy buttons; guide in docs/AB_TEST.md. Remaining (yours, in Studio): tick AI content, upload A/B/C to Test & Compare, then apply the winner; going public is scheduled.
 
+## Chat (2026-11-29): A/B uploaded by the creator; pipeline views
+- **"I uploaded the images and title text, check it"** → read-only in Studio: thumbnail test with 3 images ✅, title test with 3 titles, both "Ineligible: your video is not public" (normal while scheduled; starts at 19:00 on 1 Dec), AI use = Yes ✅. **Title 3 is thumbnail C's description** ("“Build it. Fix it. Ship it.” over the cockpit") instead of "AI Makes Things Cheap, Not Good: 4 Rules to Build and Fix It". Not changed: Studio would delete the experiment to edit it.
+- **"Add code for it"** → scripts/check_ab.py + perf/ab_check.json → pipeline status (✓ / ! needs fix).
+- **"Vertical (detailed) and horizontal (compact) views"** → toggle on /pipeline.html, remembered; ?view=compact.
+
 ## Final: your notes
 _(release scheduled; tick "Altered or synthetic content" in Studio)_

@@ -1,6 +1,11 @@
 {
  "note": "Steps only the creator can do in YouTube Studio (no API). Set to true when done, then rebuild.",
- "ab_test_started": false,
- "synthetic_content_ticked": false,
- "ab_winner_applied": false
+ "ab_test_started": true,
+ "synthetic_content_ticked": true,
+ "ab_winner_applied": false,
+ "ab_issues": [
+  "title 3 in Studio is \"“Build it. Fix it. Ship it.” over the cockpit\", planned \"AI Makes Things Cheap, Not Good: 4 Rules to Build and Fix It\""
+ ],
+ "ab_checked_at": "2026-11-29T08:47:00Z",
+ "ab_eligibility": "Your video is not public"
 }
