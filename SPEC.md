@@ -1,8 +1,8 @@
-# 📐 SPEC: The Remix Engine: What Ben Affleck Got Right About AI (Draft v2)
+# 📐 SPEC: The Remix Engine: What Ben Affleck Got Right About AI (Draft v3)
 
 > Style, pipeline and rules: see [MASTER_SPEC.md](MASTER_SPEC.md). This file holds only what is specific to this video.
 
-**Phase:** Phase 1 (free drafts, Kokoro `bm_george`). **Spend gate not passed**: no fal.ai, no ElevenLabs, nothing run with `--paid`.
+**Phase:** Phase 2, stage 3 (paid build). **Spend gate passed 2026-11-29**: fal.ai cap **$4**, go-ahead from the creator in chat. Spend so far and every call: [/cost.html](https://transformers.fly.dev/cost.html). Drafts v1–v2 were free (Kokoro `bm_george`).
 
 ## 0. Versions
 
@@ -10,7 +10,8 @@ The review tool is the site's home page (https://transformers.fly.dev/). Its ver
 
 | Version | Date | Runtime | What changed |
 |---|---|---|---|
-| **draft-v2** | 2026-11-29 | 5:28 (328.4 s) | Core message throughout (AI raises the bar: build with it, fix it); emojis where they help; s06 told as a story without the interviewer; s08 = the *Midnight Express* cut; recap rules 1–2 reworded; tracker BUILD · FIX · VOLUME · RIGHTS |
+| **draft-v3** | 2026-11-29 | 5:37 (336.7 s) | First paid build: ElevenLabs George voice with exact word cues, one CassetteAI music track, hero media on s02 (soundstage), s13 (TV room) and s15 (cockpit, reused); recap rules 3–4 "Prepare for it" / "Start one" |
+| draft-v2 | 2026-11-29 | 5:28 (328.4 s) | Core message throughout (AI raises the bar: build with it, fix it); emojis where they help; s06 told as a story without the interviewer; s08 = the *Midnight Express* cut; recap rules 1–2 reworded; tracker BUILD · FIX · VOLUME · RIGHTS |
 | draft-v1 | 2026-11-29 | 5:19 (319.5 s) | First draft, 16 scenes |
 
 When you add a version: copy `scenes.json` and `scripts/vo.json` to `renders/<version>.scenes.json` / `.vo.json`, add an entry at the top of `versions.json`, set `current`, and bump `stage` when a stage is passed.
@@ -40,7 +41,7 @@ When you add a version: copy `scenes.json` and `scripts/vo.json` to `renders/<ve
 ```text
 GOAL:    A viewer leaves knowing what an LLM is in one sentence (vectors + transformers = a remix engine)
          and the four rules that follow for anyone whose work AI touches.
-OUTPUT:  HyperFrames 1920×1080, 30 fps. Draft v2 = 328.4 s (5:28), 16 scenes, Kokoro voice, no music/SFX.
+OUTPUT:  HyperFrames 1920×1080, 30 fps. Draft v3 = 336.7 s (5:37), 16 scenes, ElevenLabs George voice, one music bed, no SFX, 3 hero clips.
 LOOK:    MASTER_SPEC §3 unchanged. Paper for data; dark cockpit for the reframe (s02), the scale interrupt (s05),
          the taste principle (s07), the Disney hero case (s12), the recap (s14) and the CTA (s15).
          Orange = what declines or is missing (the old question, effects costs, DVD, "not yet", gaps).
@@ -73,7 +74,7 @@ BANNED:  as MASTER_SPEC §11. No faces (no Affleck image), no fake product UI, n
 | s11 | Rights are the business · DVD | 4 | paper | DVD "15 to 20 percent" (his estimate, caveat); pay the people whose work is remixed |
 | s12 | The deal Disney signed | 4 | dark | $1B in OpenAI, 3-year licence, 200+ characters, no likeness or voices; Lionsgate × Runway a year earlier |
 | s13 | Your own episode, $30 | 4 | paper | the custom *Succession* episode: janky, but rights holders paid |
-| s14 | Recap: which rule is yours? | all | dark | centred recap (1 Know the machine, build with it · 2 Taste is the moat, fix what breaks · 3 · 4) + "AI moves fast, the bar moves with it" + comment question |
+| s14 | Recap: which rule is yours? | all | dark | centred recap (1 Know the machine, build with it · 2 Taste is the moat, fix what breaks · 3 When cost falls, volume rises, prepare for it · 4 Rights are the business, start one) + "AI moves fast, the bar moves with it" + comment question |
 | s15 | CTA | | dark | learn to build with AI and fix it when it breaks: Delivery Pilot on Skool, students free, link in the description |
 
 Pattern interrupts land at about 1:42 (s05), 2:43 (s08), 3:23 (s10) and 4:25 (s13, "now picture…").
@@ -121,7 +122,28 @@ Checked against the published quotes in Fortune and MovieMaker (§5).
 - The oligopoly/macroeconomics argument: simplified to "same demand, same spend, more shows".
 - The two garbled lines in §4, and the "five-minute, 30-second TikTok" aside.
 
-## 6. B-roll
+## 5b. Spend (stage 3, generated from perf/fal_calls.jsonl; live page: /cost.html)
+
+| Step | Model | Calls | Units | Unit price | Cost |
+|---|---|---|---|---|---|
+| Video | Kling 2.5 turbo pro video | 2 | 10.00 second | $0.07 | $0.70 |
+| Voice | ElevenLabs voice | 16 | 4.74 1k characters | $0.10 | $0.47 |
+| Stills | Nano Banana 2 stills | 2 | 2.00 image | $0.08 | $0.16 |
+| Music | CassetteAI music | 1 | 3.00 minute | $0.02 | $0.06 |
+| **Total** | | **21** | | | **$1.39 of $4.00** |
+
+The previous video came to ≈ $3.48 on 11/28 (read off the fal.ai usage chart), mostly Kling.
+
+## 6. Hero media (v3) and B-roll
+
+| Scene | How | Model | Prompt (short) | Cost |
+|---|---|---|---|---|
+| s02 (dark, full frame under a shade) | still → 5 s clip → free slow-zoom extension | nano-banana-2 → Kling v2.5 turbo pro | empty film soundstage at night, one cinema camera on a dolly under a warm spotlight, haze; slow push-in | $0.08 + $0.35 |
+| s13 (framed, right of the receipt) | still → 5 s clip → extension | nano-banana-2 → Kling v2.5 turbo pro | living room at night, TV glowing with an abstract teal/amber scene, popcorn; slow push toward the TV | $0.08 + $0.35 |
+| s15 (CTA, full frame under a shade) | **reused** | Kling v2.1 standard (paid in november-2026-last-video) | cockpit above clouds at dusk | $0 |
+
+No people, faces, logos, text or studio IP in any image. Prompts and URLs: `scripts/media.json`, `assets/media/manifest.json`.
+
 
 v1 has **no `.broll` slots**: every scene is a diagram, a number or a quote, so the ladder (MASTER_SPEC §10b) wasn't needed. Candidate for Phase 2 if you want real footage: a rung-1 headless recording of the public OpenAI × Disney announcement page for s12. No Affleck footage or face (rights + MASTER_SPEC "never fake a real person").
 

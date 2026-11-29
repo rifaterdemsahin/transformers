@@ -3,6 +3,8 @@
   python3 scripts/make_audio.py            # SFX (if missing) + music (if missing) + ducked mix
   python3 scripts/make_audio.py --remix    # only rebuild the ducked music from existing cues (after a VO / timing change)
   python3 scripts/make_audio.py --force    # regenerate everything
+  python3 scripts/make_audio.py --paid --single   # ONE music track sized to the edit (looped with a crossfade past 180 s), no SFX
+  python3 scripts/make_audio.py --remix --single  # re-fit that track after a timing change (free)
 
 Outputs: assets/sfx/<name>.wav, assets/music/act-<x>.wav, assets/music.wav (full length, ducked under the voice).
 Run AFTER build_composition.py (needs scenes.json for timing), then build again so index.html picks up the audio.
@@ -44,7 +46,10 @@ tmp = pathlib.Path(tempfile.mkdtemp())
 (root / "assets/sfx").mkdir(parents=True, exist_ok=True)
 (root / "assets/music").mkdir(parents=True, exist_ok=True)
 
-if not remix:
+SINGLE = "--single" in args   # ONE track sized to the final edit, no SFX (cost control; cassetteai max 180 s → looped with a crossfade)
+SINGLE_PROMPT = ("modern documentary underscore, 92 BPM, warm felt piano and soft pulsing synth, light brushed percussion, "
+                 "focused and quietly hopeful, steady energy with no big drops, loopable, no vocals")
+if not remix and not SINGLE:
     from fal_client import run, download, first_url
     for name, (prompt, secs) in SFX.items():
         out = root / f"assets/sfx/{name}.wav"
@@ -64,7 +69,25 @@ for i, (name, sid, prompt) in enumerate(ACTS):
     b = start[ACTS[i + 1][1]] if i + 1 < len(ACTS) else total
     spans.append((name, a, b - a + (XF if i + 1 < len(ACTS) else 0)))
 
-if not remix:
+if SINGLE:
+    src_track = root / "assets/music/main.wav"
+    if not remix and (force or not src_track.exists()):
+        from fal_client import run, download, first_url
+        r = run("cassetteai/music-generator", {"prompt": SINGLE_PROMPT, "duration": min(180, int(total) + 2)})
+        raw = download(first_url(r, "audio_file", "audio"), str(tmp / "main.wav"))
+        sh("ffmpeg", "-v", "error", "-y", "-i", raw, "-ac", "2", "-ar", "48000", str(src_track))
+    L, XS = dur(src_track), 6.0
+    n = 1
+    while n * L - (n - 1) * XS < total:
+        n += 1
+    chain, prev = [], "[0]"
+    for k in range(1, n):
+        chain.append(f"{prev}[{k}]acrossfade=d={XS}:c1=tri:c2=tri[x{k}]")
+        prev = f"[x{k}]"
+    chain.append(f"{prev}atrim=0:{total:.2f},afade=t=in:d=1.5,afade=t=out:st={total - 4:.2f}:d=4[bed]")
+    bed = tmp / "bed.wav"
+    sh("ffmpeg", "-v", "error", "-y", *sum([["-i", str(src_track)] for _ in range(n)], []), "-filter_complex", ";".join(chain), "-map", "[bed]", "-ar", "48000", str(bed))
+elif not remix:
     for name, a, length in spans:
         out = root / f"assets/music/act-{name}.wav"
         if out.exists() and not force and dur(out) >= length - 0.5:
@@ -76,13 +99,16 @@ if not remix:
 
 # ── assemble: place each act at its start, fade edges, sum → raw bed
 inputs, filters = [], []
+if SINGLE:
+    spans = []
 for i, (name, a, length) in enumerate(spans):
     inputs += ["-i", str(root / f"assets/music/act-{name}.wav")]
     fi = 0 if i == 0 else XF
     filters.append(f"[{i}]atrim=0:{length:.2f},afade=t=in:d={fi or 0.01},afade=t=out:st={max(length - XF, 0):.2f}:d={XF},adelay={int(a * 1000)}|{int(a * 1000)}[m{i}]")
 filters.append("".join(f"[m{i}]" for i in range(len(spans))) + f"amix=inputs={len(spans)}:normalize=0,atrim=0:{total:.2f},afade=t=out:st={total - 4:.2f}:d=4[bed]")
-bed = tmp / "bed.wav"
-sh("ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filters), "-map", "[bed]", "-ar", "48000", str(bed))
+if not SINGLE:
+    bed = tmp / "bed.wav"
+    sh("ffmpeg", "-v", "error", "-y", *inputs, "-filter_complex", ";".join(filters), "-map", "[bed]", "-ar", "48000", str(bed))
 
 # ── voice bus at its real positions (for side-chain ducking)
 vo_inputs, vo_f = [], []

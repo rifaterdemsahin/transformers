@@ -80,6 +80,7 @@
   .stage .tag{font:600 11px 'JetBrains Mono',monospace;color:#070b14;background:var(--teal);border-radius:999px;padding:1px 8px;margin-left:6px}
   .stage p{font-size:13px;line-height:1.45;color:var(--muted);margin-top:3px}
   .mbox .close{float:right}
+  .stage .pbtn{margin-top:6px;font-size:11px;padding:4px 10px}
   @media (max-width:980px){main{grid-template-columns:1fr;overflow:auto}aside{border-left:none;border-top:1px solid var(--border);min-height:60vh}body{overflow:auto;height:auto}}
 </style>
 </head>
@@ -90,6 +91,7 @@
     <select id="vsel" class="vsel" title="Versions: notes are kept per version"></select>
     <button class="btn primary" id="stagesBtn" title="What happens next">🗺️ Stages</button>
     <a href="/player.html">▶️ Player</a>
+    <a href="/cost.html">💸 Cost</a>
     <a href="/FINAL_SCRIPT.md" target="_blank">🎙️ Script</a>
     <a href="/SPEC.md" target="_blank">📐 Spec</a>
     <a href="/FEEDBACK.md" target="_blank">📋 FEEDBACK.md</a>
@@ -194,8 +196,20 @@ function loadVersion() {
 }
 function renderStages() {
   const cur = V.stage;
-  $("stagesLead").textContent = `You're at stage ${cur} of ${V.stages.length}, reviewing ${V.current}. Leave notes on the video, hit 📋 Copy for Claude, and paste them in the chat; each round adds a new version to the picker.`;
-  $("stagesList").innerHTML = V.stages.map(s => `<div class="stage ${s.n < cur ? "done" : s.n === cur ? "cur" : ""}"><div class="ic">${s.n < cur ? "✅" : s.icon}</div><div><div><span class="nm">${s.n}. ${esc(s.name)}</span><span class="ph">${esc(s.phase)}</span>${s.n === cur ? '<span class="tag">YOU ARE HERE</span>' : ""}</div><p>${esc(s.what)}</p></div></div>`).join("");
+  $("stagesLead").textContent = `You're at stage ${cur} of ${V.stages.length}, reviewing ${V.current}. Leave notes on the video, then use a stage's 📋 Copy prompt (your notes on the latest version are filled in) and paste it in the chat; each round adds a new version to the picker.`;
+  $("stagesList").innerHTML = V.stages.map(s => `<div class="stage ${s.n < cur ? "done" : s.n === cur ? "cur" : ""}"><div class="ic">${s.n < cur ? "✅" : s.icon}</div><div><div><span class="nm">${s.n}. ${esc(s.name)}</span><span class="ph">${esc(s.phase)}</span>${s.n === cur ? '<span class="tag">YOU ARE HERE</span>' : ""}</div><p>${esc(s.what)}</p>${s.prompt ? `<button class="btn pbtn" data-stage="${s.n}" title="Copy a ready-to-paste prompt for this stage">📋 Copy prompt</button>` : ""}</div></div>`).join("");
+  $("stagesList").querySelectorAll(".pbtn").forEach(b => b.onclick = () => copyText(stagePrompt(+b.dataset.stage), "Prompt copied: paste it to Claude"));
+}
+function nextVersion() { const m = (V.current || "").match(/^(.*?)(\d+)$/); return m ? m[1] + (+m[2] + 1) : V.current + "-next"; }
+function stagePrompt(n) {
+  const s = V.stages.find(x => x.n === n);
+  const own = notes.length && VERSION === V.current ? toMarkdown() : "[paste the notes from 📋 Copy for Claude here, or delete this line]";
+  return s.prompt.replaceAll("{current}", V.current).replaceAll("{next}", nextVersion()).replaceAll("{site}", V.site || location.origin + "/").replaceAll("{notes}", own);
+}
+async function copyText(t, msg) {
+  try { await navigator.clipboard.writeText(t); }
+  catch { const ta = document.createElement("textarea"); ta.value = t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast(msg);
 }
 function openStages() { $("stagesModal").hidden = false; $("stagesClose").focus(); }
 function closeStages() { $("stagesModal").hidden = true; }

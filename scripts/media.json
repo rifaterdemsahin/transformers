@@ -1,0 +1,10 @@
+[
+ {"id": "s02", "seconds": "5",
+  "image_prompt": "cinematic photograph of an empty film soundstage at night, a single cinema camera on a dolly under one warm spotlight, light haze in the beam, deep navy shadows, subtle teal fill light and burnt-orange rim light, wide shot, calm and serious, documentary still, 16:9, no people, no text, no logos",
+  "video_prompt": "very slow smooth push-in toward the cinema camera, haze drifting gently through the spotlight beam, everything else still, calm, cinematic, no people"},
+ {"id": "s13", "seconds": "5",
+  "image_prompt": "cosy living room at night seen from behind a sofa, a large wall TV glowing with an abstract teal and amber cinematic scene, a bowl of popcorn and a phone on the sofa arm, warm table lamp, soft navy shadows, documentary still, 16:9, no people, no text, no logos, no recognisable characters",
+  "video_prompt": "slow gentle push toward the TV, the screen light flickers softly on the room, warm lamp glow, calm, no people"},
+ {"id": "s15", "seconds": "10", "reuse": "../november-2026-last-video/assets/media/s09.mp4",
+  "note": "cockpit above clouds at dusk, Kling v2.1 standard, paid in november-2026-last-video; reused free"}
+]

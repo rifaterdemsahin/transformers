@@ -166,3 +166,6 @@ svg{overflow:visible}
 .chip.gap{border-color:var(--orange);color:#C2410C;font-family:'JetBrains Mono',monospace;letter-spacing:.08em}
 .dark .chip.gap{color:var(--orange);border-color:var(--orange)}
 .chip.cav{max-width:744px}
+
+/* transformers v3: full-frame hero media behind these dark scenes (media kind "bg") */
+#s02.scene,#s15.scene{background-color:transparent}

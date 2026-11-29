@@ -50,7 +50,8 @@ S.append(dict(id="s01", dark=False, rule=0, kick="NOV 2024 → DEC 2025", html="
             (".q2", "rise", 0.45, None), (".c1", "count", 0.55, [200, "", "+", 0])]))
 
 # 02 ── REFRAME: the wrong question (dark) ─────────────────────────────────
-S.append(dict(id="s02", dark=True, rule=0, kick="THE WRONG QUESTION", html="""
+S.append(dict(id="s02", dark=True, rule=0, kick="THE WRONG QUESTION", media={"kind": "bg"}, html="""
+<div class="bgshade"></div>
 <div class="h">Stop asking the <em>wrong question</em>.</div>
 <div class="oldq">Will AI replace Hollywood?<div class="sbar"></div></div>
 <div class="newq">What gets <strong>cheap</strong>, and what stays good?</div>
@@ -263,9 +264,9 @@ S.append(dict(id="s12", dark=True, rule=4, kick="DISNEY × OPENAI · DEC 2025", 
             (".x1", "pop", 0.6, None), (".x2", "pop", 0.66, None), (".lg", "riseX", 0.8, None)]))
 
 # 13 ── your own episode, thirty dollars ───────────────────────────────────
-S.append(dict(id="s13", dark=False, rule=4, kick="THE END POINT", html="""
+S.append(dict(id="s13", dark=False, rule=4, kick="THE END POINT", media={"kind": "frame", "fit": "contain", "rect": [1060, 330, 764, 430]}, html="""
 <div class="h">Your own episode, <strong>made to order</strong>.</div>
-<div class="receipt rc" style="left:360px;top:320px;width:1200px">
+<div class="receipt rc" style="left:96px;top:320px;width:900px">
   <div class="mono gr" style="font-size:28px;margin-bottom:16px">🧾 ORDER · SUCCESSION (CUSTOM EPISODE)</div>
   <div class="line l1"><span>Custom episode · 45 min</span><b>$30</b></div>
   <div class="line l2"><span>Plot twist</span><b>your call</b></div>
@@ -280,8 +281,8 @@ S.append(dict(id="s14", dark=True, rule=5, kick="THE FOUR RULES", html="""
 <div class="rules center" style="top:240px;gap:22px;white-space:nowrap">
   <div class="r"><span class="n">1</span><span>🧠 Know the machine. <span class="tl">Build with it.</span></span></div>
   <div class="r"><span class="n">2</span><span>🎨 Taste is the moat. <span class="tl">Fix what breaks.</span></span></div>
-  <div class="r"><span class="n">3</span>📈 When cost falls, volume rises.</div>
-  <div class="r"><span class="n">4</span>⚖️ Rights are the business.</div>
+  <div class="r"><span class="n">3</span><span>📈 When cost falls, volume rises. <span class="tl">Prepare for it.</span></span></div>
+  <div class="r"><span class="n">4</span><span>⚖️ Rights are the business. <span class="tl">Start one.</span></span></div>
 </div>
 <div class="sub barl" style="left:0;width:1920px;max-width:none;text-align:center;top:810px;color:#EAF2F5;font-weight:700">⚡ AI moves fast. <span class="tl">The bar moves with it.</span></div>
 <div class="sub comments" style="left:0;width:1920px;max-width:none;text-align:center;top:880px">💬 Tell me in the comments.</div>
@@ -289,7 +290,8 @@ S.append(dict(id="s14", dark=True, rule=5, kick="THE FOUR RULES", html="""
             (".comments", "rise", 0.85, None)]))
 
 # 15 ── CTA end card (centred) ─────────────────────────────────────────────
-S.append(dict(id="s15", dark=True, rule=0, kick="JOIN THE COCKPIT", html=f"""
+S.append(dict(id="s15", dark=True, rule=0, kick="JOIN THE COCKPIT", media={"kind": "bg"}, html=f"""
+<div class="bgshade"></div>
 <div class="cta">
   <div class="cta-kicker mono">FREE FOR STUDENTS</div>
   <div class="cta-title">Delivery Pilot<br><span class="tl">on Skool</span></div>

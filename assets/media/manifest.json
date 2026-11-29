@@ -1,0 +1,21 @@
+{
+ "s02": {
+  "image_model": "fal-ai/nano-banana-2",
+  "image_prompt": "cinematic photograph of an empty film soundstage at night, a single cinema camera on a dolly under one warm spotlight, light haze in the beam, deep navy shadows, subtle teal fill light and burnt-orange rim light, wide shot, calm and serious, documentary still, 16:9, no people, no text, no logos",
+  "image_url": "https://v3b.fal.media/files/b/0ab461ee/KnzUtBr8Uv2AtMue6CMgI_c7hTjiKs.png",
+  "video_model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+  "video_prompt": "very slow smooth push-in toward the cinema camera, haze drifting gently through the spotlight beam, everything else still, calm, cinematic, no people",
+  "seconds": "5"
+ },
+ "s13": {
+  "image_model": "fal-ai/nano-banana-2",
+  "image_prompt": "cosy living room at night seen from behind a sofa, a large wall TV glowing with an abstract teal and amber cinematic scene, a bowl of popcorn and a phone on the sofa arm, warm table lamp, soft navy shadows, documentary still, 16:9, no people, no text, no logos, no recognisable characters",
+  "image_url": "https://v3b.fal.media/files/b/0ab461ef/J928g2UMIgVfZ4svvee5f_4zLzecLF.png",
+  "video_model": "fal-ai/kling-video/v2.5-turbo/pro/image-to-video",
+  "video_prompt": "slow gentle push toward the TV, the screen light flickers softly on the room, warm lamp glow, calm, no people",
+  "seconds": "5"
+ },
+ "s15": {
+  "reused_from": "../november-2026-last-video/assets/media/s09.mp4"
+ }
+}
