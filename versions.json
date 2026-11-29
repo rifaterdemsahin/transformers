@@ -23,7 +23,7 @@
    "name": "Paid build",
    "icon": "🎙️",
    "phase": "Phase 2 · paid",
-   "what": "ElevenLabs voice with exact word timing, music and sound effects, hero media, thumbnails and captions.",
+   "what": "ElevenLabs voice with exact word timing, one music track sized to the edit, hero media only where motion helps (5 s clips), spend tracked on the 💸 Cost page. Captions and thumbnails come with delivery.",
    "prompt": "Stage 3, paid build of {current} → {next}, within my fal.ai cap of $[AMOUNT]. Rules: lock the script, pacing and keyframe images BEFORE any video clip; keep Kling clips tight (5 s) and animate only scenes that genuinely benefit (Ken Burns on stills elsewhere); deduplicate image generations; trim narration characters before TTS; generate ONE music track sized to the final edit; report the estimated spend before any video batch and log every call in perf/fal_calls.jsonl. Then build with exact word cues, QA gate, render {next}, update versions.json (stage 3), SPEC.md (spend table), commit, push, deploy.\n\n{notes}"
   },
   {
