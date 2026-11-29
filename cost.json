@@ -5,6 +5,15 @@
  "total": 1.39,
  "calls": 21,
  "per_minute": 0.248,
+ "origin": {
+  "repo": "rifaterdemsahin/transformers",
+  "repo_created": "2026-11-29T00:49:41",
+  "first_commit": "2026-11-29T00:49:43",
+  "brief_committed": "2026-11-29T00:53:56",
+  "agent_started": "2026-11-29T00:54:09",
+  "public_release": "2026-12-01T19:00:00"
+ },
+ "elapsed_from_repo_min": 425.3,
  "runtime_s": 336.73,
  "by_category": [
   {
@@ -46,17 +55,31 @@
  ],
  "stages": [
   {
+   "n": 0,
+   "stage": "Research \u00b7 reverse response marketing",
+   "rounds": [],
+   "agent_min": 0.0,
+   "machine_min": 0.0,
+   "usd": 0,
+   "done": false,
+   "unknown": true,
+   "elapsed_min": null,
+   "what": "finding a source video whose audience response proves the topic (views, comments, shares), picking the angle and the core message; done by the creator before the repo exists, so not logged"
+  },
+  {
    "n": 1,
    "stage": "Draft rounds",
    "rounds": [
     "draft-v1",
     "draft-v2"
    ],
-   "agent_min": 31.0,
+   "agent_min": 35.4,
    "machine_min": 8.5,
    "usd": 0,
    "done": true,
-   "what": "download + whisper, verify claims, script, Kokoro voice, 16 scenes, QA, render, Fly deploy \u00b7 5 chat notes + 3 review notes: re-voice 8 scenes, emojis, review tool versions + stages, MASTER_SPEC"
+   "unknown": false,
+   "elapsed_min": 359.8,
+   "what": "repo created + brief in README (creator, 4 min) \u2192 download + whisper, verify claims, script, Kokoro voice, 16 scenes, QA, render, Fly deploy \u00b7 5 chat notes + 3 review notes: re-voice 8 scenes, emojis, review tool versions + stages, MASTER_SPEC"
   },
   {
    "n": 2,
@@ -68,6 +91,8 @@
    "machine_min": 0.0,
    "usd": 0,
    "done": true,
+   "unknown": false,
+   "elapsed_min": 393.1,
    "what": "key into a session-only env file, live fal prices, estimate"
   },
   {
@@ -80,6 +105,8 @@
    "machine_min": 10.1,
    "usd": 1.39,
    "done": true,
+   "unknown": false,
+   "elapsed_min": 407.3,
    "what": "ElevenLabs voice, 2 stills, 1 music track, 2 \u00d7 5 s Kling + free extension, cost page, copy prompts, render, deploy"
   },
   {
@@ -92,6 +119,8 @@
    "machine_min": 0.0,
    "usd": 0,
    "done": true,
+   "unknown": false,
+   "elapsed_min": 417.3,
    "what": "no notes: nothing re-voiced, no new media"
   },
   {
@@ -104,6 +133,8 @@
    "machine_min": 2.2,
    "usd": 0,
    "done": true,
+   "unknown": false,
+   "elapsed_min": 419.5,
    "what": "render -q delivery \u2192 renders/final.mp4 (68 MB)"
   },
   {
@@ -116,10 +147,12 @@
    "machine_min": 2.1,
    "usd": 0,
    "done": true,
+   "unknown": false,
+   "elapsed_min": 425.3,
    "what": "claims re-check (10 claims), captions, free thumbnail, metadata, private upload scheduled for 1 Dec 19:00, MASTER_SPEC"
   }
  ],
- "agent_minutes": 55.8,
+ "agent_minutes": 60.2,
  "review_wait_minutes": 364,
  "previous": {
   "Video": 2.08,

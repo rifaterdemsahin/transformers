@@ -261,5 +261,6 @@ print("player.html written")
 try:
     import runpy
     runpy.run_path(str(root / "scripts/make_cost.py"))
+    runpy.run_path(str(root / "scripts/make_claims.py"))   # claims page too (MASTER_SPEC §9b)
 except Exception as _e:
     print("  ! cost page not built:", _e)

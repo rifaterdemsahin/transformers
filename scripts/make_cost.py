@@ -21,7 +21,8 @@ PREVIOUS, PREV_LABEL = CFG.get("previous", {}), CFG.get("previous_label", "previ
 SAVINGS = CFG.get("savings", [])
 STAGES = load("perf/stages.json", {}).get("stages", [])
 WAITS = load("perf/stages.json", {}).get("review_waits", [])
-STAGE_NAMES = ["Draft rounds", "Spend gate", "Paid build", "Polish review", "Delivery render", "YouTube (private)"]
+ORIGIN = load("perf/stages.json", {}).get("origin", {})        # clock zero = the GitHub repo creation
+STAGE_NAMES = ["Research · reverse response marketing", "Draft rounds", "Spend gate", "Paid build", "Polish review", "Delivery render", "YouTube (private)"]
 PRICE = {  # endpoint: (unit price USD, unit, short name, category)
     "fal-ai/elevenlabs/tts/multilingual-v2": (0.10, "1k characters", "ElevenLabs voice", "Voice"),
     "fal-ai/nano-banana-2": (0.08, "image", "Nano Banana 2 stills", "Stills"),
@@ -61,18 +62,22 @@ runtime = load("scenes.json", {}).get("total", 0) or 1
 # ── per stage: agent minutes (start→end of each round), machine seconds, money (fal calls inside the window)
 ts = lambda s: datetime.datetime.fromisoformat(s)
 stage_rows = []
-for n, nm in enumerate(STAGE_NAMES, 1):
+t0 = ts(ORIGIN["repo_created"]) if ORIGIN.get("repo_created") else None
+for n, nm in enumerate(STAGE_NAMES):
     st = next((s for s in STAGES if s["n"] == n), None)
     rounds = st["rounds"] if st else []
     agent = sum((ts(r["end"]) - ts(r["start"])).total_seconds() for r in rounds) / 60
     machine = sum(v for r in rounds for v in r.get("machine", {}).values() if v) / 60
     money = sum(c["cost"] for c in calls for r in rounds if ts(r["start"]) <= ts(c["at"]) <= ts(r["end"]))
+    elapsed = (max(ts(r["end"]) for r in rounds) - t0).total_seconds() / 60 if rounds and t0 else None
     stage_rows.append({"n": n, "stage": st["name"] if st else nm, "rounds": [r["id"] for r in rounds], "agent_min": round(agent, 1),
-                       "machine_min": round(machine, 1), "usd": round(money, 2), "done": bool(rounds),
-                       "what": " · ".join(r.get("what", "") for r in rounds)})
+                       "machine_min": round(machine, 1), "usd": round(money, 2), "done": bool(rounds), "unknown": n == 0,
+                       "elapsed_min": round(elapsed, 1) if elapsed is not None else None,
+                       "what": (st or {}).get("what") or " · ".join(r.get("what", "") for r in rounds)})
 agent_total = sum(r["agent_min"] for r in stage_rows)
 wait_total = sum(w["minutes"] for w in WAITS)
 data = {"title": TITLE, "version": VERSION, "cap": CAP, "total": total, "calls": len(calls), "per_minute": round(total / (runtime / 60), 3),
+        "origin": ORIGIN, "elapsed_from_repo_min": max([r["elapsed_min"] or 0 for r in stage_rows] + [0]),
         "runtime_s": runtime, "by_category": cats, "stages": stage_rows, "agent_minutes": round(agent_total, 1),
         "review_wait_minutes": wait_total, "previous": PREVIOUS, "previous_total": round(sum(PREVIOUS.values()), 2),
         "savings": SAVINGS, "log": calls, "generated": datetime.date.today().isoformat()}
@@ -82,11 +87,20 @@ E = html.escape
 usd = lambda v: f"${v:,.2f}"
 mins = lambda m: f"{int(m // 60)} h {int(m % 60):02d} min" if m >= 60 else f"{m:.0f} min"
 amx = max([r["agent_min"] for r in stage_rows] + [1e-9])
+def _cells(r):
+    if r["unknown"]:
+        return '<td class="barcell"></td><td class="num">unknown</td><td class="num">–</td><td class="num">before repo</td><td class="num">$0 (not logged)</td>'
+    if not r["done"]:
+        return '<td class="barcell"></td><td class="num">–</td><td class="num">–</td><td class="num">–</td><td class="num">–</td>'
+    return (f'<td class="barcell" title="{r["agent_min"]:.1f} min agent time"><span class="bar a" style="width:{r["agent_min"] / amx * 100:.1f}%"></span></td>'
+            f'<td class="num">{mins(r["agent_min"])}</td><td class="num">{mins(r["machine_min"])}</td>'
+            f'<td class="num">{"+" + mins(r["elapsed_min"]) if r["elapsed_min"] is not None else "–"}</td><td class="num">{usd(r["usd"])}</td>')
 st_rows = "".join(
-    f'<tr class="{"" if r["done"] else "todo"}"><td><b>{r["n"]}. {E(r["stage"])}</b><small>{E(r["what"]) or "not reached yet"}</small></td>'
-    f'<td class="barcell" title="{r["agent_min"]:.1f} min agent time"><span class="bar a" style="width:{r["agent_min"] / amx * 100:.1f}%"></span></td>'
-    f'<td class="num">{mins(r["agent_min"]) if r["done"] else "–"}</td><td class="num">{mins(r["machine_min"]) if r["done"] else "–"}</td>'
-    f'<td class="num">{usd(r["usd"]) if r["done"] else "–"}</td></tr>' for r in stage_rows)
+    f'<tr class="{"unk" if r["unknown"] else ("" if r["done"] else "todo")}"><td><b>{r["n"]}. {E(r["stage"])}</b><small>{E(r["what"]) or "not reached yet"}</small></td>'
+    + _cells(r) + '</tr>' for r in stage_rows)
+el_total = data["elapsed_from_repo_min"]
+created = ORIGIN.get("repo_created", "")[:16].replace("T", " ")
+pub = ORIGIN.get("public_release", "")[:16].replace("T", " ")
 mx = max([s["cost"] for s in cats] + [1e-9])
 cat_rows = "".join(
     f'<div class="brow" title="{E(s["name"])}: {s["calls"]} calls, {s["units"]:.2f} {E(s["unit"])} × {usd(s["unit_price"])} = {usd(s["cost"])}">'
@@ -153,27 +167,29 @@ table{{width:100%;border-collapse:collapse;font-size:13px}} th,td{{text-align:le
 th{{font:600 11px 'JetBrains Mono',monospace;color:var(--muted);letter-spacing:.06em}} td.num,th.num{{text-align:right;font-family:'JetBrains Mono',monospace;white-space:nowrap}}
 td small{{display:block;color:var(--muted);font-size:12px;margin-top:2px}}
 td.barcell{{width:22%;position:relative}} td.barcell .bar{{top:10px;bottom:auto;height:14px}}
-tr.todo td{{color:var(--muted)}}
+tr.todo td,tr.unk td{{color:var(--muted)}} tr.unk td b{{color:var(--ink)}}
 tfoot td{{font-weight:700;border-bottom:none}}
 details summary{{cursor:pointer;font:700 16px Outfit,sans-serif}}
 .note{{font-size:12px;color:var(--muted)}}
 @media (max-width:640px){{.brow{{grid-template-columns:110px 1fr 64px}} td.barcell{{display:none}}}}
 </style></head><body>
 <header><div class="brand">💸 Cost · {E(TITLE)} · {E(VERSION)}</div>
-<div class="links"><a href="/">📝 Review</a><a href="/player.html">▶️ Player</a><a href="/SPEC.md" target="_blank">📐 Spec</a><a href="/cost.json" target="_blank">🧾 cost.json</a></div></header>
+<div class="links"><a href="/">📝 Review</a><a href="/player.html">▶️ Player</a><a href="/claims.html">🔎 Claims</a><a href="/SPEC.md" target="_blank">📐 Spec</a><a href="/cost.json" target="_blank">🧾 cost.json</a></div></header>
 <main>
 <div><h1>What this video cost: time and money</h1>
-<p class="lead">Every stage, from the first free draft to the YouTube upload. Money is every fal.ai call priced from its logged characters, seconds or images at fal's live unit prices; time is the agent's working time per stage (from your message to the shipped commit), with the long machine jobs inside it.</p></div>
+<p class="lead">Every stage, from the research before the repo (time unknown) through the first free draft to the YouTube upload. Money is every fal.ai call priced from its logged characters, seconds or images at fal's live unit prices; time is the agent's working time per stage (from your message to the shipped commit), with the long machine jobs inside it.</p></div>
 <div class="tiles">
  <div class="card tile"><div class="k">SPENT{" / CAP" if CAP else ""}</div>{cap_tile}</div>
+ <div class="card tile"><div class="k">REPO → YOUTUBE</div><div class="v">{mins(el_total)}</div><div class="s">from repo creation{(" (" + E(created) + " UTC)") if created else ""} to the last stage{("; public " + E(pub) + " UTC") if pub else ""} · research before it: unknown</div></div>
  <div class="card tile"><div class="k">AGENT TIME</div><div class="v">{mins(agent_total)}</div><div class="s">across {sum(len(r["rounds"]) for r in stage_rows)} rounds · your review time {mins(wait_total)}</div></div>
  <div class="card tile"><div class="k">PER FINISHED MINUTE</div><div class="v">{usd(total / (runtime / 60))}</div><div class="s">{runtime / 60:.1f} min video · {len(calls)} fal calls</div></div>
  {prev_tile}
 </div>
 <div class="card"><h2>Time and money per stage</h2>
-<table><thead><tr><th>STAGE</th><th>AGENT TIME</th><th class="num"></th><th class="num">MACHINE</th><th class="num">MONEY</th></tr></thead>
+<p class="note" style="margin:-4px 0 10px">Clock starts when the GitHub repo was created{(" (" + E(created) + " UTC)") if created else ""}. ELAPSED = time from repo creation to the end of that stage.</p>
+<table><thead><tr><th>STAGE</th><th>AGENT TIME</th><th class="num"></th><th class="num">MACHINE</th><th class="num">ELAPSED</th><th class="num">MONEY</th></tr></thead>
 <tbody>{st_rows}</tbody>
-<tfoot><tr><td>Total</td><td></td><td class="num">{mins(agent_total)}</td><td class="num">{mins(sum(r["machine_min"] for r in stage_rows))}</td><td class="num">{usd(sum(r["usd"] for r in stage_rows))}</td></tr></tfoot></table>
+<tfoot><tr><td>Total (+ unknown research)</td><td></td><td class="num">{mins(agent_total)}</td><td class="num">{mins(sum(r["machine_min"] for r in stage_rows))}</td><td class="num">+{mins(el_total)}</td><td class="num">{usd(sum(r["usd"] for r in stage_rows))}</td></tr></tfoot></table>
 <p class="note" style="margin-top:8px">Machine = renders, voice, image and video generation, uploads (part of the agent time). Your review waits between rounds: {", ".join(f'{mins(w["minutes"])} after {E(w["after"])}' + (f' ({E(w["note"])})' if w.get("note") else "") for w in WAITS) or "none yet"}. Hosting on Fly.io auto-stops when idle: ≈ $0.</p></div>
 <div class="card"><h2>Where the money went</h2>{cat_rows}</div>
 {cmp_card}

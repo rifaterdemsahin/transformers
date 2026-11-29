@@ -25,26 +25,31 @@ Follow it top to bottom for a new video. A per-video `SPEC.md` only records what
 
 ### Expected cost per stage: time and money
 
-**Measured on transformers** (5:37 explainer, 16 scenes, 2026-11-29). Agent time runs from the creator's message to the shipped commit and includes the machine jobs (renders, voice, generation, upload). Creator review time between rounds is separate.
+**The clock starts when the GitHub repo is created** (`gh api repos/<owner>/<repo> --jq .created_at`). Everything before that is **stage 0, research**, which isn't logged. Measured on transformers (5:37 explainer, 16 scenes, repo created 2026-11-29 00:49:41 UTC):
 
-| Stage | Agent time (measured) | Machine time inside it | Money (measured) | Expect next time |
-|---|---|---|---|---|
-| 1 · Draft rounds: first draft (download, whisper, verify, script, Kokoro, 16 scenes, QA, render, deploy) | 18 min | 4 min (Kokoro 1:47, render 1:41) | $0 | 15–25 min, $0 |
-| 1 · Draft rounds: each later round (notes → re-voice changed scenes → rebuild → render → deploy) | 13 min | 4 min (two renders) | $0 | 10–15 min per round, $0 |
-| 2 · Spend gate (key into a session-only env file, live prices, estimate) | 2 min | 0 | $0 | 2–5 min, $0 |
-| 3 · Paid build (ElevenLabs voice, stills, 1 music track, 2 × 5 s Kling + free extension, cost page, render, deploy) | 14 min | 10 min (voice 1:39, stills + music 0:32, Kling + extension 6:02, render 1:53) | **$1.39** (video $0.70 · voice $0.47 · stills $0.16 · music $0.06) | 15–25 min, **$1.40–2.40** (each extra 5 s clip +$0.35 and +2–3.5 min) |
-| 4 · Polish review (re-voice changed scenes only, free music remix) | 1 min (no notes) | 0 | $0 | 5–15 min, $0–0.20 |
-| 5 · Delivery render (`-q delivery`, 1080p) | 2 min | 2:13 | $0 | 2–4 min, $0 |
-| 6 · YouTube (claims check, captions, free thumbnail, metadata, private upload, scheduled release) | 6 min | 2 min (claims check 1:04, upload ~1:00) | $0 | 5–10 min, $0 (+$0.24 if AI thumbnails) |
-| **Total** | **56 min** across 7 rounds | **23 min** | **$1.39** | **≈ 1–1.5 h agent time, $1.40–2.60** |
+- **Agent time:** from the start of a round to its shipped commit, including the machine jobs. The first round starts at repo creation, so it includes the creator writing the brief.
+- **Elapsed:** time from repo creation to the end of the stage.
+- **Creator review time:** the time between rounds is counted separately.
 
-Creator review time on transformers: 5 h 24 min after v1 (overnight), 31 min after v2, 9 min after v3. The previous video (november-2026-last-video) cost ≈ $3.45 in fal.ai, mostly Kling ($2.10). Fly.io hosting auto-stops when idle: ≈ $0. Biggest levers: Kling seconds (money and time) and the number of draft rounds (time).
+| Stage | Agent time (measured) | Machine time inside it | Elapsed from repo creation | Money (measured) | Expect next time |
+|---|---|---|---|---|---|
+| **0 · Research · reverse response marketing** (find a source video whose audience response proves the topic: views, comments, shares; pick the angle and the core message) | **unknown**: creator, before the repo exists | – | before +0 | $0 (not logged) | log it next time: note the start time in the brief |
+| 1 · Draft rounds: brief + first draft (repo + README brief by the creator 4 min; download, whisper, verify, script, Kokoro, 16 scenes, QA, render, deploy) | 22 min | 4 min (Kokoro 1:47, render 1:41) | draft-v1 live at **+22 min** | $0 | 20–30 min, $0 |
+| 1 · Draft rounds: each later round (notes → re-voice changed scenes → rebuild → render → deploy) | 13 min | 4 min (two renders) | draft-v2 live at +5 h 59 min (after an overnight review) | $0 | 10–15 min per round, $0 |
+| 2 · Spend gate (key into a session-only env file, live prices, estimate) | 2 min | 0 | +6 h 33 min | $0 | 2–5 min, $0 |
+| 3 · Paid build (ElevenLabs voice, stills, 1 music track, 2 × 5 s Kling + free extension, cost page, render, deploy) | 14 min | 10 min (voice 1:39, stills + music 0:32, Kling + extension 6:02, render 1:53) | draft-v3 live at +6 h 47 min | **$1.39** (video $0.70 · voice $0.47 · stills $0.16 · music $0.06) | 15–25 min, **$1.40–2.40** (each extra 5 s clip +$0.35 and +2–3.5 min) |
+| 4 · Polish review (re-voice changed scenes only, free music remix) | 1 min (no notes) | 0 | +6 h 57 min | $0 | 5–15 min, $0–0.20 |
+| 5 · Delivery render (`-q delivery`, 1080p) | 2 min | 2:13 | +6 h 59 min | $0 | 2–4 min, $0 |
+| 6 · YouTube (claims check, captions, free thumbnail, metadata, private upload, scheduled release) | 6 min | 2 min (claims check 1:04, upload ~1:00) | uploaded at **+7 h 05 min**; public 2026-12-01 19:00 UTC | $0 | 5–10 min, $0 (+$0.24 if AI thumbnails) |
+| **Total** | **1 h 00 min** across 7 rounds + **unknown research** | **23 min** | **repo → YouTube: 7 h 05 min** (6 h 04 min of it creator review) | **$1.39** | **≈ 1–1.5 h agent time + research, $1.40–2.60** |
+
+The previous video (november-2026-last-video) cost ≈ $3.45 in fal.ai, mostly Kling ($2.10). Fly.io hosting auto-stops when idle: ≈ $0. Biggest levers: Kling seconds (money and time), the number of draft rounds (time) and the creator's review turnaround (elapsed).
 
 ### The cost page (always)
 
-**Every video has a cost page from its first draft:** `scripts/make_cost.py` → **`/cost.html`** + `cost.json`, and `build_composition.py` runs it on every build, so it can't go stale. It shows: spend vs the cap (no cap before stage 2), **agent time and machine time and money per stage**, where the money went by model, the comparison with the previous video, what kept it down, and every fal call.
+**Every video has a cost page from its first draft:** `scripts/make_cost.py` → **`/cost.html`** + `cost.json`, and `build_composition.py` runs it on every build, so it can't go stale. It shows: the research stage at the top (time unknown), **repo creation → YouTube elapsed time**, spend vs the cap (no cap before stage 2), **agent time, machine time, elapsed time and money per stage**, where the money went by model, the comparison with the previous video, what kept it down, and every fal call.
 - `perf/fal_calls.jsonl`: every paid call, written by `fal_client.py` from the **first** call (money per stage = the calls inside that stage's time window).
-- `perf/stages.json`: append each round when it ships: `{stage n, round id, start, end, what, machine: {job: seconds}}` (start = the creator's message, end = the shipped commit; take job times from the background-task output files) and the creator's review wait after it.
+- `perf/stages.json`: `origin.repo_created` (GitHub `created_at`, the clock's zero), stage 0 research (time unknown unless the creator notes it), then append each round when it ships: `{stage n, round id, start, end, what, machine: {job: seconds}}` (start = the creator's message, end = the shipped commit; take job times from the background-task output files) and the creator's review wait after it.
 - `perf/cost_config.json`: title, cap (set at the spend gate), the previous video's figures, the savings worth naming.
 - Linked from the review tool header and the player.
 
@@ -56,7 +61,7 @@ Creator review time on transformers: 5 h 24 min after v1 (overnight), 31 min aft
 4. **Fact-check everything**, creator notes included: a claim without a primary source is reworded to what can be verified and raised as an open question.
 5. **Money:** nothing paid before the spend gate. After it: live prices → estimate → stay inside the cap → log every call → `/cost.html`. Keys only from Azure Key Vault into a session-only env file; never in git, docs, logs, prompts or chat. A key pasted in chat is used session-only and should be rotated.
 6. **Long jobs** run in the background with `set -o pipefail`; the creator is told what is running and what it costs.
-7. **After the fal.ai content generation, auto upload in private mode and check content claims** (creator's rule, 2026-11-29). Once the paid build passes QA: re-check every claim against its source (§9b step 0), render the delivery file, then upload it **private** without waiting for another go-ahead. **Going public, or scheduling a release, needs the creator's explicit say-so**; space releases at least **2 days** after the channel's last public video (`publish_youtube.py recent`).
+7. **After the fal.ai content generation, auto upload in private mode and check content claims** (before upload: every claim on `/claims.html`; after upload: the Studio claims page must say no claims) (creator's rule, 2026-11-29). Once the paid build passes QA: re-check every claim against its source (§9b step 0), render the delivery file, then upload it **private** without waiting for another go-ahead. **Going public, or scheduling a release, needs the creator's explicit say-so**; space releases at least **2 days** after the channel's last public video (`publish_youtube.py recent`).
 8. **Every round ends with a report:** live URL, version, runtime, scene count, spend so far (paid stages), what changed, claims dropped or fixed, open questions. Then wait for review.
 9. **Update this MASTER_SPEC at the end of every task** with what was learned (§13), in this repo, and copy it into the video's repo.
 
@@ -69,7 +74,8 @@ Creator review time on transformers: 5 h 24 min after v1 (overnight), 31 min aft
 | Draft MP4s, all versions kept | `/renders/draft-vN.mp4` | every round |
 | Versions, stages, prompts | `/versions.json` | every round |
 | Spec, script, feedback log | `/SPEC.md`, `/FINAL_SCRIPT.md`, `/FEEDBACK.md` | every round |
-| Cost page (spend vs cap, by model, vs previous video, every call) | `/cost.html`, `/cost.json` | from stage 3 |
+| Cost page (time and money per stage, spend vs cap, every call) | `/cost.html`, `/cost.json` | always, from the first draft |
+| Claims page (content claims + sources, YouTube copyright check, link to Studio claims) | `/claims.html`, `/claims.json` | always; YouTube check after upload |
 | Delivery MP4 + captions | `/renders/final.mp4`, `captions/en.srt` | stage 5 |
 | Private YouTube upload + metadata (sources and credits in the description) | YouTube Studio | stage 6, after approval |
 | Source code, history | `github.com/rifaterdemsahin/<repo>` | always |
@@ -443,6 +449,8 @@ Ported from `live-overlay-video/scripts/publish.py`; tokens come from the Key Va
 | Step | Command | Notes |
 |---|---|---|
 | 0. Claims check (**before every upload**) | re-fetch every source in `SPEC.md §5`; each claim SUPPORTED / PARTLY / NOT FOUND; replace sources that block bots (403) with another primary source (e.g. the administrator's own notice); paraphrase anything the source doesn't say word for word; log the table in `SPEC.md` | transformers: 10 claims re-checked; two 403 sources replaced (Interpath), a misquote-prone line paraphrased in the description |
+| Claims page (**always**) | `perf/claims.json` → `python3 scripts/make_claims.py` (the build runs it) → **`/claims.html`** + `/claims.json`, in every menu (review tool, player, cost page) | every content claim with result, scenes and source links; what was left out; the YouTube copyright check |
+| YouTube copyright check (**after every upload, must PASS**) | open `https://studio.youtube.com/video/<id>/claims` in the creator's signed-in Chrome (read-only; the Data API doesn't expose Content ID claims) and record what it says in `perf/claims.json` → `youtube_check` | PASS = "No claims were found in this video". Anything else: stop, tell the creator, don't schedule or publish. transformers: PASS on 2026-11-29 |
 | Captions (free) | `python3 scripts/make_captions.py` | `captions/en.srt` from the ElevenLabs word timings |
 | Thumbnail (free) | `thumbnail.html` (1280×720, headline over a keyframe already paid for) → `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1280,720 --virtual-time-budget=4000 --screenshot=renders/thumb.png file://$PWD/thumbnail.html` | no new fal spend; no faces of real people |
 | Release slot (read-only) | `python3 -I scripts/publish_youtube.py recent` | last 10 uploads with privacy, upload and `publishAt` times; schedule ≥ 2 days after the last public video, in the UK evening (the channel's usual 19:00–23:00) |
@@ -564,4 +572,4 @@ Lessons from later videos built on this kit. Each entry says whether this repo's
 - The YouTube API doesn't echo `containsSyntheticMedia`: tick "Altered or synthetic content" in Studio.
 
 **transformers (2026-11-29, stage costs)**: measured time and money per stage (§0b). The cost page is now built on every build from the first draft, with time next to money per stage; the review tool remembers previous changes.
-
+- **Claims page** (`/claims.html`, in every menu): 10/10 content claims supported; YouTube Studio claims check PASS ("No claims were found in this video"), linked to https://studio.youtube.com/video/ClPn5a1IfP8/claims.

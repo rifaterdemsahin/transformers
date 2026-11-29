@@ -52,5 +52,10 @@ Chat:
 - **"Always create a cost page"** → build_composition.py now rebuilds /cost.html on every build, from the first draft (also in the shared kit).
 - **"Previous changes reminder in the review page"** → 🕘 Previous changes section under the video: every version, newest first, what it changed, with an open link.
 
+## Chat (2026-11-29): clock from the repo, research, claims page
+- **"Start with the git commit and repo creation time"** → the clock now starts at the GitHub repo creation (00:49:41 UTC); stage 1 starts there (brief included); new ELAPSED column: repo → YouTube upload 7 h 05 min.
+- **"Unknown research time for reverse response marketing at the top"** → stage 0 row on the cost page and MASTER_SPEC: time unknown, before the repo exists.
+- **"Claims page and menu, link to the Studio claims page, check it passes"** → /claims.html (in every menu): 10/10 content claims supported; YouTube Studio claims: "No claims were found in this video" → PASS.
+
 ## Final: your notes
 _(release scheduled; tick "Altered or synthetic content" in Studio)_
